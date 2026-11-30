@@ -13,7 +13,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = window.matchMedia('(pointer: coarse)');
 
-  const LIME = '#e3ff36';
+  const LIME = '#4381f5';
   const BOIL_MS = 125;          // 8 drawings per second, like animating on threes
   const LIVE_MS = 6000;         // lines settle this long after the last activity (WCAG 2.2.2: no endless motion)
   const BOIL_AMPLITUDE = 0.0022; // relative to the panel's short side
