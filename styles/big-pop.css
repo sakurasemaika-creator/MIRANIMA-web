@@ -1,18 +1,19 @@
 /* =========================================================
-   MIRANIMA Big Pop — cohesive colorful theme (late-loaded)
+   MIRANIMA Big Pop — refreshed brand system
+   Logo-led, rounded, bright, playful; shared across all sections.
    ========================================================= */
 :root{
-  --paper:#fffdf8; --paper-raised:#fff9ef; --paper-sunk:#fff0df;
-  --ink:#26334d; --ink-raised:#354663; --text:#26334d; --text-soft:#44516a;
-  --muted:#65728a; --faint:#a5afbf; --line:#e9dfd1; --line-strong:#d2c4b0;
-  --lime:#ffd83f; --lime-ink:#725500;
-  --on-ink:#fffdf8; --on-ink-muted:#d2d9e8; --on-ink-line:rgba(255,253,248,.22);
-  --niarim:#ff665f; --niarim-ink:#b73536; --niarim-paper:#fff1ec;
-  --pop-blue:#4381f5; --pop-cyan:#31c7c1; --pop-yellow:#ffd83f;
-  --pop-orange:#ff9848; --pop-coral:#ff665f; --pop-pink:#ef70b8; --pop-violet:#8973ec;
+  --paper:#fffdf8;--paper-raised:#fff9ef;--paper-sunk:#fff0df;
+  --ink:#26334d;--ink-raised:#354663;--text:#26334d;--text-soft:#44516a;
+  --muted:#65728a;--faint:#a5afbf;--line:#e9dfd1;--line-strong:#d2c4b0;
+  --lime:#ffd83f;--lime-ink:#725500;
+  --on-ink:#fffdf8;--on-ink-muted:#d2d9e8;--on-ink-line:rgba(255,253,248,.22);
+  --niarim:#ff665f;--niarim-ink:#b73536;--niarim-paper:#fff1ec;
+  --pop-blue:#4381f5;--pop-cyan:#31c7c1;--pop-yellow:#ffd83f;
+  --pop-orange:#ff9848;--pop-coral:#ff665f;--pop-pink:#ef70b8;--pop-violet:#8973ec;
 }
-::selection{background:#ffd83f;color:#26334d}
-.site-header{background:rgba(255,253,248,.92);border-bottom-color:#eee3d4}
+::selection{background:var(--pop-yellow);color:var(--ink)}
+.site-header{background:rgba(255,253,248,.94);border-bottom-color:#eee3d4}
 .brand-logo{width:clamp(132px,13vw,190px);height:auto;object-fit:contain}
 .brand-word,.brand-tile{display:none!important}
 .nav-list a:hover,.nav-list a[aria-current=true]{color:var(--pop-blue)}
@@ -22,7 +23,7 @@
 .lang-list{border-color:#e8ddcd;border-radius:14px;overflow:hidden}
 .lang-list a:hover{background:#fff0df;color:var(--ink)}
 .lang-list a[aria-current=page]::after,.menu-lang-list a[aria-current=page]::after{background:var(--pop-coral)}
-.menu{background:linear-gradient(180deg,#fffdf8,#fff4e7)}
+.menu{background:linear-gradient(135deg,#fffdf8,#fff2df 55%,#f5efff)}
 .menu-list li:nth-child(4n+1){border-bottom-color:#f4b9a8}
 .menu-list li:nth-child(4n+2){border-bottom-color:#b9d1ff}
 .menu-list li:nth-child(4n+3){border-bottom-color:#b6e8e2}
@@ -30,7 +31,7 @@
 .menu-list a:hover{color:var(--pop-blue)}
 .menu-list a .menu-no{color:var(--pop-coral)}
 .menu-mail{border-bottom-color:var(--pop-blue)}
-.btn{border-radius:999px}
+.btn,.nav-cta,.mirror-btn,.fb-btn,.fact-link{border-radius:999px}
 .btn-ink{background:var(--pop-blue);color:white;box-shadow:0 5px 0 #2e62c2}
 .btn-ink .icon{color:var(--pop-yellow)}
 .btn-ink:hover{background:var(--pop-violet);transform:translateY(-1px);box-shadow:0 6px 0 #6652bd}
@@ -38,13 +39,15 @@
 .sec-head{border-top-color:#d8cbb8}
 .sec-index span{color:var(--pop-coral)}
 .sec-title{color:var(--ink)}
-.site-footer{background:#26334d}
+.site-footer{background:linear-gradient(120deg,#26334d,#354663 70%,#423c68);color:#fffdf8}
+.footer-grid{border-top-color:rgba(255,255,255,.22)}
+.footer-logo{width:clamp(130px,12vw,180px);height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 .footer-top .icon{color:var(--pop-yellow)}
 .footer-meta{border-top-color:rgba(255,255,255,.2)}
-.hero{background:radial-gradient(ellipse at 88% 12%,rgba(137,115,236,.12),transparent 34%),linear-gradient(180deg,#fffdf8 0%,#fff8ed 100%)}
+.hero{background:radial-gradient(ellipse at 88% 12%,rgba(137,115,236,.16),transparent 34%),radial-gradient(ellipse at 10% 92%,rgba(49,199,193,.10),transparent 35%),linear-gradient(180deg,#fffdf8 0%,#fff8ed 100%)}
 .hero-label{color:var(--pop-blue)}
 .label-rule{background:linear-gradient(90deg,var(--pop-blue),var(--pop-cyan));height:3px;border-radius:99px}
-.hero-title{color:#26334d}
+.hero-title{color:var(--ink)}
 .hero-lead{color:#354663}
 .hero-actions .btn{box-shadow:0 5px 0 #2e62c2}
 .hero-actions .btn:hover{box-shadow:0 6px 0 #6652bd}
@@ -60,7 +63,7 @@
 .mirror-btn[aria-pressed=true]{background:var(--pop-yellow);border-color:var(--pop-yellow);color:var(--ink)}
 .mirror[data-touch=draw] .mirror-surface{box-shadow:inset 0 0 0 3px var(--pop-blue)}
 .mirror-caption .label{color:var(--pop-blue)}
-.name{background:#fff9ef}
+.name{background:linear-gradient(180deg,#fff9ef,#fffdf8)}
 .nd-cap{color:#748099}
 .nd-seam{background:linear-gradient(var(--pop-blue),var(--pop-pink))}
 .nd-seam::before{background:var(--pop-violet)}
@@ -88,19 +91,26 @@
 .reel-dots i.is-active{background:var(--pop-coral)}
 .frame-step{color:var(--pop-blue)}
 .frame-title{color:var(--ink)}
-.studio{background:#eef8ff}
+.studio{background:linear-gradient(135deg,#effbff,#f2efff)}
 .studio-reading{color:var(--pop-blue)}
 .studio-grid{border-top-color:#c9dff3}
 .studio-card{background:#fff;border-color:#d7e6f4;border-radius:18px}
 .fact-link{border-color:#d7e6f4}
 .fact-link:hover{color:var(--pop-blue);border-color:var(--pop-blue)}
 .fact-link .icon{color:var(--pop-blue)}
-.contact{background:#26334d}
-.contact-note{border-left-color:rgba(255,216,63,.65)!important}
+.contact{background:linear-gradient(130deg,#2c477a,#4381f5 68%,#8973ec);color:#fff}
+.contact .sec-head{border-top-color:rgba(255,255,255,.35)}
+.contact .sec-index,.contact .contact-intro p{color:rgba(255,255,255,.82)}
+.contact-note{border-left-color:rgba(255,216,63,.75)!important}
 .contact-mark{color:var(--pop-yellow)}
-.mail{border-color:rgba(255,255,255,.2)}
+.mail{border-color:rgba(255,255,255,.22)}
 .mail-address{background-image:linear-gradient(var(--pop-yellow),var(--pop-yellow))}
 .mail-address .icon{color:var(--pop-yellow)}
 .mail-primary .mail-address{color:var(--pop-yellow)}
-@media(max-width:680px){.brand-logo{width:124px}.mirror-frame{transform:translate(10px,-10px)}}
+@media(max-width:680px){
+  .brand-logo{width:124px}
+  .footer-logo{width:140px}
+  .mirror-frame{transform:translate(10px,-10px)}
+  .contact{background:linear-gradient(155deg,#2c477a,#4381f5 70%,#8973ec)}
+}
 @media(prefers-reduced-motion:reduce){.btn-ink,.btn-niarim{transform:none!important}}
