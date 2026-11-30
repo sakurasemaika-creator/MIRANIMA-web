@@ -34,9 +34,7 @@
 
   /* ---------- The MIRANIMA mark, left half (assets/mark.svg) ---------- */
   const MARK_PATHS = [
-    [[99, 383], [99, 126], [164, 229], [164, 383], [99, 383]],
-    [[164, 229], [250, 340]],
-    [[250, 120], [174, 120], [250, 252]],
+    [[99, 383], [99, 126], [164, 229], [250, 126], [250, 383]],
   ];
   const MARK_SCALE = 0.44 / 302;          // mark spans 44% of the panel's short side
   const MARK_STROKE = 18 * MARK_SCALE;
