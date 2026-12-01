@@ -13,12 +13,11 @@ The visual language is restrained and editorial:
 - Warm paper-like background (#f5f3ed), dark ink (#20251f), hairline borders and generous but controlled margins.
 - Japanese headlines use Shippori Mincho; body copy uses Noto Sans JP; English labels use DM Sans.
 - The MIRANIMA lime (#e3ff36) is reserved for the supplied symbol and a few precise details. It is not used as a large background wash.
-- A framed, offset mirror motif refers directly to the MIRROR part of the name. It replaces decorative or unexplained circles, floating ornaments and generic abstract diagrams.
+- The hero is led by the full Big Pop wordmark and concise brand copy; it does not include an interactive mirror illustration or decorative placeholder panel.
 - Layout rhythm comes from editorial type hierarchy, aligned baselines, short section labels and deliberate rules rather than a repeated set of rounded cards.
 - No unnecessary hover or motion. Motion must communicate an actual action or state.
-- Motion is limited to three places, each showing something real: the hero mirror canvas, the name parting into its two readings, and the NIARIM playback demo. All stop off-screen, can be paused or settle on their own, and are still under reduced motion.
-- The hero mirror canvas: the mark draws itself, anything the visitor draws is reflected across the centre axis (MIRROR), and lines gently "boil" at 8 drawings per second like hand-drawn animation (ANIMA) and settle 6 seconds after the last activity (hovering wakes them). It pauses off-screen, and with reduced motion the mark is shown still. On touch screens drawing is opt-in (「指で描く」) so the panel never traps scrolling.
-- Lime is never used for text on paper (too little contrast); on paper the mark sits on an ink tile or panel.
+- Motion is limited to two places, each showing something real: the name parting into its two readings and the NIARIM playback demo. Both stop off-screen and respect reduced-motion preferences.
+- Lime is never used for text on paper (too little contrast). The favicon and contact mark use the first M cropped from the current Big Pop wordmark, with the overlapping cube; both use the same SVG icon.
 - Minimum sizes: body 15–16px, labels 12px. Japanese headings break by phrase (word-break: auto-phrase) and short paragraphs are balanced so no line ends with a stranded 「す。」.
 
 ## Product distinction
@@ -60,7 +59,7 @@ Avoid duplicate manifesto / about / philosophy sections that repeat the same mes
 - Static HTML, CSS and vanilla JavaScript; no runtime framework and no build step at deploy time.
 - Pages are generated from src/template.html, src/404.html and src/locales/*.json by `node tools/build.mjs`; the generated HTML is committed. Never edit the generated index.html / 404.html / language folders directly.
 - styles/core.css holds tokens, per-language typography, header, language switcher, menu and footer; styles/home.css holds the sections and responsive rules.
-- script.js applies site.config.js addresses, the mobile menu, language switcher, current-section navigation, the name motion and the NIARIM reel indicator. mirror.js runs the hero mirror canvas; flipbook.js runs the playback demo.
+- script.js applies site.config.js addresses, the mobile menu, language switcher, current-section navigation, the name motion and the NIARIM reel indicator. flipbook.js runs the playback demo.
 - Web fonts load without blocking first paint, and each language page loads only its own fonts.
 - NIARIM screenshots load from its official site, so no duplicate copies are stored in this repository.
 - dev_branch is the implementation branch. Keep main as the lightweight repository landing branch.

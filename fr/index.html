@@ -30,8 +30,8 @@
   <meta property="og:image:alt" content="MIRANIMA — Votre façon de vous exprimer n’a pas à s’adapter à vos outils.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="../site.config.js" defer></script>
   <script src="../script.js" defer></script>
-  <script src="../mirror.js" defer></script>
+
   <script src="../flipbook.js" defer></script>
 
   <script type="application/ld+json">
@@ -67,7 +67,7 @@
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="mark" viewBox="0 0 240 210"><path d="M24 182V36h32l64 92 64-92h32v146h-35V91l-61 83-61-83v91z" fill="none" stroke="#4381f5" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 100l30 42 30-42" fill="none" stroke="#31c7c1" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 15l13 28 30 3-23 20 7 30-27-16-27 16 7-30-23-20 30-3z" fill="#ff665f"/></symbol>
+
   <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
   <symbol id="globe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c-2.2 2.3-2.2 10.1 0 12.4M8 1.8c2.2 2.3 2.2 10.1 0 12.4"/></g></symbol>
@@ -151,31 +151,7 @@
         </div>
       </div>
 
-      <figure class="mirror-figure">
-        <div class="mirror" data-mirror
-          data-hint-fine="Faites glisser pour dessiner. Chaque trait se reflète de l’autre côté."
-          data-hint-touch="Touchez « Dessiner » et dessinez du doigt. Chaque trait se reflète de l’autre côté."
-          data-label-draw="Dessiner"
-          data-label-done="Terminé">
-          <div class="mirror-frame" aria-hidden="true"></div>
-          <div class="mirror-surface">
-            <img class="mirror-fallback" src="../assets/mark.svg" alt="" width="180" height="165">
-            <canvas class="mirror-canvas" role="img" aria-label="Une toile montrant le symbole de MIRANIMA, tracé de façon symétrique autour d’un axe central. Tout ce que l’on y dessine se reflète de l’autre côté."></canvas>
-            <span class="mirror-axis" aria-hidden="true"></span>
-            <p class="mirror-tag mirror-tag-l" aria-hidden="true">MIRROR</p>
-            <p class="mirror-tag mirror-tag-r" aria-hidden="true">ANIMA</p>
-            <div class="mirror-buttons">
-              <button class="mirror-btn" type="button" data-mirror-draw hidden aria-pressed="false">Dessiner</button>
-              <button class="mirror-btn" type="button" data-mirror-clear hidden>Tout effacer</button>
-            </div>
-          </div>
-        </div>
-        <figcaption class="mirror-caption">
-          <span class="label" aria-hidden="true" lang="en">Fig.</span>
-          <span data-mirror-hint>Le symbole de MIRANIMA.</span>
-        </figcaption>
-      </figure>
-    </div>
+</div>
 
     <div class="container hero-foot">
       <p class="label" lang="en">Tools that follow the maker</p>
@@ -373,7 +349,7 @@
           <p>Pour toute question sur nos produits, ou pour nous proposer un projet ou une collaboration, écrivez-nous par courriel. Nous lirons votre message et vous répondrons.</p>
           <p class="contact-note">MIRANIMA est gérée par une seule personne, au Japon. Vous pouvez nous écrire en français : les messages sont traduits en japonais pour être lus, et les réponses sont rédigées à l’aide d’outils de traduction ; elles peuvent donc prendre un peu plus de temps et rester assez simples.</p>
         </div>
-        <svg class="contact-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <img class="contact-mark" src="../assets/favicon.svg?v=3" alt="" width="64" height="64">
       </div>
 
       <ul class="mails">

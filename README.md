@@ -53,11 +53,9 @@ SNS共有画像（`assets/og/<言語>.png`）を作り直すときは `node tool
 - styles/core.css — デザイントークン、言語別のタイポグラフィ、ヘッダー、言語切り替え、モバイルメニュー、フッター
 - styles/home.css — Hero / Name / NIARIM / Studio / Contact の各セクションとレスポンシブ
 - script.js — 連絡先の反映、モバイルメニュー、言語切り替え、現在地ナビ、名前の分割モーション、NIARIMリールの位置表示
-- mirror.js — Heroの鏡キャンバス（描いた線を中央軸で左右に映す）
 - flipbook.js — NIARIM欄の再生デモ（サンプル「ボールのバウンド」を1フレームずつ再生）
 - site.config.js — official email addresses and URLs（変更後は `node tools/build.mjs` を実行）
-- assets/mark.svg — MIRANIMA symbol（ライム、暗い背景用）
-- assets/favicon.svg / assets/apple-touch-icon.png — アイコン（インクの面にライムのシンボル）
+- assets/favicon.svg / assets/apple-touch-icon.png — 新ロゴの先頭のMを切り出したアイコン（contact-markでも同じSVGを使用）
 - assets/og/*.png — 言語ごとのSNS共有画像（1200×630）
 - DESIGN_BRIEF.md — design rationale and content accuracy rules
 
