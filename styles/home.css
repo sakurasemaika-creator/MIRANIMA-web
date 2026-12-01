@@ -174,13 +174,24 @@
   margin-top: clamp(40px, 5vw, 72px);
 }
 .product-name {
-  font-family: var(--latin);
-  font-size: clamp(4.25rem, 12vw, 11rem);
-  font-weight: 700;
-  line-height: .82;
-  letter-spacing: -.06em;
-  margin-left: -.05em;
-  font-variation-settings: "opsz" 40;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 22px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+.product-brand-icon {
+  display: block;
+  flex: none;
+  width: clamp(58px, 7.2vw, 88px);
+  height: auto;
+}
+.product-brand-wordmark {
+  display: block;
+  width: clamp(170px, 31vw, 360px);
+  max-width: calc(100% - 80px);
+  height: auto;
 }
 .product-tagline {
   margin-top: clamp(20px, 2.4vw, 32px);
@@ -194,7 +205,8 @@
 .product-body > p { color: var(--text-soft); }
 .product-body > p + p { margin-top: 12px; }
 .product-body .product-lead { color: var(--text); font-size: var(--fs-lead); font-weight: 500; line-height: 1.9; }
-.product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 32px; }
+.product-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: clamp(12px, 2vw, 24px); margin-top: 32px; }
+.product-actions > .btn-niarim { flex: 0 1 auto; min-width: 0; padding-inline: clamp(.65em, 1.1vw, 1.5em); white-space: nowrap; }
 .btn-niarim { background: var(--niarim); color: var(--ink); }
 .product-store-note { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
 .btn-niarim:hover { background: #ff7a92; }
@@ -627,7 +639,11 @@
 @media(prefers-reduced-motion:reduce){.hero-title{transition:none!important}}
 
 /* Official Google Play badge link */
-.nr-play-badge-link{display:inline-flex;align-items:center;line-height:0;max-width:100%;}
-.nr-play-badge{display:block;width:min(170px,100%);height:auto;aspect-ratio:646/250;object-fit:contain;}
+.nr-play-badge-link{display:inline-flex;flex:0 1 170px;align-items:center;min-width:112px;line-height:0;max-width:100%;}
+.nr-play-badge{display:block;width:100%;max-width:170px;height:auto;aspect-ratio:646/250;object-fit:contain;}
 .nr-play-badge-link:focus-visible{outline:2px solid var(--pop-blue);outline-offset:4px;border-radius:6px;}
-@media(max-width:600px){.nr-play-badge{width:min(170px,100%);}}
+@media(max-width:600px){
+  .product-actions{gap:10px;}
+  .product-actions>.btn-niarim{font-size:clamp(.66rem,2.7vw,.84rem);padding-inline:.65em;gap:.5em;}
+  .product-actions>.nr-play-badge-link{flex-basis:clamp(112px,36vw,150px);min-width:104px;}
+}
