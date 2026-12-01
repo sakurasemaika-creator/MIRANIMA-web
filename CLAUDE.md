@@ -7,3 +7,10 @@ Before UI work, read README.md, DESIGN_BRIEF.md, docs/ui/MATERIAL_DESIGN_3_ADOPT
 
 ## Generated pages
 The site has seven language versions generated from `src/template.html`, `src/404.html` and `src/locales/*.json`. Edit those files (never the generated `index.html`, `404.html` or language folders), then run `node tools/build.mjs`.
+
+## Scrolltide AI Studio skill
+
+For scroll-driven website scenes, scrollytelling, or desktop/mobile checkpoint visual QA, use the
+local `.claude/skills/scrolltide-ai-studio/SKILL.md` and its `project-rules.md`. This is an optional
+technique and QA toolkit: the repository's own design brief, architecture, and user instructions
+remain authoritative. Do not add scroll animation to pages that do not need it.
