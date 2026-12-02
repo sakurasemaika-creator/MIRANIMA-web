@@ -9,21 +9,23 @@ MIRANIMA is the trade name / brand behind creator-focused software. The site sho
 - Core thought: the tool should adapt to the maker's expression, not make the maker adapt to the tool.
 
 ## Visual direction
-The visual language is restrained and editorial:
-- Warm paper-like background (#f5f3ed), dark ink (#20251f), hairline borders and generous but controlled margins.
+The visual language is editorial, led by the Big Pop wordmark:
+- Warm ivory paper (#fffdf8; raised #fff9ef), deep navy ink (#26334d), hairline borders (#e9dfd1) and generous but controlled margins.
 - Japanese headlines use Shippori Mincho; body copy uses Noto Sans JP; English labels use DM Sans.
-- The MIRANIMA lime (#e3ff36) is reserved for the supplied symbol and a few precise details. It is not used as a large background wash.
+- The brand colours are the colours of the Big Pop wordmark: blue #4381f5, cyan #31c7c1, yellow #ffd83f, orange #ff9848, coral #ff665f, pink #ef70b8 and violet #8973ec. Outside the wordmark they appear in small, precise details (the label rule, section numbers, the mirror axis of the name diagram, menu rules) and as soft tints in a few section backgrounds. They are not used as large flat fills behind body text. The contact section uses a deep blue-to-violet gradient and the footer a deep navy one.
+- Text and buttons use deeper versions of the same hues, which reach WCAG 2.2 AA on every surface they sit on: blue ink #2662d3 (links, labels and the main buttons; white text on it is 5.6:1), coral ink #ca3333 (section numbers), violet ink #7962d9 (hover). Supporting text uses muted #5e6b83 (4.7:1 or more on every light surface). The bright wordmark colours are never used for small text on paper; yellow is used for text only on the deep contact blue, where it reaches 4.7:1.
+- Buttons are rounded pills with a short solid shadow, and they press down onto it when clicked.
 - The hero is led by the full Big Pop wordmark and concise brand copy; it does not include an interactive mirror illustration or decorative placeholder panel.
 - Layout rhythm comes from editorial type hierarchy, aligned baselines, short section labels and deliberate rules rather than a repeated set of rounded cards.
 - No unnecessary hover or motion. Motion must communicate an actual action or state.
 - Motion is limited to two places, each showing something real: the name parting into its two readings and the NIARIM playback demo. Both stop off-screen and respect reduced-motion preferences.
-- Lime is never used for text on paper (too little contrast). The favicon and contact mark use the first M cropped from the current Big Pop wordmark, with the overlapping cube; both use the same SVG icon.
+- The favicon and contact mark use the first M cropped from the current Big Pop wordmark, with the overlapping cube; both use the same SVG icon.
 - Minimum sizes: body 15–16px, labels 12px. Japanese headings break by phrase (word-break: auto-phrase) and short paragraphs are balanced so no line ends with a stranded 「す。」.
 
 ## Product distinction
 MIRANIMA and NIARIM must not share one undifferentiated color system:
-- MIRANIMA is the parent brand. Its mark and restrained lime detail identify the studio.
-- NIARIM is the hand-drawn animation app. Its product area can use the app's coral accent (#FF5C7A), but only within the product presentation.
+- MIRANIMA is the parent brand. Its Big Pop wordmark and the colours drawn from it identify the studio.
+- NIARIM is the hand-drawn animation app. Its product area can use the app's coral accent (#FF5C7A; #b8304d for text) on a pale pink paper (#f8f1ed), but only within the product presentation.
 
 ## NIARIM presentation
 - Show real NIARIM application captures hosted by the official NIARIM website: canvas, onion-skin and timeline (each language page uses the capture in its own language, e.g. canvas-en.webp). canvas replaced layers because it shows the actual drawing screen and the same ball sample as the playback demo.
