@@ -45,7 +45,6 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="../site.config.js" defer></script>
   <script src="../script.js" defer></script>
-
   <script src="../flipbook.js" defer></script>
 
   <script type="application/ld+json">
@@ -55,7 +54,7 @@
     "name": "MIRANIMA",
     "alternateName": "ミラニマ",
     "url": "https://miranima-studio.com/",
-    "logo": "https://miranima-studio.com/assets/apple-touch-icon.png?v=4",
+    "logo": "https://miranima-studio.com/assets/apple-touch-icon.png",
     "email": "contact@miranima-studio.com",
     "brand": {
       "@type": "Brand",
@@ -67,7 +66,6 @@
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
-
   <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
   <symbol id="globe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c-2.2 2.3-2.2 10.1 0 12.4M8 1.8c2.2 2.3 2.2 10.1 0 12.4"/></g></symbol>
@@ -78,7 +76,7 @@
 
 <header class="site-header" data-header>
   <div class="container header-bar">
-    <a class="brand" href="zh-hans/" aria-label="MIRANIMA home"><img class="brand-logo" src="zh-hans/assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></a>
+    <a class="brand" href="#top" aria-label="MIRANIMA 返回页面顶部"><img class="brand-logo" src="../assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></a>
     <nav class="nav" aria-label="主导航">
       <ul class="nav-list" lang="en">
         <li><a href="#name" data-nav>Name</a></li>
@@ -140,7 +138,7 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="zh-hans/assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></div>
         <p class="label hero-label" lang="en"><span class="label-rule" aria-hidden="true"></span>Independent software brand — Japan</p>
         <h1 class="hero-title" id="hero-title"><span class="ph">不必为了工具，</span><br><span class="ph">改变你的表达。</span></h1>
         <p class="hero-lead">想画的东西、创作的方式，每个人都不一样。MIRANIMA 不让创作者去迁就工具，而是从想要表达的东西出发来构思工具。</p>
@@ -151,7 +149,7 @@
         </div>
       </div>
 
-</div>
+    </div>
 
     <div class="container hero-foot">
       <p class="label" lang="en">Tools that follow the maker</p>
@@ -220,9 +218,9 @@
           <p>在画布上绘画，叠上下一帧，一边播放一边调整动作。从绘画、编辑到音频编辑和视频导出，整个创作流程都能在一个应用里完成。</p>
           <div class="product-actions">
             <a class="btn btn-niarim" href="https://niarim.miranima-studio.com/?lang=zh-Hans" target="_blank" rel="noopener">NIARIM 官方网站<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">（在新标签页中打开）</span></a>
-            <a class="nr-play-badge-link" href="https://play.google.com/store/apps/details?id=com.niarim.niarim&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" data-play-store-link data-play-badge><span class="nr-play-badge-text" hidden>在 Google Play 查看</span><img class="nr-play-badge" width="646" height="250" decoding="async" alt="在 Google Play 查看" src="https://niarim.miranima-studio.com/assets/badges/google-play/ja.webp"></a>
+            <a class="nr-play-badge-link" href="https://play.google.com/store/apps/details?id=com.niarim.niarim&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" aria-describedby="store-note"><img class="nr-play-badge" width="646" height="250" decoding="async" alt="在 Google Play 查看" src="https://niarim.miranima-studio.com/assets/badges/google-play/zh-Hans.webp"><span class="visually-hidden">（在新标签页中打开）</span></a>
           </div>
-          <p class="product-store-note">NIARIM 目前通过 Google Play 提供。部分国家和地区可能无法使用 Google Play。</p>
+          <p class="product-store-note" id="store-note">NIARIM 目前通过 Google Play 提供。部分国家和地区可能无法使用 Google Play。</p>
         </div>
       </div>
 

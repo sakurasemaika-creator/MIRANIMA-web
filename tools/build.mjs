@@ -22,6 +22,8 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const ORDER = ['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'];
 const PLAY_HL = { ja: 'ja', en: 'en', es: 'es', fr: 'fr', ko: 'ko', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
 const CAPTURE_BASE = 'https://niarim.miranima-studio.com/assets/images/app-captures/';
+/* Official Google Play badges in each page language, hosted by the NIARIM official site. */
+const BADGE_BASE = 'https://niarim.miranima-studio.com/assets/badges/google-play/';
 
 const sandbox = { window: {} };
 vm.runInNewContext(read('site.config.js'), sandbox);
@@ -158,7 +160,9 @@ for (const l of locales) {
     /* Shown on translated pages only (empty in Japanese): who replies and how, and which text prevails. */
     contactNote: l.t.contact.languageNote ? `\n          <p class="contact-note">${esc(l.t.contact.languageNote)}</p>` : '',
     translationNote: l.t.studio.translationNote ? `\n          <p class="facts-note">${l.t.studio.translationNote}</p>` : '',
-    storeNote: l.t.product.storeNote ? `\n          <p class="product-store-note">${esc(l.t.product.storeNote)}</p>` : '',
+    storeNote: l.t.product.storeNote ? `\n          <p class="product-store-note" id="store-note">${esc(l.t.product.storeNote)}</p>` : '',
+    storeDescribedBy: l.t.product.storeNote ? ' aria-describedby="store-note"' : '',
+    badgeUrl: `${BADGE_BASE}${l.lang}.webp`,
     langItems: locales.map((target) => (
       `          <li><a href="${relLink(l, target)}" hreflang="${target.lang}" lang="${target.lang}"${target.lang === l.lang ? ' aria-current="page"' : ''}>${esc(target.name)}</a></li>`
     )).join('\n'),
