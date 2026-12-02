@@ -343,12 +343,20 @@
 .fb-btn:hover { background: var(--niarim-paper); border-color: var(--niarim); }
 .fb-play { background: var(--niarim); color: #20251f; border-color: var(--niarim); }
 .fb-play:hover { background: #ff7892; border-color: #ff7892; }
+/* The button keeps the width of its longer label, so the onion-skin button beside it stays put. */
+.fb-play-label { display: inline-grid; text-align: left; }
+.fb-play-label > * { grid-area: 1 / 1; }
+.fb-play-sizer { visibility: hidden; height: 0; overflow: hidden; }
 .fb-play-icon {
   width: 10px; height: 12px;
   background: var(--lime);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.flipbook.is-playing .fb-play-icon {
+.flipbook.is-playing /* The button keeps the width of its longer label, so the onion-skin button beside it stays put. */
+.fb-play-label { display: inline-grid; text-align: left; }
+.fb-play-label > * { grid-area: 1 / 1; }
+.fb-play-sizer { visibility: hidden; height: 0; overflow: hidden; }
+.fb-play-icon {
   clip-path: none;
   background: linear-gradient(90deg, var(--lime) 0 35%, transparent 35% 65%, var(--lime) 65% 100%);
 }
@@ -586,7 +594,7 @@
 }
 
 @media (max-width: 860px) {
-  .flipbook { grid-template-columns: 1fr; }
+  .flipbook { gap: 32px 28px; }
   .hero { min-height: 0; }
 
   .studio-grid { grid-template-columns: 1fr; }
@@ -610,6 +618,7 @@
     scrollbar-width: none;
   }
   .reel-scroller::-webkit-scrollbar { display: none; }
+  .reel-scroller:focus-visible { outline-offset: -3px; } /* the strip runs to the screen edges */
   .reel-track {
     grid-template-columns: repeat(3, min(72vw, 300px));
     gap: 20px;
@@ -644,6 +653,7 @@
 }
 
 @media (max-width: 600px) {
+  .flipbook { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
   .hero-actions .btn { width: 100%; justify-content: space-between; }
   .hero-foot { flex-direction: column; }
@@ -658,13 +668,13 @@
 
 /* ---------- Script-specific headline settings ---------- */
 :lang(ko) .hero-title {
-  font-size: clamp(1.5rem, 7.2cqi, 4.25rem);
+  font-size: clamp(1.5rem, 5.6cqi, 3.5rem);
   line-height: 1.38;
   letter-spacing: 0;
   font-feature-settings: normal;
 }
 :is(:lang(en), :lang(es), :lang(fr)) .hero-title {
-  font-size: clamp(2rem, 6.4cqi, 4.25rem);
+  font-size: clamp(2rem, 5.9cqi, 4.25rem);
   line-height: 1.12;
   letter-spacing: -.012em;
   font-feature-settings: normal;
@@ -675,7 +685,7 @@
 /* Latin text: the open leading that suits Japanese reads as gaps between lines; tighten it. */
 :is(:lang(en), :lang(es), :lang(fr)) :is(.hero-lead, .product-lead) { line-height: 1.5; }
 :is(:lang(en), :lang(es), :lang(fr)) :is(.hero-detail, .meaning > p:last-child, .frame-text, .fact dt, .fact dd, .fb-caption) { line-height: 1.6; }
-/* Korean: between the two. */
+/* Korean: the same leading as its body text. */
 :lang(ko) :is(.hero-lead, .hero-detail, .meaning > p:last-child) { line-height: 1.85; }
 
 @media (max-width: 600px) {

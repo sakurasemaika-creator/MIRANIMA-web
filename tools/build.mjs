@@ -184,7 +184,7 @@ function flipbook(t) {
     ...cells.map((c) => `            ${c}`),
     '          </ol>',
     '          <div class="fb-controls">',
-    `            <button class="fb-btn fb-play" type="button" data-fb-play hidden><span class="fb-play-icon" aria-hidden="true"></span><span data-fb-play-label>${esc(t.flip.play)}</span></button>`,
+    `            <button class="fb-btn fb-play" type="button" data-fb-play hidden><span class="fb-play-icon" aria-hidden="true"></span><span class="fb-play-label"><span data-fb-play-label>${esc(t.flip.play)}</span><span class="fb-play-sizer" aria-hidden="true">${esc(t.flip.play)}<br>${esc(t.flip.pause)}</span></span></button>`,
     `            <button class="fb-btn fb-onion" type="button" data-fb-onion aria-pressed="true" hidden><span class="fb-onion-icon" aria-hidden="true"><i></i><i></i></span>${esc(t.flip.onion)}</button>`,
     '          </div>',
     `          <p class="fb-caption">${esc(t.flip.caption)}</p>`,
