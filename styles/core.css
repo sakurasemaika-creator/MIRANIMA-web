@@ -405,6 +405,11 @@ h1, h2, h3 { text-wrap: balance; }
 .lang-list a { padding: 0 20px; color: var(--text-soft); }
 .lang-list a:hover { background: var(--paper-sunk); color: var(--ink); }
 .lang-list a[aria-current="page"], .menu-lang-list a[aria-current="page"] { color: var(--text); font-weight: 600; }
+/* Each language's name is set in that language's own font (the page carries just those characters). */
+:is(.lang-list, .menu-lang-list) a:lang(ja) { font-family: "Noto Sans JP", var(--sans); }
+:is(.lang-list, .menu-lang-list) a:lang(ko) { font-family: "Noto Sans KR", var(--sans); }
+:is(.lang-list, .menu-lang-list) a:lang(zh-Hans) { font-family: "Noto Sans SC", var(--sans); }
+:is(.lang-list, .menu-lang-list) a:lang(zh-Hant) { font-family: "Noto Sans TC", var(--sans); }
 .lang-list a[aria-current="page"]::after, .menu-lang-list a[aria-current="page"]::after {
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pop-coral);
 }

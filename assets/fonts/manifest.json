@@ -39,6 +39,36 @@
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
       "chars": ".Taefhklmorstw、。いえおかきくげこしすずせたつてでとなにのはふべまめもらりるれわをんイジタニペマミムランー一上人仕側具内前動合名味問変意探描映枚比現表見込道鏡",
       "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/ja/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/ja/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/ja/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
+      "missing": ""
     }
   ],
   "en": [
@@ -70,6 +100,46 @@
       "license": "assets/fonts/OFL-ShipporiMincho.txt",
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
       "chars": ",.ACDFSTWYabcdefghiklmnoprstuvwxy·’",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/en/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/en/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/en/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/en/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
       "missing": ""
     }
   ],
@@ -103,6 +173,46 @@
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
       "chars": ".CDNTUabcdefghijklmnopqrstuvwxy·áéíó",
       "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/es/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/es/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/es/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/es/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
+      "missing": ""
     }
   ],
   "fr": [
@@ -134,6 +244,46 @@
       "license": "assets/fonts/OFL-ShipporiMincho.txt",
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
       "chars": ",.CDFTUVabcdefghiklmnoprstuvwxz·àçé’",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/fr/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/fr/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/fr/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/fr/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
       "missing": ""
     }
   ],
@@ -167,6 +317,36 @@
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notoserifkr/NotoSerifKR[wght].ttf",
       "chars": ",.Taefhklmorstw가거교구그께꾸내는니다담도됩두드들듭라람려로를름린마만맞면문미바비사서성수습신씩아않앞없에완요울움으은을의이인임장지직찾청추춰타페표하한함현",
       "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/ko/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/ko/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/ko/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
+      "missing": ""
     }
   ],
   "zh-Hans": [
@@ -199,6 +379,36 @@
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notoserifsc/NotoSerifSC[wght].ttf",
       "chars": ".Taefhiklmnorstw·。一上不两为义了们作你具内创到动变名含在地子字它完对层工帧心必您成我找改时映未来比照画的系者联表要让访起轴达造里镜问间面页，",
       "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hans/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hans/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans TC",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hans/noto-sans-tc.0575cd940a.woff2",
+      "key": "c369288bdf99128d",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanstc/NotoSansTC[wght].ttf",
+      "chars": "中文繁體",
+      "missing": ""
     }
   ],
   "zh-Hant": [
@@ -230,6 +440,36 @@
       "license": "assets/fonts/OFL-NotoSerifCJK.txt",
       "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notoseriftc/NotoSerifTC[wght].ttf",
       "chars": ".Taefhiklmnorstw·。一上不了作你來們內兩具到創動名含在地子字它完對層工心必您成我找改映時未格比為照畫的絡義者聯表裡要訪變讓起軸造達鏡間面頁，",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hant/noto-sans-jp.78811a9fa8.woff2",
+      "key": "26cc784caf9e56ca",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosansjp/NotoSansJP[wght].ttf",
+      "chars": "日本語",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans KR",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hant/noto-sans-kr.eee2cf253d.woff2",
+      "key": "f5fb5498ce7db7fe",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanskr/NotoSansKR[wght].ttf",
+      "chars": "국어한",
+      "missing": ""
+    },
+    {
+      "family": "Noto Sans SC",
+      "weight": "400 700",
+      "file": "assets/fonts/zh-Hant/noto-sans-sc.e89779fb66.woff2",
+      "key": "6a1ee85a44912ce9",
+      "license": "assets/fonts/OFL-NotoSansCJK.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/notosanssc/NotoSansSC[wght].ttf",
+      "chars": "中体文简",
       "missing": ""
     }
   ]

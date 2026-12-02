@@ -272,7 +272,15 @@ for (const l of locales) {
   const scriptText = [l.t.ui.menu, l.t.ui.close, l.t.flip.play, l.t.flip.pause].join('');
   const text = fontText(Object.values(pages), scriptText);
   for (const family of l.fonts) if (!FONTS[family]) throw new Error(`${l.lang}.json: no font source for "${family}" (tools/fonts.mjs)`);
-  const { faces } = await buildLanguageFonts(ROOT, l.lang, l.fonts.map((family) => ({ family, text: isHeadlineFamily(family) ? text.headline : text.all })), manifest[l.lang]);
+  /* The language switchers show every language's name in that language's own body font (core.css), so the
+     page also gets a few characters of the other Japanese, Korean and Chinese fonts. */
+  const bodyFamily = (x) => x.fonts.find((f) => f !== 'DM Sans' && !isHeadlineFamily(f));
+  const nameFonts = locales.filter((t) => t !== l && bodyFamily(t) && bodyFamily(t) !== bodyFamily(l))
+    .map((t) => ({ family: bodyFamily(t), text: t.name }));
+  const { faces } = await buildLanguageFonts(ROOT, l.lang, [
+    ...l.fonts.map((family) => ({ family, text: isHeadlineFamily(family) ? text.headline : text.all })),
+    ...nameFonts,
+  ], manifest[l.lang]);
   manifest[l.lang] = faces;
   /* The 404 page is also served at unknown addresses, so it reaches the fonts from the site root. */
   writeFileSync(join(dir, 'index.html'), pages['index.html'].replace(FONT_HEAD, () => fontHead(faces, data.root)));
