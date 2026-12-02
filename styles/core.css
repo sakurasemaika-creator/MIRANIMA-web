@@ -148,7 +148,7 @@ h1, h2, h3 { text-wrap: balance; }
    and short paragraphs balanced so no line ends on a stranded 「す。」. */
 @supports (word-break: auto-phrase) {
   :lang(ja) :is(h1, h2, h3, dt, dd, small, figcaption, strong, .label, .product-tagline, .frame-text, .menu-list small,
-    .hero-lead, .hero-detail, .product-lead, .contact-intro p, .studio-copy, .fb-caption) {
+    .hero-lead, .hero-detail, .product-body p, .meaning p, .contact-intro p, .studio-copy, .fb-caption, .product-note, .facts-note) {
     word-break: auto-phrase;
   }
 }
