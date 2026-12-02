@@ -49,7 +49,7 @@
   /* Type */
   --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-  --latin: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --latin: "DM Sans", "DM Sans fallback", "Helvetica Neue", Arial, sans-serif;
 
   /* Script-dependent rhythm (overridden per language below) */
   --fs-body-base: 1rem;
@@ -76,6 +76,18 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* While DM Sans loads, a local sans scaled to the same overall width stands in, so lines break in the same
+   places when it arrives (Arial and its metric twins run 3.9% narrower than DM Sans). */
+@font-face {
+  font-family: "DM Sans fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular"), local("Roboto");
+  size-adjust: 103.9%;
+}
+
+/* The same for Shippori Mincho's Latin letters where Georgia is missing (Noto Serif on Android). */
+@font-face { font-family: "Shippori fallback (Noto Serif)"; src: local("Noto Serif"), local("NotoSerif-Regular"); size-adjust: 101.6%; }
+@font-face { font-family: "Shippori fallback (DejaVu Serif)"; src: local("DejaVu Serif"), local("DejaVuSerif"); size-adjust: 94.7%; }
+
 /* ---------- Languages: same set as the NIARIM official site ---------- */
 :root:lang(ko) {
   --serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
@@ -96,10 +108,11 @@
   --lh-body: 1.9;
 }
 :root:is(:lang(en), :lang(es), :lang(fr)) {
-  /* Fallbacks close to Shippori Mincho's Latin widths (Georgia, Noto Serif: within 3%), so the headline keeps
-     its line breaks when the web font arrives. Times New Roman runs 17% narrower. */
-  --serif: "Shippori Mincho", Georgia, "Noto Serif", "DejaVu Serif", serif;
-  --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Fallbacks as wide as Shippori Mincho's Latin letters, so the headline keeps its line breaks when the web font
+     arrives: Georgia (within 3%), then Noto Serif (Android) and DejaVu Serif scaled to the same width (faces below).
+     Times New Roman runs 17% narrower. */
+  --serif: "Shippori Mincho", Georgia, "Shippori fallback (Noto Serif)", "Shippori fallback (DejaVu Serif)", serif;
+  --sans: "DM Sans", "DM Sans fallback", "Helvetica Neue", Arial, sans-serif;
   --fs-body-base: 1.0625rem;
   --fs-body-compact: 1rem;
   --lh-body: 1.65;
