@@ -20,7 +20,7 @@
 .hero-logo-wrap { width: min(100%, 760px); margin-bottom: clamp(18px, 3vw, 34px); }
 .hero-logo { width: 100%; height: auto; }
 
-.hero-label { display: flex; align-items: center; gap: 14px; color: var(--pop-blue); }
+.hero-label { display: flex; align-items: center; gap: 14px; color: var(--pop-blue-ink); }
 .label-rule {
   width: 38px; height: 3px; flex: none;
   border-radius: 99px;
@@ -105,7 +105,7 @@
   font-size: clamp(.875rem, .65rem + 1vw, 1.5rem);
   letter-spacing: .16em;
   line-height: 1.2;
-  color: #748099; /* the dropped letters */
+  color: var(--muted); /* the dropped letters */
   font-weight: 400;
 }
 .nd-cap b { font-weight: 600; color: var(--text); }
@@ -156,8 +156,8 @@
 }
 .meaning { padding: clamp(28px, 3.4vw, 48px) clamp(24px, 4.5vw, 72px) 0 0; }
 .meaning + .meaning { padding-left: clamp(24px, 4.5vw, 72px); padding-right: 0; }
-.meaning-formula { display: flex; gap: 14px; color: var(--pop-blue); }
-.meaning:nth-child(2) .meaning-formula { color: var(--pop-coral); }
+.meaning-formula { display: flex; gap: 14px; color: var(--pop-blue-ink); }
+.meaning:nth-child(2) .meaning-formula { color: var(--pop-coral-ink); }
 .meaning-formula span { color: var(--muted); }
 .meaning-title {
   margin-top: 18px;
@@ -330,7 +330,7 @@
 .fb-onion-icon i:first-child { left: 0; background: #ff9aa2; }
 .fb-onion-icon i:last-child { right: 0; background: #9fa8f5; mix-blend-mode: multiply; }
 .fb-onion[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.fb-onion[aria-pressed="true"]:hover { background: #343c32; }
+.fb-onion[aria-pressed="true"]:hover { background: var(--ink-raised); }
 .fb-caption { color: var(--text-soft); font-size: .9375rem; }
 
 /* Reel: the three steps laid out like key frames on a timeline */
@@ -349,7 +349,7 @@
   position: absolute; left: 0; right: 0; top: 0;
   height: 9px;
   border-top: 1px solid var(--ink);
-  background: repeating-linear-gradient(90deg, rgba(32, 37, 31, .35) 0 1px, transparent 1px 12px);
+  background: repeating-linear-gradient(90deg, rgba(38, 51, 77, .35) 0 1px, transparent 1px 12px);
 }
 .frame { position: relative; min-width: 0; }
 .frame-no {
@@ -402,7 +402,7 @@
 .product-note {
   margin-top: clamp(40px, 5vw, 64px);
   padding-top: 16px;
-  border-top: 1px solid rgba(32, 37, 31, .14);
+  border-top: 1px solid rgba(38, 51, 77, .14);
   color: var(--muted);
   font-size: var(--fs-small);
 }
@@ -458,24 +458,26 @@
 .fact-link .icon {
   display: inline-block; vertical-align: -1px;
   width: 13px; height: 13px; margin-left: 10px;
-  color: var(--pop-blue);
+  color: var(--pop-blue-ink);
   transition: transform .25s var(--ease);
 }
 .fact-link:hover { color: var(--pop-blue); border-color: var(--pop-blue); }
 .facts-note { max-width: 40em; margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
 .facts-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.facts-note a:hover { color: var(--lime-ink); }
+.facts-note a:hover { color: var(--pop-blue-ink); }
 .fact-link:hover .icon { transform: translate(2px, -2px); }
 
 /* ---------- 04 Contact ---------- */
 .contact {
-  background: linear-gradient(130deg, #2c477a, #4381f5 68%, #8973ec);
+  /* deep enough everywhere for the yellow address (4.7:1) and white body text (6.6:1) */
+  --on-pop-muted: #e8edf8;
+  background: linear-gradient(130deg, #24375f, #1a56c6 68%, #6348bd);
   color: #fff;
   padding-bottom: clamp(72px, 8vw, 120px);
 }
 .contact .sec-head { border-top-color: rgba(255, 255, 255, .35); }
-.contact .sec-index, .contact .contact-intro p { color: rgba(255, 255, 255, .82); }
-.sec-head-dark .sec-index span { color: var(--on-ink-muted); }
+.contact .sec-index, .contact .contact-intro p { color: var(--on-pop-muted); }
+.sec-head-dark .sec-index span { color: var(--on-pop-muted); }
 .contact :focus-visible { outline-color: var(--lime); }
 
 .contact-grid {
@@ -522,7 +524,7 @@
 .mail-label { display: grid; gap: 6px; color: var(--on-ink); }
 .mail-label .mail-sub {
   font-family: var(--sans); font-size: var(--fs-small); font-weight: 400;
-  letter-spacing: .04em; text-transform: none; color: var(--on-ink-muted);
+  letter-spacing: .04em; text-transform: none; color: var(--on-pop-muted);
 }
 /* Address size follows the space available so it always sits on one line. */
 .mail-target { container-type: inline-size; min-width: 0; }
@@ -613,7 +615,7 @@
   .hero-logo-wrap { width: min(100%, 520px); margin-bottom: 20px; }
   .hero-title { font-size: clamp(1.5rem, 7.2cqi, 2.5rem); line-height: 1.38; }
   .hero-foot { margin-top: 32px; }
-  .contact { background: linear-gradient(155deg, #2c477a, #4381f5 70%, #8973ec); }
+  .contact { background: linear-gradient(155deg, #24375f, #1a56c6 70%, #6348bd); }
 }
 
 @media (max-width: 600px) {
