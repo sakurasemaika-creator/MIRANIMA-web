@@ -185,7 +185,7 @@
           <p>{{t.product.body}}</p>
           <div class="product-actions">
             <a class="btn btn-niarim" href="{{niarimUrl}}" target="_blank" rel="noopener">{{t.product.site}}<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
-            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
+            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}" style="{{badgeArt}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
           </div>{{{storeNote}}}
         </div>
       </div>
@@ -265,7 +265,7 @@
             <div class="fact">
               <dt>{{t.studio.legal}}</dt>
               <dd>
-                <a class="fact-link" href="{{legalUrl}}" target="_blank" rel="noopener">{{t.studio.legalLink}}<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
+                <a class="fact-link" href="{{legalUrl}}" target="_blank" rel="noopener">{{{legalLinkText}}}<span class="visually-hidden">{{t.a11y.newTab}}</span></a>
                 <small>{{t.studio.legalNote}}</small>
               </dd>
             </div>

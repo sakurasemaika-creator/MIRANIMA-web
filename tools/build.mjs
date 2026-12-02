@@ -22,8 +22,11 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const ORDER = ['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'];
 const PLAY_HL = { ja: 'ja', en: 'en', es: 'es', fr: 'fr', ko: 'ko', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
 const CAPTURE_BASE = 'https://niarim.miranima-studio.com/assets/images/app-captures/';
-/* Official Google Play badges in each page language, hosted by the NIARIM official site. */
+/* Official Google Play badges in each page language, hosted by the NIARIM official site.
+   BADGE_ART: where the artwork sits inside each 646 × 250 file (x, y, width, height), measured from the
+   files on the NIARIM site; the page trims the transparent space around it. Re-measure if the files change. */
 const BADGE_BASE = 'https://niarim.miranima-studio.com/assets/badges/google-play/';
+const BADGE_ART = { en: [41, 41, 564, 168], default: [0, 29, 646, 192] };
 
 const sandbox = { window: {} };
 vm.runInNewContext(read('site.config.js'), sandbox);
@@ -38,6 +41,14 @@ const notFoundTemplate = read('src/404.html');
 const esc = (value) => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+/* Keeps a trailing icon on the same line as the last word (CJK: the last two characters). */
+const ARROW_NE = '<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg>';
+function withTrailingIcon(text, lang, icon = ARROW_NE) {
+  const cjk = /^(ja|zh)/.test(lang);
+  const match = cjk ? /^([\s\S]*?)(\S{1,2})$/.exec(text) : /^([\s\S]*?)(\S+)$/.exec(text);
+  if (!match) return esc(text) + icon;
+  return `${esc(match[1])}<span class="nowrap">${esc(match[2])}${icon}</span>`;
+}
 const withQuery = (url, key, value) => `${url}${url.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}`;
 
 function render(tpl, data, label) {
@@ -163,6 +174,8 @@ for (const l of locales) {
     storeNote: l.t.product.storeNote ? `\n          <p class="product-store-note" id="store-note">${esc(l.t.product.storeNote)}</p>` : '',
     storeDescribedBy: l.t.product.storeNote ? ' aria-describedby="store-note"' : '',
     badgeUrl: `${BADGE_BASE}${l.lang}.webp`,
+    badgeArt: ((a) => `--art-x:${a[0]};--art-y:${a[1]};--art-w:${a[2]};--art-h:${a[3]}`)(BADGE_ART[l.lang] || BADGE_ART.default),
+    legalLinkText: withTrailingIcon(l.t.studio.legalLink, l.lang),
     langItems: locales.map((target) => (
       `          <li><a href="${relLink(l, target)}" hreflang="${target.lang}" lang="${target.lang}"${target.lang === l.lang ? ' aria-current="page"' : ''}>${esc(target.name)}</a></li>`
     )).join('\n'),

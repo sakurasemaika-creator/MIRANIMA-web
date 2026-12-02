@@ -8,17 +8,31 @@
   position: relative;
   display: flex; flex-direction: column;
   min-height: calc(100svh - var(--header-h));
-  padding-top: clamp(28px, 5vh, 70px);
+  padding-top: clamp(36px, 7vh, 88px);
   background:
+    /* ends in the colour the next section starts with, so the tints never stop at a hard edge */
+    linear-gradient(180deg, rgba(255, 249, 239, 0) 70%, #fff9ef),
     radial-gradient(ellipse at 88% 12%, rgba(137, 115, 236, .16), transparent 34%),
     radial-gradient(ellipse at 10% 92%, rgba(49, 199, 193, .10), transparent 35%),
     linear-gradient(180deg, #fffdf8 0%, #fff8ed 100%);
 }
-.hero-grid { flex: 1; display: block; }
-.hero-copy { container-type: inline-size; max-width: 920px; margin-inline: auto; }
+.hero-grid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.hero-copy { container-type: inline-size; width: 100%; max-width: 920px; margin-inline: auto; }
 
-.hero-logo-wrap { width: min(100%, 760px); margin-bottom: clamp(18px, 3vw, 34px); }
-.hero-logo { width: 100%; height: auto; }
+/* The wordmark file keeps clear space around the artwork (x 119–2216, y 118–451 of 2400 × 560).
+   The frame shows only the artwork, so its left edge lines up with the text below. */
+.hero-logo-wrap {
+  width: min(100%, 664px);
+  aspect-ratio: 2097 / 333;
+  margin-bottom: clamp(32px, 5vw, 56px);
+  overflow: hidden;
+}
+.hero-logo {
+  width: calc(100% * 2400 / 2097);
+  max-width: none;
+  height: auto;
+  margin: calc(-118 / 2097 * 100%) 0 0 calc(-119 / 2097 * 100%);
+}
 
 .hero-label { display: flex; align-items: center; gap: 14px; color: var(--pop-blue-ink); }
 .label-rule {
@@ -220,17 +234,30 @@
 .product-body > p { color: var(--text-soft); }
 .product-body > p + p { margin-top: 12px; }
 .product-body .product-lead { color: var(--text); font-size: var(--fs-lead); font-weight: 500; line-height: 1.9; }
-.product-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: clamp(12px, 2vw, 24px); margin-top: 32px; }
-.product-actions > .btn-niarim { flex: 0 1 auto; min-width: 0; padding-inline: clamp(.65em, 1.1vw, 1.5em); white-space: nowrap; }
+/* One row while both fit at a readable size; on a narrow phone the badge moves under the button. */
+.product-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; margin-top: 32px; }
+.product-actions > .btn-niarim { flex: none; white-space: nowrap; }
 .btn-niarim { background: var(--niarim); color: #20251f; box-shadow: 0 5px 0 var(--niarim-ink); }
 .product-store-note { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
 .btn-niarim:hover { background: #ff7892; }
 .btn-niarim:hover .icon { transform: translate(2px, -2px); }
 
 /* Official Google Play badge */
-.nr-play-badge-link { display: inline-flex; flex: 0 1 170px; align-items: center; min-width: 112px; line-height: 0; max-width: 100%; }
-.nr-play-badge { display: block; width: 100%; max-width: 170px; height: auto; aspect-ratio: 646 / 250; object-fit: contain; }
-.nr-play-badge-link:focus-visible { outline: 2px solid var(--pop-blue); outline-offset: 4px; border-radius: 6px; }
+/* Official Google Play badge, as tall as the button next to it. The badge files keep transparent space
+   around the artwork (--art-x/y/w/h, in pixels of the 646 × 250 file); the negative margins leave the
+   link exactly the size of the artwork, so it lines up with the button and takes a snug focus ring. */
+.nr-play-badge-link { --badge-h: 52px; display: inline-flex; flex: none; line-height: 0; border-radius: 8px; }
+.nr-play-badge {
+  display: block;
+  width: auto; max-width: none;
+  height: calc(var(--badge-h) * 250 / var(--art-h));
+  margin:
+    calc(var(--badge-h) * var(--art-y) / var(--art-h) * -1)
+    calc(var(--badge-h) * (646 - var(--art-x) - var(--art-w)) / var(--art-h) * -1)
+    calc(var(--badge-h) * (250 - var(--art-y) - var(--art-h)) / var(--art-h) * -1)
+    calc(var(--badge-h) * var(--art-x) / var(--art-h) * -1);
+}
+.nr-play-badge-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* Flipbook: the "ball bounce" sample played one frame at a time */
 .flipbook {
@@ -431,7 +458,7 @@
   font-weight: 500;
   letter-spacing: .3em;
   line-height: 1.6;
-  color: var(--pop-blue);
+  color: var(--pop-blue-ink);
   margin-left: .1em;
 }
 .studio-copy { max-width: 25em; margin-top: 28px; color: var(--text-soft); }
@@ -448,20 +475,18 @@
 .fact dd { font-size: 1rem; line-height: 1.9; }
 .fact dd small { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-small); }
 .fact-link {
-  display: inline;
-  padding-bottom: 2px;
-  border-bottom: 1px solid #d7e6f4;
-  border-radius: 999px;
   font-weight: 500;
-  transition: color .2s var(--ease), border-color .2s var(--ease);
+  text-decoration: underline 1px var(--line-strong);
+  text-underline-offset: .32em;
+  transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
 }
 .fact-link .icon {
   display: inline-block; vertical-align: -1px;
-  width: 13px; height: 13px; margin-left: 10px;
+  width: 13px; height: 13px; margin-left: 8px;
   color: var(--pop-blue-ink);
   transition: transform .25s var(--ease);
 }
-.fact-link:hover { color: var(--pop-blue); border-color: var(--pop-blue); }
+.fact-link:hover { color: var(--pop-blue-ink); text-decoration-color: currentColor; }
 .facts-note { max-width: 40em; margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
 .facts-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .facts-note a:hover { color: var(--pop-blue-ink); }
@@ -558,7 +583,6 @@
 
 @media (max-width: 900px) {
   .hero-title { font-size: clamp(1.45rem, 5.7cqi, 2.9rem); }
-  .hero-logo-wrap { margin-bottom: 22px; }
 }
 
 @media (max-width: 860px) {
@@ -579,6 +603,7 @@
   .reel { margin-inline: calc(-1 * var(--gutter)); }
   .reel-scroller {
     overflow-x: auto;
+    padding-top: 8px; /* room for the key-frame markers, which sit on the ruler */
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     overscroll-behavior-x: contain;
@@ -611,8 +636,8 @@
 }
 
 @media (max-width: 680px) {
-  .hero { padding-top: 30px; }
-  .hero-logo-wrap { width: min(100%, 520px); margin-bottom: 20px; }
+  .hero { padding-top: 36px; }
+  .hero-logo-wrap { width: min(100%, 454px); }
   .hero-title { font-size: clamp(1.5rem, 7.2cqi, 2.5rem); line-height: 1.38; }
   .hero-foot { margin-top: 32px; }
   .contact { background: linear-gradient(155deg, #24375f, #1a56c6 70%, #6348bd); }
@@ -626,10 +651,9 @@
   .nd-seam { top: -22px; bottom: -22px; }
   .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .contact-mark { grid-row: 1; width: 56px; }
-  .product-actions { gap: 10px; }
-  .product-actions .btn { width: 100%; justify-content: space-between; }
-  .product-actions > .btn-niarim { font-size: clamp(.66rem, 2.7vw, .84rem); padding-inline: .65em; gap: .5em; }
-  .product-actions > .nr-play-badge-link { flex-basis: clamp(112px, 36vw, 150px); min-width: 104px; }
+  .product-actions { gap: 16px 14px; }
+  .product-actions > .btn-niarim { min-height: 48px; padding-inline: 18px; gap: .7em; font-size: .875rem; }
+  .nr-play-badge-link { --badge-h: 48px; }
 }
 
 /* ---------- Script-specific headline settings ---------- */

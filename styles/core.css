@@ -286,7 +286,14 @@ h1, h2, h3 { text-wrap: balance; }
   display: inline-flex; align-items: center;
   min-height: 44px;
 }
-.brand-logo { width: clamp(132px, 13vw, 190px); height: auto; object-fit: contain; }
+/* The wordmark file keeps clear space around the artwork (it starts 119/2400 of the width in):
+   pull it back so the artwork itself lines up with the page edge. */
+.brand-logo, .footer-logo {
+  width: var(--logo-w);
+  height: auto;
+  margin-left: calc(var(--logo-w) * -119 / 2400);
+}
+.brand-logo { --logo-w: clamp(132px, 13vw, 190px); }
 
 .nav { display: flex; align-items: center; gap: clamp(24px, 3vw, 44px); }
 .nav-list { display: flex; gap: clamp(20px, 2.6vw, 40px); }
@@ -443,7 +450,7 @@ html.menu-open { overflow: hidden; }
   border-top: 1px solid rgba(255, 255, 255, .22);
 }
 .brand-on-ink { color: var(--on-ink); }
-.footer-logo { width: clamp(130px, 12vw, 180px); height: auto; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12)); }
+.footer-logo { --logo-w: clamp(130px, 12vw, 180px); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12)); }
 .footer-motto { font-family: var(--serif); font-size: .9375rem; color: var(--on-ink-muted); }
 .footer-top {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
@@ -468,8 +475,8 @@ html.menu-open { overflow: hidden; }
 }
 
 @media (max-width: 680px) {
-  .brand-logo { width: 124px; }
-  .footer-logo { width: 140px; }
+  .brand-logo { --logo-w: 124px; }
+  .footer-logo { --logo-w: 140px; }
 }
 
 @media (max-width: 600px) {
