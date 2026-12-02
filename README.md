@@ -40,6 +40,29 @@ node tools/build.mjs
 `index.html`・`404.html`・`en/` などの各言語フォルダ・`sitemap.xml` は生成物なので、直接編集しないでください。
 SNS共有画像（`assets/og/<言語>.png`）を作り直すときは `node tools/render-og.mjs`（Playwrightが必要）を実行します。
 
+## Development and browser tests
+
+The published site remains static HTML, CSS and JavaScript. Node.js 22 or newer is used only for local build tools and browser tests.
+
+Install the development dependencies and Chromium:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Run the site build and Playwright end-to-end tests:
+
+```bash
+npm test
+```
+
+The test suite checks all seven language pages, the main navigation links and mobile navigation. To regenerate the social preview images, run:
+
+```bash
+npm run render:og
+```
+
 ## Project files
 
 - src/template.html — 全言語共通のページ構造（`{{...}}` が文言・設定の差し込み位置）
