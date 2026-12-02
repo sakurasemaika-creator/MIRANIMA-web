@@ -353,11 +353,7 @@
   background: var(--lime);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.flipbook.is-playing /* The button keeps the width of its longer label, so the onion-skin button beside it stays put. */
-.fb-play-label { display: inline-grid; text-align: left; }
-.fb-play-label > * { grid-area: 1 / 1; }
-.fb-play-sizer { visibility: hidden; height: 0; overflow: hidden; }
-.fb-play-icon {
+.flipbook.is-playing .fb-play-icon {
   clip-path: none;
   background: linear-gradient(90deg, var(--lime) 0 35%, transparent 35% 65%, var(--lime) 65% 100%);
 }
@@ -630,8 +626,7 @@
   .reel-track::before { left: var(--gutter); right: var(--gutter); }
   .frame { scroll-snap-align: start; }
   .phone { border-radius: 28px; padding: 7px; }
-  .phone picture { display: block; }
-.phone img { border-radius: 22px; }
+  .phone img { border-radius: 22px; }
   .reel-controls {
     display: flex; align-items: center; justify-content: space-between;
     margin-top: 28px; padding-inline: var(--gutter);
