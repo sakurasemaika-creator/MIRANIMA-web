@@ -170,8 +170,9 @@ const sortedChars = (text) => [...new Set([...text].filter((c) => !/\s/.test(c))
  * @returns { faces: [{ family, weight, file, chars, missing }], changed }
  */
 export async function buildLanguageFonts(root, lang, families, manifest = []) {
-  const subsetFont = require('subset-font');
-  const tool = `subset-font ${require('subset-font/package.json').version}`;
+  /* The pinned tool version is part of each file's key; it is read from package.json, so a build whose text
+     did not change needs neither node_modules nor the network. */
+  const tool = `subset-font ${JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies['subset-font']}`;
   const dir = join(root, 'assets/fonts', lang);
   mkdirSync(dir, { recursive: true });
   const faces = [];
@@ -186,6 +187,7 @@ export async function buildLanguageFonts(root, lang, families, manifest = []) {
         faces.push(previous);
         continue;
       }
+      const subsetFont = require('subset-font');
       const original = await loadSource(root, src);
       const available = sfntChars(original);
       const missing = [...chars].filter((c) => !available.has(c.codePointAt(0))).join('');
