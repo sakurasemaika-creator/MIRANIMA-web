@@ -108,7 +108,7 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="{{root}}assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="{{root}}assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560" fetchpriority="high"></div>
         <p class="label hero-label" lang="en"><span class="label-rule" aria-hidden="true"></span>Independent software brand — Japan</p>
         <h1 class="hero-title" id="hero-title">{{{t.hero.title}}}</h1>
         <p class="hero-lead">{{t.hero.lead}}</p>
@@ -123,7 +123,7 @@
 
     <div class="container hero-foot">
       <p class="label" lang="en">Tools that follow the maker</p>
-      <p class="label hero-foot-meta" lang="en">Mirror + Anima<span aria-hidden="true">／</span>Mirai + Animation</p>
+      <p class="label hero-foot-meta" lang="en"><span class="nowrap">Mirror + Anima</span><span class="hero-foot-sep" aria-hidden="true">／</span><span class="nowrap">Mirai + Animation</span></p>
     </div>
   </section>
 
@@ -178,8 +178,8 @@
       <div class="product-intro">
         <div class="product-id">
           <h2 class="product-name" id="niarim-title">
-            <img class="product-brand-icon" src="{{root}}assets/niarim-app-logo.svg?v=1" alt="" width="1200" height="1200" decoding="async">
-            <img class="product-brand-wordmark" src="{{root}}assets/niarim-title-logo.svg?v=1" alt="NIARIM" width="3470" height="690" decoding="async">
+            <img class="product-brand-icon" src="{{root}}assets/niarim-app-logo.svg?v=1" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+            <img class="product-brand-wordmark" src="{{root}}assets/niarim-title-logo.svg?v=1" alt="NIARIM" width="3470" height="690" loading="lazy" decoding="async">
           </h2>
           <p class="product-tagline">{{t.product.tagline}}</p>
         </div>
@@ -188,7 +188,7 @@
           <p>{{t.product.body}}</p>
           <div class="product-actions">
             <a class="btn btn-niarim" href="{{niarimUrl}}" target="_blank" rel="noopener">{{t.product.site}}<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
-            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}" style="{{badgeArt}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
+            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" loading="lazy" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}" style="{{badgeArt}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
           </div>{{{storeNote}}}
         </div>
       </div>
@@ -206,7 +206,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.01</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="{{captureBase}}canvas{{captureSuffix}}.webp" alt="{{t.reel.s1Alt}}" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}canvas{{captureSuffix}}.avif"><img src="{{captureBase}}canvas{{captureSuffix}}.webp" alt="{{t.reel.s1Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">01 — Draw</span>
                   <strong class="frame-title">{{t.reel.s1Title}}</strong>
@@ -217,7 +217,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.02</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="{{captureBase}}onion-skin{{captureSuffix}}.webp" alt="{{t.reel.s2Alt}}" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}onion-skin{{captureSuffix}}.avif"><img src="{{captureBase}}onion-skin{{captureSuffix}}.webp" alt="{{t.reel.s2Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">02 — Check motion</span>
                   <strong class="frame-title">{{t.reel.s2Title}}</strong>
@@ -228,7 +228,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.03</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="{{captureBase}}timeline{{captureSuffix}}.webp" alt="{{t.reel.s3Alt}}" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}timeline{{captureSuffix}}.avif"><img src="{{captureBase}}timeline{{captureSuffix}}.webp" alt="{{t.reel.s3Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">03 — Arrange</span>
                   <strong class="frame-title">{{t.reel.s3Title}}</strong>
@@ -290,7 +290,7 @@
           <h2 class="contact-title" id="contact-title">{{t.contact.title}}</h2>
           <p>{{t.contact.text}}</p>{{{contactNote}}}
         </div>
-        <img class="contact-mark" src="{{root}}assets/favicon.svg?v=5" alt="" width="64" height="64">
+        <img class="contact-mark" src="{{root}}assets/favicon.svg?v=5" alt="" width="64" height="64" loading="lazy" decoding="async">
       </div>
 
       <ul class="mails">

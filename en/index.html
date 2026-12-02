@@ -164,7 +164,7 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="../assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560"></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560" fetchpriority="high"></div>
         <p class="label hero-label" lang="en"><span class="label-rule" aria-hidden="true"></span>Independent software brand — Japan</p>
         <h1 class="hero-title" id="hero-title">You don’t have to change how you express yourself to fit your tools.</h1>
         <p class="hero-lead">What you want to draw and how you make it are different for everyone. Rather than asking creators to work around their tools, MIRANIMA designs tools starting from what they want to express.</p>
@@ -179,7 +179,7 @@
 
     <div class="container hero-foot">
       <p class="label" lang="en">Tools that follow the maker</p>
-      <p class="label hero-foot-meta" lang="en">Mirror + Anima<span aria-hidden="true">／</span>Mirai + Animation</p>
+      <p class="label hero-foot-meta" lang="en"><span class="nowrap">Mirror + Anima</span><span class="hero-foot-sep" aria-hidden="true">／</span><span class="nowrap">Mirai + Animation</span></p>
     </div>
   </section>
 
@@ -234,8 +234,8 @@
       <div class="product-intro">
         <div class="product-id">
           <h2 class="product-name" id="niarim-title">
-            <img class="product-brand-icon" src="../assets/niarim-app-logo.svg?v=1" alt="" width="1200" height="1200" decoding="async">
-            <img class="product-brand-wordmark" src="../assets/niarim-title-logo.svg?v=1" alt="NIARIM" width="3470" height="690" decoding="async">
+            <img class="product-brand-icon" src="../assets/niarim-app-logo.svg?v=1" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+            <img class="product-brand-wordmark" src="../assets/niarim-title-logo.svg?v=1" alt="NIARIM" width="3470" height="690" loading="lazy" decoding="async">
           </h2>
           <p class="product-tagline">Draw one frame at a time, and set it in motion.</p>
         </div>
@@ -244,7 +244,7 @@
           <p>Draw on the canvas, lay the next frame over it, and refine the motion as you play it back. From drawing and editing to audio editing and video export, the whole process happens in one app.</p>
           <div class="product-actions">
             <a class="btn btn-niarim" href="https://niarim.miranima-studio.com/?lang=en" target="_blank" rel="noopener">NIARIM official site<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
-            <a class="nr-play-badge-link" href="https://play.google.com/store/apps/details?id=com.niarim.niarim&amp;hl=en" target="_blank" rel="noopener noreferrer"><img class="nr-play-badge" width="646" height="250" decoding="async" alt="View on Google Play" src="https://niarim.miranima-studio.com/assets/badges/google-play/en.webp" style="--art-x:41;--art-y:41;--art-w:564;--art-h:168"><span class="visually-hidden">(opens in a new tab)</span></a>
+            <a class="nr-play-badge-link" href="https://play.google.com/store/apps/details?id=com.niarim.niarim&amp;hl=en" target="_blank" rel="noopener noreferrer"><img class="nr-play-badge" width="646" height="250" loading="lazy" decoding="async" alt="View on Google Play" src="https://niarim.miranima-studio.com/assets/badges/google-play/en.webp" style="--art-x:41;--art-y:41;--art-w:564;--art-h:168"><span class="visually-hidden">(opens in a new tab)</span></a>
           </div>
         </div>
       </div>
@@ -290,7 +290,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.01</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/canvas-en.webp" alt="The NIARIM canvas with a ball being drawn, from the actual app" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="https://niarim.miranima-studio.com/assets/images/app-captures/canvas-en.avif"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/canvas-en.webp" alt="The NIARIM canvas with a ball being drawn, from the actual app" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">01 — Draw</span>
                   <strong class="frame-title">Draw, frame by frame.</strong>
@@ -301,7 +301,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.02</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/onion-skin-en.webp" alt="NIARIM’s onion skin, showing the frames before and after" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="https://niarim.miranima-studio.com/assets/images/app-captures/onion-skin-en.avif"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/onion-skin-en.webp" alt="NIARIM’s onion skin, showing the frames before and after" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">02 — Check motion</span>
                   <strong class="frame-title">Compare the motion.</strong>
@@ -312,7 +312,7 @@
             <li class="frame">
               <p class="frame-no" aria-hidden="true">F.03</p>
               <figure class="frame-fig">
-                <div class="phone"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/timeline-en.webp" alt="The NIARIM timeline, with frames and clips arranged for editing" width="640" height="1138" loading="lazy" decoding="async"></div>
+                <div class="phone"><picture><source type="image/avif" srcset="https://niarim.miranima-studio.com/assets/images/app-captures/timeline-en.avif"><img src="https://niarim.miranima-studio.com/assets/images/app-captures/timeline-en.webp" alt="The NIARIM timeline, with frames and clips arranged for editing" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">03 — Arrange</span>
                   <strong class="frame-title">Finish on the timeline.</strong>
@@ -376,7 +376,7 @@
           <p>For questions about our products, business inquiries or collaboration proposals, please contact us by email. We’ll review your message and get back to you.</p>
           <p class="contact-note">MIRANIMA is run by one developer in Japan. You’re welcome to write in English: messages are translated into Japanese to be read, and replies are written with the help of translation tools, so they may take a little longer and be fairly simple.</p>
         </div>
-        <img class="contact-mark" src="../assets/favicon.svg?v=5" alt="" width="64" height="64">
+        <img class="contact-mark" src="../assets/favicon.svg?v=5" alt="" width="64" height="64" loading="lazy" decoding="async">
       </div>
 
       <ul class="mails">

@@ -82,7 +82,7 @@
   color: var(--muted);
 }
 .hero-foot-meta { color: #596780; }
-.hero-foot-meta span { margin-inline: .6em; color: var(--faint); }
+.hero-foot-sep { margin-inline: .6em; color: var(--faint); }
 
 /* ---------- 01 Name ---------- */
 .name { background: linear-gradient(180deg, #fff9ef, #fffdf8); }
@@ -240,6 +240,7 @@
 .btn-niarim { background: var(--niarim); color: #20251f; box-shadow: 0 5px 0 var(--niarim-ink); }
 .product-store-note { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
 .btn-niarim:hover { background: #ff7892; }
+.btn-niarim:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--niarim-ink); }
 .btn-niarim:hover .icon { transform: translate(2px, -2px); }
 
 /* Official Google Play badge */
@@ -412,6 +413,7 @@
   background: var(--bezel);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -30px rgba(40, 40, 56, .45);
 }
+.phone picture { display: block; }
 .phone img {
   width: 100%;
   aspect-ratio: 640 / 1138;
@@ -628,7 +630,8 @@
   .reel-track::before { left: var(--gutter); right: var(--gutter); }
   .frame { scroll-snap-align: start; }
   .phone { border-radius: 28px; padding: 7px; }
-  .phone img { border-radius: 22px; }
+  .phone picture { display: block; }
+.phone img { border-radius: 22px; }
   .reel-controls {
     display: flex; align-items: center; justify-content: space-between;
     margin-top: 28px; padding-inline: var(--gutter);
