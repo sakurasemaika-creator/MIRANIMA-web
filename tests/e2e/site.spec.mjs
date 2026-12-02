@@ -145,3 +145,23 @@ test('social preview images are complete 1200 × 630 pictures', async ({ page })
   }))));
   expect(sizes).toEqual(['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'].map((lang) => `${lang} 1200x630`));
 });
+
+test('the playback demo rests on the squash frame with reduced motion, and its button shows the right symbol', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.route(/fonts\.(googleapis|gstatic)\.com|niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const play = page.locator('[data-fb-play]');
+  const icon = page.locator('.fb-play-icon');
+  await expect(page.locator('[data-fb-cell="4"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-fb-onion]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(icon).toHaveCSS('clip-path', /polygon/); // play triangle while stopped
+  const width = (await play.boundingBox()).width;
+
+  await play.click();
+  await expect(page.locator('[data-flipbook]')).toHaveClass(/is-playing/);
+  await expect(icon).toHaveCSS('clip-path', 'none'); // pause bars while playing
+  expect((await play.boundingBox()).width, 'the button keeps its width').toBeCloseTo(width, 1);
+  await context.close();
+});
