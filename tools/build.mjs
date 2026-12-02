@@ -192,15 +192,30 @@ function flipbook(t) {
   ].join('\n');
 }
 
-const jsonld = JSON.stringify({
+/* Structured data: the studio, and this language version of its website. */
+const jsonld = (l) => JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'MIRANIMA',
-  alternateName: 'ミラニマ',
-  url: SITE,
-  logo: `${SITE}assets/apple-touch-icon.png`,
-  email: config.contactEmail,
-  brand: { '@type': 'Brand', name: 'NIARIM', url: config.niarimUrl },
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}#organization`,
+      name: 'MIRANIMA',
+      alternateName: 'ミラニマ',
+      url: SITE,
+      logo: `${SITE}assets/apple-touch-icon.png`,
+      email: config.contactEmail,
+      brand: { '@type': 'Brand', name: 'NIARIM', url: config.niarimUrl },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE + l.path}#website`,
+      url: SITE + l.path,
+      name: 'MIRANIMA',
+      description: l.t.meta.description,
+      inLanguage: l.lang,
+      publisher: { '@id': `${SITE}#organization` },
+    },
+  ],
 }, null, 2).replace(/^/gm, '  ');
 
 const alternates = [
@@ -225,7 +240,8 @@ for (const l of locales) {
     contactEmail: config.contactEmail,
     supportEmail: config.supportEmail,
     alternates,
-    jsonld,
+    jsonld: jsonld(l),
+    ogLocaleAlternates: locales.filter((a) => a !== l).map((a) => `  <meta property="og:locale:alternate" content="${a.ogLocale}">`).join('\n'),
     flipbook: flipbook(l.t),
     /* Shown on translated pages only (empty in Japanese): who replies and how, and which text prevails. */
     contactNote: l.t.contact.languageNote ? `\n          <p class="contact-note">${esc(l.t.contact.languageNote)}</p>` : '',

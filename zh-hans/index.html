@@ -21,14 +21,22 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MIRANIMA">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:title" content="MIRANIMA — 不必为了工具，改变你的表达。">
   <meta property="og:description" content="从创作者想要表达的东西出发构思工具。手绘动画制作应用 NIARIM 背后的软件品牌。">
   <meta property="og:url" content="https://miranima-studio.com/zh-hans/">
-  <meta property="og:image" content="https://miranima-studio.com/assets/og/zh-Hans.png?v=2">
+  <meta property="og:image" content="https://miranima-studio.com/assets/og/zh-Hans.png?v=3">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MIRANIMA — 不必为了工具，改变你的表达。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="MIRANIMA — 不必为了工具，改变你的表达。">
 
   <link rel="icon" href="../assets/favicon.svg?v=5" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=4">
@@ -52,17 +60,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MIRANIMA",
-    "alternateName": "ミラニマ",
-    "url": "https://miranima-studio.com/",
-    "logo": "https://miranima-studio.com/assets/apple-touch-icon.png",
-    "email": "contact@miranima-studio.com",
-    "brand": {
-      "@type": "Brand",
-      "name": "NIARIM",
-      "url": "https://niarim.miranima-studio.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://miranima-studio.com/#organization",
+        "name": "MIRANIMA",
+        "alternateName": "ミラニマ",
+        "url": "https://miranima-studio.com/",
+        "logo": "https://miranima-studio.com/assets/apple-touch-icon.png",
+        "email": "contact@miranima-studio.com",
+        "brand": {
+          "@type": "Brand",
+          "name": "NIARIM",
+          "url": "https://niarim.miranima-studio.com/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://miranima-studio.com/zh-hans/#website",
+        "url": "https://miranima-studio.com/zh-hans/",
+        "name": "MIRANIMA",
+        "description": "MIRANIMA 是来自日本的软件品牌，从创作者想要表达的东西出发构思工具。我们开发并提供 Android 手绘动画制作应用 NIARIM。",
+        "inLanguage": "zh-Hans",
+        "publisher": {
+          "@id": "https://miranima-studio.com/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>

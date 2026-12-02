@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Renders the social share image for every language: assets/og/<lang>.png (1200×630).
- * Development tool only. Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium).
+ * Development tool only. Needs Playwright with Chromium (npm install && npx playwright install chromium,
+ * or point PLAYWRIGHT_CHROMIUM_EXECUTABLE at an installed Chromium).
  * Usage: node tools/render-og.mjs
  */
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -19,42 +20,44 @@ const SERIF = {
   ko: '"Noto Serif KR"', 'zh-Hans': '"Noto Serif SC"', 'zh-Hant': '"Noto Serif TC"',
 };
 const LATIN = new Set(['en', 'es', 'fr']);
-const MARK = readFileSync(join(ROOT, 'assets/favicon.svg'), 'utf8')
-  .replace(/^<\\?xml[^>]*>\\s*/, '')
-  .replace(/<svg\\b[^>]*>/, '<svg viewBox="100 80 375 375" aria-hidden="true">');
+/* The Big Pop wordmark; its artwork sits at x 119–2216, y 118–451 of the 2400 × 560 file. */
+const LOGO = `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'assets/logo-big-pop.svg')).toString('base64')}`;
 
 const page = (l) => {
   const latin = LATIN.has(l.lang);
+  const size = latin ? 62 : (l.lang === 'ko' ? 62 : 68);
   return `<!doctype html><html lang="${l.lang}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${l.fonts}&display=block">
 <style>
 html,body{margin:0}
-body{width:1200px;height:630px;background:#f5f3ed;color:#20251f;position:relative;overflow:hidden;font-family:"DM Sans",sans-serif}
-.l{position:absolute;left:84px;top:78px;margin:0;font-size:15px;font-weight:600;letter-spacing:.16em;color:#5f665c;display:flex;gap:14px;align-items:center}
-.l i{width:32px;height:1px;background:#20251f;display:block}
-h1{position:absolute;left:80px;top:${latin ? 168 : 170}px;width:${latin ? 640 : 740}px;margin:0;font-family:${SERIF[l.lang]},serif;font-weight:500;
-  font-size:${latin ? 56 : (l.lang === 'ko' ? 54 : 62)}px;line-height:${latin ? 1.14 : 1.42};letter-spacing:${latin ? '-.01em' : (l.lang === 'ko' ? '0' : '.03em')};
+body{width:1200px;height:630px;position:relative;overflow:hidden;color:#26334d;font-family:"DM Sans",sans-serif;
+  background:radial-gradient(ellipse at 92% 8%,rgba(137,115,236,.18),transparent 40%),radial-gradient(ellipse at 4% 100%,rgba(49,199,193,.12),transparent 38%),linear-gradient(180deg,#fffdf8,#fff8ed)}
+.card{position:absolute;inset:72px 80px 52px;display:flex;flex-direction:column}
+.logo{width:520px;aspect-ratio:2097/333;overflow:hidden;flex:none}
+.logo img{display:block;width:calc(100% * 2400 / 2097);margin:calc(-118 / 2097 * 100%) 0 0 calc(-119 / 2097 * 100%)}
+.statement{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:8px}
+.l{margin:0;display:flex;gap:16px;align-items:center;font-size:16px;font-weight:600;letter-spacing:.16em;color:#2662d3;text-transform:uppercase}
+.l i{display:block;width:40px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4381f5,#31c7c1)}
+h1{margin:${latin ? 18 : 22}px 0 0 -2px;max-width:${latin ? 1000 : 1010}px;font-family:${SERIF[l.lang]},serif;font-weight:600;
+  font-size:${size}px;line-height:${latin ? 1.12 : 1.36};letter-spacing:${latin ? '-.012em' : '0'};
   font-feature-settings:${latin || l.lang === 'ko' ? 'normal' : '"palt"'};text-wrap:balance;word-break:${l.lang === 'ko' ? 'keep-all' : 'normal'}}
 .ph{display:inline-block}
-.f{position:absolute;left:84px;right:84px;bottom:56px;display:flex;justify-content:space-between;border-top:1px solid #d9d7cd;padding-top:18px;font-size:15px;font-weight:600;letter-spacing:.16em;color:#5f665c}
-.f b{color:#20251f;letter-spacing:.22em}
-.frame{position:absolute;right:80px;top:54px;width:300px;height:375px;border:1px solid #b4b7a8}
-.panel{position:absolute;right:96px;top:70px;width:300px;height:375px;background:#20251f}
-.panel:after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,241,234,.09)}
-.axis{position:absolute;left:50%;top:12px;bottom:12px;border-left:1px dashed rgba(227,255,54,.3)}
-.panel svg{position:absolute;left:50%;top:50%;width:150px;transform:translate(-50%,-50%)}
+.f{flex:none;display:flex;justify-content:space-between;border-top:1px solid #e5d9c8;padding-top:20px;
+  font-size:16px;font-weight:600;letter-spacing:.16em;color:#5e6b83}
+.f b{color:#26334d;letter-spacing:.2em}
 </style></head><body>
-<p class="l"><i></i>INDEPENDENT SOFTWARE BRAND — JAPAN</p>
-<h1>${l.t.hero.title}</h1>
-<div class="frame"></div>
-<div class="panel"><span class="axis"></span>${MARK}</div>
+<div class="card">
+<div class="logo"><img src="${LOGO}" alt=""></div>
+<div class="statement"><p class="l"><i></i>Independent software brand — Japan</p><h1>${l.t.hero.title}</h1></div>
 <div class="f"><b>MIRANIMA</b><span>TOOLS THAT FOLLOW THE MAKER</span></div>
+</div>
 </body></html>`;
 };
 
 const outDir = join(ROOT, 'assets/og');
 mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
+const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 for (const code of ORDER) {
   const l = JSON.parse(readFileSync(join(ROOT, `src/locales/${code}.json`), 'utf8'));

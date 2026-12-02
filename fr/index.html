@@ -21,14 +21,22 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MIRANIMA">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:title" content="MIRANIMA — Votre façon de vous exprimer n’a pas à s’adapter à vos outils.">
   <meta property="og:description" content="Des outils pensés à partir de ce que vous voulez exprimer. La marque de logiciels à l’origine de NIARIM, une application d’animation dessinée à la main.">
   <meta property="og:url" content="https://miranima-studio.com/fr/">
-  <meta property="og:image" content="https://miranima-studio.com/assets/og/fr.png?v=2">
+  <meta property="og:image" content="https://miranima-studio.com/assets/og/fr.png?v=3">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MIRANIMA — Votre façon de vous exprimer n’a pas à s’adapter à vos outils.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="MIRANIMA — Votre façon de vous exprimer n’a pas à s’adapter à vos outils.">
 
   <link rel="icon" href="../assets/favicon.svg?v=5" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=4">
@@ -52,17 +60,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MIRANIMA",
-    "alternateName": "ミラニマ",
-    "url": "https://miranima-studio.com/",
-    "logo": "https://miranima-studio.com/assets/apple-touch-icon.png",
-    "email": "contact@miranima-studio.com",
-    "brand": {
-      "@type": "Brand",
-      "name": "NIARIM",
-      "url": "https://niarim.miranima-studio.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://miranima-studio.com/#organization",
+        "name": "MIRANIMA",
+        "alternateName": "ミラニマ",
+        "url": "https://miranima-studio.com/",
+        "logo": "https://miranima-studio.com/assets/apple-touch-icon.png",
+        "email": "contact@miranima-studio.com",
+        "brand": {
+          "@type": "Brand",
+          "name": "NIARIM",
+          "url": "https://niarim.miranima-studio.com/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://miranima-studio.com/fr/#website",
+        "url": "https://miranima-studio.com/fr/",
+        "name": "MIRANIMA",
+        "description": "MIRANIMA est une marque de logiciels japonaise qui conçoit ses outils à partir de ce que les créateurs veulent exprimer. Nous développons NIARIM, une application Android d’animation dessinée à la main.",
+        "inLanguage": "fr",
+        "publisher": {
+          "@id": "https://miranima-studio.com/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>
