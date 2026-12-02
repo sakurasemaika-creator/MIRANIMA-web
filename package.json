@@ -1,0 +1,19 @@
+{
+  "name": "miranima-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MIRANIMA static brand website and browser tests",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "npm run build && playwright test",
+    "test:e2e": "playwright test",
+    "render:og": "node tools/render-og.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "playwright": "1.65.2"
+  }
+}
