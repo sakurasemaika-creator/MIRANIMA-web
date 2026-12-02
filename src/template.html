@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://niarim.miranima-studio.com">
-  <!-- Web fonts load without blocking first paint; system fonts show until they arrive. -->
-  <link rel="preload" as="style" href="{{fontsUrl}}" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{{fontsUrl}}"></noscript>
+  <!-- Web fonts load without blocking first paint; system fonts show until they arrive.
+       Each font holds only the characters this page shows (tools/build.mjs). -->
+{{{fontLinks}}}
   <link rel="stylesheet" href="{{root}}styles/core.css">
   <link rel="stylesheet" href="{{root}}styles/home.css">
   <script>document.documentElement.classList.add('js');</script>

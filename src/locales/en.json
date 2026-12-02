@@ -5,7 +5,7 @@
   "ogLocale": "en_US",
   "niarimLang": "en",
   "captureSuffix": "-en",
-  "fonts": "family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Shippori+Mincho:wght@500;600",
+  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Shippori+Mincho:wght@500;600",
   "t": {
     "meta": {
       "title": "MIRANIMA — You don’t have to change how you express yourself to fit your tools.",

@@ -34,6 +34,7 @@ const config = sandbox.window.MIRANIMA_CONFIG;
 const SITE = config.siteUrl.replace(/\/?$/, '/');
 
 const locales = ORDER.map((code) => JSON.parse(read(`src/locales/${code}.json`)));
+const stylesheets = ['styles/core.css', 'styles/home.css'].map(read).join('\n');
 const template = read('src/template.html');
 const notFoundTemplate = read('src/404.html');
 
@@ -75,6 +76,64 @@ for (const l of locales) {
     throw new Error(`${l.lang}.json keys differ — missing: ${missing.join(', ') || '-'}; extra: ${extra.join(', ') || '-'}`);
   }
 }
+
+/* ---------- Web fonts: each page asks Google Fonts only for the characters it shows ----------
+   The Japanese, Korean and Chinese fonts are split into many files by character; a page used to download
+   50–70 of them (1.4–3.2 MB). With text= Google Fonts returns one small file per font holding exactly the
+   listed characters. The headline (serif) font gets only the headline characters. Characters missing from a
+   subset would fall back to a system font, so the lists are taken from the finished page itself, and the
+   browser tests check that every character on the page is covered. */
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const SKIP = new Set(['head', 'script', 'style', 'noscript', 'svg', 'template', 'title']);
+/* Classes whose text is set in the headline font: every selector that uses var(--serif), in the stylesheets
+   and in a page's own <style>. */
+const serifClasses = (css) => new Set([...css.matchAll(/([^{}]+)\{[^}]*font-family:\s*var\(--serif\)/g)]
+  .flatMap((m) => [...m[1].matchAll(/\.([\w-]+)/g)].map((c) => c[1])));
+const entity = (s) => s.replace(/&(#x?[\da-f]+|amp|lt|gt|quot|nbsp);/gi, (_, e) => (
+  e[0] === '#' ? String.fromCodePoint(parseInt(e[1] === 'x' || e[1] === 'X' ? e.slice(2) : e.slice(1), e[1] === 'x' || e[1] === 'X' ? 16 : 10))
+    : { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: '\u00a0' }[e.toLowerCase()]));
+function pageText(html, serif) {
+  const stack = [];
+  let all = '';
+  let headline = '';
+  for (const m of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>|([^<]+)/g)) {
+    const [, close, tag, attrs, selfClose, text] = m;
+    if (text !== undefined) {
+      if (stack.some((e) => e.skip)) continue;
+      const t = entity(text);
+      all += t;
+      if (stack.some((e) => e.serif)) headline += t;
+      continue;
+    }
+    const name = tag.toLowerCase();
+    if (close) {
+      const i = stack.map((e) => e.name).lastIndexOf(name);
+      if (i >= 0) stack.length = i;
+      continue;
+    }
+    if (VOID.has(name) || selfClose) continue;
+    const cls = (/\bclass="([^"]*)"/.exec(attrs) || [, ''])[1].split(/\s+/);
+    stack.push({ name, skip: SKIP.has(name), serif: cls.some((c) => serif.has(c)) });
+  }
+  return { all, headline };
+}
+const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+const chars = (text) => [...new Set(text.replace(/\s/g, ''))].sort().join('');
+function fontLinks(html, l, extraText = '') {
+  const css = stylesheets + [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  const { all, headline } = pageText(html, serifClasses(css));
+  const families = l.fonts.split('&');
+  const isSerif = (f) => /Mincho|Serif/.test(f);
+  const url = (fams, text) => `https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap&text=${encodeURIComponent(chars(text))}`;
+  return [
+    url(families.filter((f) => !isSerif(f)), all + ASCII + extraText),
+    url(families.filter(isSerif), headline),
+  ].map((href) => [
+    `  <link rel="preload" as="style" href="${esc(href)}" onload="this.onload=null;this.rel='stylesheet'">`,
+    `  <noscript><link rel="stylesheet" href="${esc(href)}"></noscript>`,
+  ].join('\n')).join('\n');
+}
+const FONT_LINKS = '<!--font-links-->';
 
 /* Relative link from one language page to another (works on Pages and from the file system). */
 const relLink = (from, to) => (from.path ? '../' : '') + to.path || './';
@@ -158,7 +217,7 @@ for (const l of locales) {
     site: SITE,
     url: SITE + l.path,
     year: new Date().getFullYear(),
-    fontsUrl: `https://fonts.googleapis.com/css2?${l.fonts}&display=swap`,
+    fontLinks: FONT_LINKS,
     niarimUrl: withQuery(config.niarimUrl, 'lang', l.niarimLang),
     legalUrl: withQuery(config.niarimLegalUrl, 'lang', l.niarimLang),
     playUrl: withQuery(config.googlePlayUrl, 'hl', PLAY_HL[l.lang]),
@@ -182,8 +241,12 @@ for (const l of locales) {
   };
   const dir = join(ROOT, l.path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), render(template, data, `${l.lang}/index.html`));
-  writeFileSync(join(dir, '404.html'), render(notFoundTemplate, data, `${l.lang}/404.html`));
+  /* Text that scripts put on the page later: the menu button and the playback button labels. */
+  const scriptText = [l.t.ui.menu, l.t.ui.close, l.t.flip.play, l.t.flip.pause].join('');
+  for (const [file, tpl] of [['index.html', template], ['404.html', notFoundTemplate]]) {
+    const html = render(tpl, data, `${l.lang}/${file}`);
+    writeFileSync(join(dir, file), html.replace(FONT_LINKS, () => fontLinks(html, l, scriptText)));
+  }
   written.push(`${l.path || '/'}index.html`, `${l.path || '/'}404.html`);
 }
 

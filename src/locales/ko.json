@@ -5,7 +5,7 @@
   "ogLocale": "ko_KR",
   "niarimLang": "ko",
   "captureSuffix": "-ko",
-  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600",
+  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+KR:wght@400..700&family=Noto+Serif+KR:wght@500..600",
   "t": {
     "meta": {
       "title": "MIRANIMA — 도구에 맞춰 표현을 바꾸지 않아도 됩니다.",

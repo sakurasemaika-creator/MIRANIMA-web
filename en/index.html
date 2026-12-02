@@ -36,9 +36,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://niarim.miranima-studio.com">
-  <!-- Web fonts load without blocking first paint; system fonts show until they arrive. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&amp;family=Shippori+Mincho:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&amp;family=Shippori+Mincho:wght@500;600&amp;display=swap"></noscript>
+  <!-- Web fonts load without blocking first paint; system fonts show until they arrive.
+       Each font holds only the characters this page shows (tools/build.mjs). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap&amp;text=!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%C3%A7%C3%B1%E2%80%94%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6%E3%83%8B%E3%83%9E%E3%83%9F%E3%83%A9%E4%B8%AD%E4%BD%93%E6%96%87%E6%97%A5%E6%9C%AC%E7%AE%80%E7%B9%81%E8%AA%9E%E9%AB%94%EA%B5%AD%EC%96%B4%ED%95%9C%EF%BC%8F" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap&amp;text=!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%C3%A7%C3%B1%E2%80%94%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6%E3%83%8B%E3%83%9E%E3%83%9F%E3%83%A9%E4%B8%AD%E4%BD%93%E6%96%87%E6%97%A5%E6%9C%AC%E7%AE%80%E7%B9%81%E8%AA%9E%E9%AB%94%EA%B5%AD%EC%96%B4%ED%95%9C%EF%BC%8F"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&amp;display=swap&amp;text=%2C.ACDFSTYabcdefghiklmnoprstuvwxy%C2%B7%E2%80%99" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&amp;display=swap&amp;text=%2C.ACDFSTYabcdefghiklmnoprstuvwxy%C2%B7%E2%80%99"></noscript>
   <link rel="stylesheet" href="../styles/core.css">
   <link rel="stylesheet" href="../styles/home.css">
   <script>document.documentElement.classList.add('js');</script>

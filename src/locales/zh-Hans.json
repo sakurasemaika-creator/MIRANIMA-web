@@ -5,7 +5,7 @@
   "ogLocale": "zh_CN",
   "niarimLang": "zh-Hans",
   "captureSuffix": "-zh-Hans",
-  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600",
+  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@500..600",
   "t": {
     "meta": {
       "title": "MIRANIMA — 不必为了工具，改变你的表达。",

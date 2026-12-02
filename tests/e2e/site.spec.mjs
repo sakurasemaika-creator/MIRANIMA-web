@@ -56,3 +56,40 @@ test('the main call to action navigates to the NIARIM section', async ({ page })
   await expect(page).toHaveURL(/#niarim$/);
   await expect(page.locator('#niarim')).toBeInViewport();
 });
+
+/* Each page asks Google Fonts only for the characters it shows (tools/build.mjs). A character missing from
+   those lists would fall back to a system font, so check every character against them. */
+for (const locale of locales) {
+  test(`${locale.name} page: web font subsets cover every character on the page`, async ({ page }) => {
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.fulfill({ status: 200, body: '' }));
+    await page.goto(locale.path, { waitUntil: 'domcontentloaded' });
+
+    const result = await page.evaluate(() => {
+      const textOf = (href) => new Set(new URL(href).searchParams.get('text'));
+      const [sans, serif] = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]')]
+        .map((link) => ({ family: new URL(link.href).searchParams.getAll('family').map((f) => f.split(':')[0]), chars: textOf(link.href) }));
+      const missing = { sans: new Set(), serif: new Set() };
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const el = node.parentElement;
+        if (!el || el.closest('svg, script, style, noscript')) continue;
+        const first = getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+        const target = serif.family.includes(first) ? 'serif' : sans.family.includes(first) ? 'sans' : null;
+        if (!target) continue;
+        const have = target === 'serif' ? serif.chars : sans.chars;
+        for (const ch of node.textContent.replace(/\s/g, '')) if (!have.has(ch)) missing[target].add(ch);
+      }
+      /* Labels that scripts swap in later. */
+      for (const el of document.querySelectorAll('[data-label-close], [data-label-pause]')) {
+        for (const ch of (el.dataset.labelClose || el.dataset.labelPause || '').replace(/\s/g, '')) if (!sans.chars.has(ch)) missing.sans.add(ch);
+      }
+      return { sans: [...missing.sans].join(''), serif: [...missing.serif].join(''), families: [sans.family, serif.family] };
+    });
+
+    expect(result.families[0].length, 'body fonts are requested').toBeGreaterThan(0);
+    expect(result.families[1].length, 'headline font is requested').toBe(1);
+    expect(result.sans, 'characters missing from the body font subset').toBe('');
+    expect(result.serif, 'characters missing from the headline font subset').toBe('');
+  });
+}
