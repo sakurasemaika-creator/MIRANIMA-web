@@ -96,7 +96,9 @@
   --lh-body: 1.9;
 }
 :root:is(:lang(en), :lang(es), :lang(fr)) {
-  --serif: "Shippori Mincho", Georgia, "Times New Roman", serif;
+  /* Fallbacks close to Shippori Mincho's Latin widths (Georgia, Noto Serif: within 3%), so the headline keeps
+     its line breaks when the web font arrives. Times New Roman runs 17% narrower. */
+  --serif: "Shippori Mincho", Georgia, "Noto Serif", "DejaVu Serif", serif;
   --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --fs-body-base: 1.0625rem;
   --fs-body-compact: 1rem;
