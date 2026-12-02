@@ -34,15 +34,6 @@
       "ctaNiarim": "NIARIMを見る",
       "ctaName": "MIRANIMAという名前"
     },
-    "mirror": {
-      "aria": "MIRANIMAのシンボルを、中央の線を軸に左右対称に描いたキャンバス。描いた線は、反対側に鏡のように映ります。",
-      "fallback": "MIRANIMAのシンボルマーク。",
-      "hintFine": "ドラッグして描いてみてください。描いた線が、鏡のように反対側へ映ります。",
-      "hintTouch": "「指で描く」をタップすると、指で描けます。描いた線が、鏡のように反対側へ映ります。",
-      "draw": "指で描く",
-      "done": "描き終える",
-      "clear": "すべて消す"
-    },
     "name": {
       "title": "<span class=\"ph\">名前に込めた、</span><span class=\"ph\">ふたつの意味。</span>",
       "figcaption": "MIRANIMAという名前は、「MIRROR（鏡）＋ANIMA」と「MIRAI（未来）＋ANIMATION」のふたつの組み合わせとして読めます。",

@@ -60,6 +60,6 @@ Avoid duplicate manifesto / about / philosophy sections that repeat the same mes
 - Pages are generated from src/template.html, src/404.html and src/locales/*.json by `node tools/build.mjs`; the generated HTML is committed. Never edit the generated index.html / 404.html / language folders directly.
 - styles/core.css holds tokens, per-language typography, header, language switcher, menu and footer; styles/home.css holds the sections and responsive rules.
 - script.js applies site.config.js addresses, the mobile menu, language switcher, current-section navigation, the name motion and the NIARIM reel indicator. flipbook.js runs the playback demo.
-- Web fonts load without blocking first paint, and each language page loads only its own fonts.
+- Web fonts load without blocking first paint, and each language page loads only its own fonts, subset to the characters that page shows (tools/build.mjs; a browser test checks the coverage).
 - NIARIM screenshots load from its official site, so no duplicate copies are stored in this repository.
 - dev_branch is the implementation branch. Keep main as the lightweight repository landing branch.

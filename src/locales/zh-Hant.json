@@ -34,15 +34,6 @@
       "ctaNiarim": "了解 NIARIM",
       "ctaName": "名字的由來"
     },
-    "mirror": {
-      "aria": "以中線為軸、左右對稱地畫出 MIRANIMA 標誌的畫布。在上面畫下的線條，會像鏡子一樣映到另一側。",
-      "fallback": "MIRANIMA 的標誌。",
-      "hintFine": "試著拖曳來畫畫看。畫下的線條會像鏡子一樣映到另一側。",
-      "hintTouch": "點一下「用手指畫」，就能直接作畫。畫下的線條會像鏡子一樣映到另一側。",
-      "draw": "用手指畫",
-      "done": "完成",
-      "clear": "全部清除"
-    },
     "name": {
       "title": "<span class=\"ph\">名字裡的</span><span class=\"ph\">兩層含義。</span>",
       "figcaption": "MIRANIMA 這個名字可以拆解為兩種組合：「MIRROR（鏡子）＋ANIMA」與「MIRAI（未來）＋ANIMATION」。",

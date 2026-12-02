@@ -34,15 +34,6 @@
       "ctaNiarim": "See NIARIM",
       "ctaName": "About the name"
     },
-    "mirror": {
-      "aria": "A canvas showing the MIRANIMA symbol, drawn symmetrically around a central axis. Anything drawn on it is mirrored onto the opposite side.",
-      "fallback": "The MIRANIMA symbol.",
-      "hintFine": "Drag to draw. Every line is mirrored onto the other side.",
-      "hintTouch": "Tap “Draw” and draw with your finger. Every line is mirrored onto the other side.",
-      "draw": "Draw",
-      "done": "Done",
-      "clear": "Clear"
-    },
     "name": {
       "title": "Two meanings in one name.",
       "figcaption": "The name MIRANIMA can be read two ways: MIRROR + ANIMA, and MIRAI + ANIMATION.",

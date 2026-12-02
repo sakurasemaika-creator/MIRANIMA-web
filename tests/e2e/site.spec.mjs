@@ -93,3 +93,55 @@ for (const locale of locales) {
     expect(result.serif, 'characters missing from the headline font subset').toBe('');
   });
 }
+
+for (const locale of locales) {
+  test(`${locale.name} page: own images, references and layout hold together`, async ({ page }) => {
+    await page.route(/fonts\.(googleapis|gstatic)\.com|niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(locale.path, { waitUntil: 'load' });
+
+    const report = await page.evaluate(async (lang) => {
+      const local = [...document.images].filter((img) => img.src.startsWith(location.origin));
+      /* Load the lazy ones too. */
+      await Promise.all(local.map((img) => { img.loading = 'eager'; return img.decode().catch(() => {}); }));
+      return {
+        brokenLocalImages: local.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute('src')),
+        badge: document.querySelector('.nr-play-badge').getAttribute('src'),
+        missingIds: [...document.querySelectorAll('[aria-describedby], [aria-labelledby], [aria-controls]')]
+          .flatMap((el) => ['aria-describedby', 'aria-labelledby', 'aria-controls'].flatMap((a) => (el.getAttribute(a) || '').split(/\s+/).filter(Boolean)))
+          .filter((id) => !document.getElementById(id)),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        lang,
+      };
+    }, locale.lang);
+
+    expect(report.brokenLocalImages, 'images from this site load').toEqual([]);
+    expect(report.badge, 'the Google Play badge is in the page language').toMatch(new RegExp(`/google-play/${locale.lang}\\.webp$`));
+    expect(report.missingIds, 'ARIA references point at elements that exist').toEqual([]);
+    expect(report.overflow, 'no sideways scrolling at 320px').toBe(0);
+  });
+}
+
+test('social preview images are complete 1200 × 630 pictures', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const sizes = await page.evaluate(async () => Promise.all(['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'].map((lang) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      /* A truncated PNG still "loads" in Chrome but draws as a blank card: also look for the coloured wordmark. */
+      const canvas = Object.assign(document.createElement('canvas'), { width: img.naturalWidth, height: img.naturalHeight });
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let coloured = 0;
+      let missing = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]) > 60) coloured++;
+        if (data[i + 3] < 255) missing++;
+      }
+      resolve(`${lang} ${img.naturalWidth}x${img.naturalHeight}${coloured > 10000 && missing === 0 ? '' : ' incomplete'}`);
+    };
+    img.onerror = () => resolve(`${lang} broken`);
+    img.src = `/assets/og/${lang}.png`;
+  }))));
+  expect(sizes).toEqual(['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'].map((lang) => `${lang} 1200x630`));
+});

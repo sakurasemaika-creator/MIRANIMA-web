@@ -34,15 +34,6 @@
       "ctaNiarim": "Ver NIARIM",
       "ctaName": "Sobre el nombre"
     },
-    "mirror": {
-      "aria": "Un lienzo con el símbolo de MIRANIMA, dibujado de forma simétrica respecto a un eje central. Todo lo que se dibuja en él se refleja en el lado opuesto.",
-      "fallback": "El símbolo de MIRANIMA.",
-      "hintFine": "Arrastra para dibujar. Cada trazo se refleja en el otro lado.",
-      "hintTouch": "Toca «Dibujar» y dibuja con el dedo. Cada trazo se refleja en el otro lado.",
-      "draw": "Dibujar",
-      "done": "Listo",
-      "clear": "Borrar todo"
-    },
     "name": {
       "title": "Dos significados en un solo nombre.",
       "figcaption": "El nombre MIRANIMA se puede leer de dos maneras: MIRROR (espejo) + ANIMA, y MIRAI (futuro) + ANIMATION (animación).",

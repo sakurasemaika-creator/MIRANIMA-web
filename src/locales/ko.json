@@ -34,15 +34,6 @@
       "ctaNiarim": "NIARIM 보기",
       "ctaName": "MIRANIMA라는 이름"
     },
-    "mirror": {
-      "aria": "MIRANIMA 심벌을 가운데 선을 축으로 좌우 대칭으로 그린 캔버스. 그린 선은 반대쪽에 거울처럼 비칩니다.",
-      "fallback": "MIRANIMA 심벌마크.",
-      "hintFine": "드래그해서 그려 보세요. 그린 선이 거울처럼 반대쪽에 비칩니다.",
-      "hintTouch": "‘손가락으로 그리기’를 탭한 뒤 그려 보세요. 그린 선이 거울처럼 반대쪽에 비칩니다.",
-      "draw": "손가락으로 그리기",
-      "done": "그리기 끝내기",
-      "clear": "모두 지우기"
-    },
     "name": {
       "title": "<span class=\"ph\">이름에 담은</span> <span class=\"ph\">두 가지 의미.</span>",
       "figcaption": "MIRANIMA라는 이름은 ‘MIRROR(거울)+ANIMA’와 ‘MIRAI(미래)+ANIMATION’, 두 가지 조합으로 읽을 수 있습니다.",

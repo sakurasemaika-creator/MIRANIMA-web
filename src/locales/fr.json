@@ -34,15 +34,6 @@
       "ctaNiarim": "Découvrir NIARIM",
       "ctaName": "À propos du nom"
     },
-    "mirror": {
-      "aria": "Une toile montrant le symbole de MIRANIMA, tracé de façon symétrique autour d’un axe central. Tout ce que l’on y dessine se reflète de l’autre côté.",
-      "fallback": "Le symbole de MIRANIMA.",
-      "hintFine": "Faites glisser pour dessiner. Chaque trait se reflète de l’autre côté.",
-      "hintTouch": "Touchez « Dessiner » et dessinez du doigt. Chaque trait se reflète de l’autre côté.",
-      "draw": "Dessiner",
-      "done": "Terminé",
-      "clear": "Tout effacer"
-    },
     "name": {
       "title": "Deux sens dans un seul nom.",
       "figcaption": "Le nom MIRANIMA se lit de deux façons : MIRROR (miroir) + ANIMA, et MIRAI (avenir) + ANIMATION.",
