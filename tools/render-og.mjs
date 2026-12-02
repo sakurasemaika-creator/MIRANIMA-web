@@ -19,7 +19,9 @@ const SERIF = {
   ko: '"Noto Serif KR"', 'zh-Hans': '"Noto Serif SC"', 'zh-Hant': '"Noto Serif TC"',
 };
 const LATIN = new Set(['en', 'es', 'fr']);
-const MARK = '<svg viewBox="86 107 328 289"><g fill="none" stroke="#e3ff36" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M99 383V126l65 103v154H99"/><path d="M401 383V126l-63 103v154h63"/><path d="M164 229l86 111 88-111"/><path d="M174 120h156l-78 132z"/></g></svg>';
+const MARK = readFileSync(join(ROOT, 'assets/favicon.svg'), 'utf8')
+  .replace(/^<\\?xml[^>]*>\\s*/, '')
+  .replace(/<svg\\b[^>]*>/, '<svg viewBox="100 80 375 375" aria-hidden="true">');
 
 const page = (l) => {
   const latin = LATIN.has(l.lang);
