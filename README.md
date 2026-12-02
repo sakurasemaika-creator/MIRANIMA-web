@@ -63,7 +63,9 @@ To run the tests next to another checkout, or with a Chromium that is already in
 PORT=4791 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chromium npm test
 ```
 
-The test suite checks all seven language pages, the main navigation links and mobile navigation, that the site's own images load and nothing scrolls sideways at 320px, that the Google Play badge is in the page language, that ARIA references exist, that the social preview images are complete, and that the web font subsets cover every character on each page. To regenerate the social preview images, run:
+The test suite checks all seven language pages, the main navigation links and mobile navigation, that the site's own images load and nothing scrolls sideways at 320px, that the Google Play badge is in the page language, that ARIA references exist, that the social preview images are complete, and that the self-hosted font files cover every character on each page (and nothing is loaded from Google Fonts).
+
+When the page text changes, `npm run build` cuts new font files. The first time, it downloads the original fonts (about 130 MB, pinned by commit and SHA-256) into `.cache/fonts/`. To regenerate the social preview images, run:
 
 ```bash
 npm run render:og
@@ -74,7 +76,9 @@ npm run render:og
 - src/template.html — 全言語共通のページ構造（`{{...}}` が文言・設定の差し込み位置）
 - src/404.html — 全言語共通の404ページ構造
 - src/locales/*.json — 言語ごとの文言・フォント・NIARIM画面の言語設定
-- tools/build.mjs — 上記から各言語の index.html / 404.html と sitemap.xml を生成。Webフォントは、ページに出る字だけをGoogle Fontsに頼む（text=）。見出しの明朝は見出しの字だけ
+- tools/build.mjs — 上記から各言語の index.html / 404.html と sitemap.xml を生成
+- tools/fonts.mjs — Webフォントを言語ごとに、その言語のページに出る字だけのWOFF2にして assets/fonts/<言語>/ に書く（見出しの明朝は見出しの字だけ）。元のフォントは google/fonts の固定したコミットから取り、SHA-256で確かめて .cache/fonts/ に置く（コミットしない）。文言が変わらなければ、コミット済みのファイルをそのまま使い、元のフォントもネットワークも要らない
+- assets/fonts/ — 自前で配信するWebフォント（SIL Open Font License 1.1）。manifest.json に各ファイルの元のフォントと字、NOTICE.txt と OFL-*.txt に著作権表示とライセンス
 - tools/render-og.mjs — 言語ごとのSNS共有画像を生成
 - index.html / 404.html / en/ / es/ / fr/ / ko/ / zh-hans/ / zh-hant/ — 生成済みページ（直接編集しない）
 - sitemap.xml / robots.txt — 検索エンジン向け（言語別URLの対応関係を含む）

@@ -5,7 +5,7 @@
   "ogLocale": "fr_FR",
   "niarimLang": "fr",
   "captureSuffix": "-fr",
-  "fonts": "family=DM+Sans:opsz,wght@9..40,400..700&family=Shippori+Mincho:wght@500;600",
+  "fonts": ["DM Sans", "Shippori Mincho"],
   "t": {
     "meta": {
       "title": "MIRANIMA — Votre façon de vous exprimer n’a pas à s’adapter à vos outils.",

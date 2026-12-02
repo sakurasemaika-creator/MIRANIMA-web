@@ -22,13 +22,15 @@ const SERIF = {
 const LATIN = new Set(['en', 'es', 'fr']);
 /* The Big Pop wordmark; its artwork sits at x 119–2216, y 118–451 of the 2400 × 560 file. */
 const LOGO = `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'assets/logo-big-pop.svg')).toString('base64')}`;
+/* The language's own self-hosted font files (made by tools/build.mjs; run it first). */
+const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'assets/fonts/manifest.json'), 'utf8'));
+const fontFaces = (lang) => MANIFEST[lang].map((f) => `@font-face{font-family:"${f.family}";font-weight:${f.weight};src:url(data:font/woff2;base64,${readFileSync(join(ROOT, f.file)).toString('base64')}) format("woff2")}`).join('');
 
 const page = (l) => {
   const latin = LATIN.has(l.lang);
   const size = latin ? 62 : (l.lang === 'ko' ? 62 : 68);
   return `<!doctype html><html lang="${l.lang}"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${l.fonts}&display=block">
-<style>
+<style>${fontFaces(l.lang)}
 html,body{margin:0}
 body{width:1200px;height:630px;position:relative;overflow:hidden;color:#26334d;font-family:"DM Sans",sans-serif;
   background:radial-gradient(ellipse at 92% 8%,rgba(137,115,236,.18),transparent 40%),radial-gradient(ellipse at 4% 100%,rgba(49,199,193,.12),transparent 38%),linear-gradient(180deg,#fffdf8,#fff8ed)}

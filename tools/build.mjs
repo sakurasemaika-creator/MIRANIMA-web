@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { FONTS, buildLanguageFonts, isHeadlineFamily } from './fonts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -77,12 +78,12 @@ for (const l of locales) {
   }
 }
 
-/* ---------- Web fonts: each page asks Google Fonts only for the characters it shows ----------
-   The Japanese, Korean and Chinese fonts are split into many files by character; a page used to download
-   50–70 of them (1.4–3.2 MB). With text= Google Fonts returns one small file per font holding exactly the
-   listed characters. The headline (serif) font gets only the headline characters. Characters missing from a
-   subset would fall back to a system font, so the lists are taken from the finished page itself, and the
-   browser tests check that every character on the page is covered. */
+/* ---------- Web fonts: each language gets its own WOFF2 files holding only the characters it shows ----------
+   The Japanese, Korean and Chinese fonts have tens of thousands of characters; a page shows a few hundred.
+   tools/fonts.mjs cuts the original fonts down to the characters of the language's pages and the files are
+   served from this site. The headline (serif) font gets only the headline characters. A character missing
+   from a file would fall back to a system font, so the lists are taken from the finished pages themselves,
+   and the browser tests check every character on the page against the files. */
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const SKIP = new Set(['head', 'script', 'style', 'noscript', 'svg', 'template', 'title']);
 /* Classes whose text is set in the headline font: every selector that uses var(--serif), in the stylesheets
@@ -118,22 +119,31 @@ function pageText(html, serif) {
   return { all, headline };
 }
 const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
-const chars = (text) => [...new Set(text.replace(/\s/g, ''))].sort().join('');
-function fontLinks(html, l, extraText = '') {
-  const css = stylesheets + [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-  const { all, headline } = pageText(html, serifClasses(css));
-  const families = l.fonts.split('&');
-  const isSerif = (f) => /Mincho|Serif/.test(f);
-  const url = (fams, text) => `https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap&text=${encodeURIComponent(chars(text))}`;
-  return [
-    url(families.filter((f) => !isSerif(f)), all + ASCII + extraText),
-    url(families.filter(isSerif), headline),
-  ].map((href) => [
-    `  <link rel="preload" as="style" href="${esc(href)}" onload="this.onload=null;this.rel='stylesheet'">`,
-    `  <noscript><link rel="stylesheet" href="${esc(href)}"></noscript>`,
-  ].join('\n')).join('\n');
+const FONT_HEAD = '<!--font-head-->';
+const MANIFEST = 'assets/fonts/manifest.json';
+const manifest = (() => { try { return JSON.parse(read(MANIFEST)); } catch { return {}; } })();
+
+/* The characters each font of a language must hold: body fonts get every character of the language's pages
+   (plus ASCII and the labels scripts swap in later); the headline font gets the headline characters. */
+function fontText(pages, extraText) {
+  let all = ASCII + extraText;
+  let headline = '';
+  for (const html of pages) {
+    const css = stylesheets + [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    const text = pageText(html, serifClasses(css));
+    all += text.all;
+    headline += text.headline;
+  }
+  return { all, headline };
 }
-const FONT_LINKS = '<!--font-links-->';
+
+/* @font-face rules. `prefix` is how the page reaches the site root ('', '../' or '/'). The fonts are not
+   preloaded: on a slow connection a preload competes with the stylesheets and the hero image and pushed LCP back
+   by 150–250 ms, while the size-matched fallback faces in core.css already keep the swap from moving the layout. */
+function fontHead(faces, prefix) {
+  const rules = faces.map((f) => `@font-face{font-family:"${f.family}";src:url(${prefix}${f.file}) format("woff2");font-weight:${f.weight};font-style:normal;font-display:swap}`);
+  return `  <style>${rules.join('')}</style>`;
+}
 
 /* Relative link from one language page to another (works on Pages and from the file system). */
 const relLink = (from, to) => (from.path ? '../' : '') + to.path || './';
@@ -232,7 +242,7 @@ for (const l of locales) {
     site: SITE,
     url: SITE + l.path,
     year: new Date().getFullYear(),
-    fontLinks: FONT_LINKS,
+    fontHead: FONT_HEAD,
     niarimUrl: withQuery(config.niarimUrl, 'lang', l.niarimLang),
     legalUrl: withQuery(config.niarimLegalUrl, 'lang', l.niarimLang),
     playUrl: withQuery(config.googlePlayUrl, 'hl', PLAY_HL[l.lang]),
@@ -257,14 +267,20 @@ for (const l of locales) {
   };
   const dir = join(ROOT, l.path);
   mkdirSync(dir, { recursive: true });
+  const pages = { 'index.html': render(template, data, `${l.lang}/index.html`), '404.html': render(notFoundTemplate, data, `${l.lang}/404.html`) };
   /* Text that scripts put on the page later: the menu button and the playback button labels. */
   const scriptText = [l.t.ui.menu, l.t.ui.close, l.t.flip.play, l.t.flip.pause].join('');
-  for (const [file, tpl] of [['index.html', template], ['404.html', notFoundTemplate]]) {
-    const html = render(tpl, data, `${l.lang}/${file}`);
-    writeFileSync(join(dir, file), html.replace(FONT_LINKS, () => fontLinks(html, l, scriptText)));
-  }
+  const text = fontText(Object.values(pages), scriptText);
+  for (const family of l.fonts) if (!FONTS[family]) throw new Error(`${l.lang}.json: no font source for "${family}" (tools/fonts.mjs)`);
+  const { faces } = await buildLanguageFonts(ROOT, l.lang, l.fonts.map((family) => ({ family, text: isHeadlineFamily(family) ? text.headline : text.all })), manifest[l.lang]);
+  manifest[l.lang] = faces;
+  /* The 404 page is also served at unknown addresses, so it reaches the fonts from the site root. */
+  writeFileSync(join(dir, 'index.html'), pages['index.html'].replace(FONT_HEAD, () => fontHead(faces, data.root)));
+  writeFileSync(join(dir, '404.html'), pages['404.html'].replace(FONT_HEAD, () => fontHead(faces, '/')));
   written.push(`${l.path || '/'}index.html`, `${l.path || '/'}404.html`);
 }
+
+writeFileSync(join(ROOT, MANIFEST), `${JSON.stringify(manifest, null, 2)}\n`);
 
 /* ---------- sitemap with language alternates ---------- */
 const sitemap = [

@@ -1,4 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { woff2Chars } from '../../tools/fonts.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 const locales = [
   { name: 'Japanese', path: '/', lang: 'ja' },
@@ -57,46 +63,83 @@ test('the main call to action navigates to the NIARIM section', async ({ page })
   await expect(page.locator('#niarim')).toBeInViewport();
 });
 
-/* Each page asks Google Fonts only for the characters it shows (tools/build.mjs). A character missing from
-   those lists would fall back to a system font, so check every character against them. */
+/* Each language page has its own WOFF2 files holding only the characters it shows (tools/build.mjs and
+   tools/fonts.mjs). A character missing from a file would fall back to a system font, so check every
+   character on the page against the characters the files actually map. */
 for (const locale of locales) {
-  test(`${locale.name} page: web font subsets cover every character on the page`, async ({ page }) => {
-    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.fulfill({ status: 200, body: '' }));
-    await page.goto(locale.path, { waitUntil: 'domcontentloaded' });
+  test(`${locale.name} page: self-hosted font subsets cover every character on the page`, async ({ page }) => {
+    const external = [];
+    page.on('request', (request) => { if (/fonts\.(googleapis|gstatic)\.com/.test(request.url())) external.push(request.url()); });
+    await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+    await page.goto(locale.path, { waitUntil: 'load' });
 
-    const result = await page.evaluate(() => {
-      const textOf = (href) => new Set(new URL(href).searchParams.get('text'));
-      const [sans, serif] = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]')]
-        .map((link) => ({ family: new URL(link.href).searchParams.getAll('family').map((f) => f.split(':')[0]), chars: textOf(link.href) }));
-      const missing = { sans: new Set(), serif: new Set() };
+    const found = await page.evaluate(() => {
+      const faces = [];
+      for (const sheet of document.styleSheets) {
+        for (const rule of sheet.cssRules) {
+          if (!(rule instanceof CSSFontFaceRule)) continue;
+          const url = /url\("?([^")]+)"?\)/.exec(rule.style.getPropertyValue('src'));
+          if (!url) continue; // the size-matched local() fallback faces
+          const src = url[1];
+          faces.push({
+            family: rule.style.getPropertyValue('font-family').replace(/["']/g, ''),
+            weight: rule.style.getPropertyValue('font-weight'),
+            path: new URL(src, sheet.href || location.href).pathname,
+          });
+        }
+      }
+      const runs = [];
+      const add = (el, text) => {
+        const cs = getComputedStyle(el);
+        runs.push({ family: cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(), weight: Number(cs.fontWeight), text: text.replace(/\s/g, '') });
+      };
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
-        const node = walker.currentNode;
-        const el = node.parentElement;
-        if (!el || el.closest('svg, script, style, noscript')) continue;
-        const first = getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
-        const target = serif.family.includes(first) ? 'serif' : sans.family.includes(first) ? 'sans' : null;
-        if (!target) continue;
-        const have = target === 'serif' ? serif.chars : sans.chars;
-        for (const ch of node.textContent.replace(/\s/g, '')) if (!have.has(ch)) missing[target].add(ch);
+        const el = walker.currentNode.parentElement;
+        if (el && !el.closest('svg, script, style, noscript')) add(el, walker.currentNode.textContent);
       }
       /* Labels that scripts swap in later. */
-      for (const el of document.querySelectorAll('[data-label-close], [data-label-pause]')) {
-        for (const ch of (el.dataset.labelClose || el.dataset.labelPause || '').replace(/\s/g, '')) if (!sans.chars.has(ch)) missing.sans.add(ch);
-      }
-      return { sans: [...missing.sans].join(''), serif: [...missing.serif].join(''), families: [sans.family, serif.family] };
+      for (const el of document.querySelectorAll('[data-label-close]')) add(el.querySelector('[data-menu-label]') || el, el.dataset.labelClose);
+      for (const el of document.querySelectorAll('[data-label-pause]')) add(el.querySelector('[data-fb-play-label]') || el, el.dataset.labelPause);
+      const preloads = [...document.querySelectorAll('link[rel="preload"][as="font"]')].map((l) => new URL(l.href).pathname);
+      return { faces, runs, preloads };
     });
 
-    expect(result.families[0].length, 'body fonts are requested').toBeGreaterThan(0);
-    expect(result.families[1].length, 'headline font is requested').toBe(1);
-    expect(result.sans, 'characters missing from the body font subset').toBe('');
-    expect(result.serif, 'characters missing from the headline font subset').toBe('');
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'assets/fonts/manifest.json'), 'utf8'))[locale.lang];
+    expect(external, 'no font is loaded from Google Fonts').toEqual([]);
+    expect(found.faces.length, '@font-face rules are on the page').toBeGreaterThan(0);
+    const files = new Map();
+    for (const face of found.faces) {
+      const buffer = readFileSync(join(ROOT, decodeURIComponent(face.path)));
+      const entry = manifest.find((m) => `/${m.file}` === face.path);
+      expect(entry, `${face.path} is listed in the manifest`).toBeTruthy();
+      files.set(face, { chars: woff2Chars(buffer), missing: new Set(entry.missing) });
+    }
+    for (const path of found.preloads) expect(found.faces.some((f) => f.path === path), `${path} is preloaded and declared`).toBe(true);
+
+    /* The face the browser picks for a weight: the one whose range holds it, otherwise the nearest. */
+    const faceFor = (family, weight) => {
+      const candidates = found.faces.filter((f) => f.family === family);
+      const range = (f) => f.weight.split(' ').map(Number);
+      return candidates.find((f) => { const [a, b = a] = range(f); return weight >= a && weight <= b; })
+        || candidates.sort((x, y) => Math.abs(range(x)[0] - weight) - Math.abs(range(y)[0] - weight))[0];
+    };
+    const missing = {};
+    for (const run of found.runs) {
+      const face = faceFor(run.family, run.weight);
+      if (!face) continue; // a system font by design (none today)
+      const { chars, missing: notInFont } = files.get(face);
+      for (const ch of run.text) {
+        if (!chars.has(ch.codePointAt(0)) && !notInFont.has(ch)) (missing[`${face.family} ${face.weight}`] ||= new Set()).add(ch);
+      }
+    }
+    expect(Object.fromEntries(Object.entries(missing).map(([k, v]) => [k, [...v].join('')])), 'characters missing from the font files').toEqual({});
   });
 }
 
 for (const locale of locales) {
   test(`${locale.name} page: own images, references and layout hold together`, async ({ page }) => {
-    await page.route(/fonts\.(googleapis|gstatic)\.com|niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+    await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(locale.path, { waitUntil: 'load' });
 
@@ -149,7 +192,7 @@ test('social preview images are complete 1200 × 630 pictures', async ({ page })
 test('the playback demo rests on the squash frame with reduced motion, and its button shows the right symbol', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.route(/fonts\.(googleapis|gstatic)\.com|niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+  await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const play = page.locator('[data-fb-play]');
