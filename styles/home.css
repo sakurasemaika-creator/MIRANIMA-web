@@ -9,12 +9,7 @@
   display: flex; flex-direction: column;
   min-height: calc(100svh - var(--header-h));
   padding-top: clamp(36px, 7vh, 88px);
-  background:
-    /* ends in the colour the next section starts with, so the tints never stop at a hard edge */
-    linear-gradient(180deg, rgba(255, 249, 239, 0) 70%, #fff9ef),
-    radial-gradient(ellipse at 88% 12%, rgba(137, 115, 236, .16), transparent 34%),
-    radial-gradient(ellipse at 10% 92%, rgba(49, 199, 193, .10), transparent 35%),
-    linear-gradient(180deg, #fffdf8 0%, #fff8ed 100%);
+  background: linear-gradient(180deg, #fffdf8 0%, #fff8ed 100%);
 }
 .hero-grid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .hero-copy { container-type: inline-size; width: 100%; max-width: 920px; margin-inline: auto; }
@@ -446,7 +441,7 @@
 }
 
 /* ---------- 03 Studio ---------- */
-.studio { background: linear-gradient(135deg, #effbff, #f2efff); }
+.studio { background: var(--paper-raised); }
 .studio-grid {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -505,9 +500,9 @@
 
 /* ---------- 04 Contact ---------- */
 .contact {
-  /* deep enough everywhere for the yellow address (4.7:1) and white body text (6.6:1) */
+  /* solid deep navy: the yellow address reads 7:1 here and white body text 12:1 */
   --on-pop-muted: #e8edf8;
-  background: linear-gradient(130deg, #24375f, #1a56c6 68%, #6348bd);
+  background: #26334d;
   color: #fff;
   padding-bottom: clamp(72px, 8vw, 120px);
 }
@@ -652,7 +647,6 @@
   .hero-logo-wrap { width: min(100%, 454px); }
   .hero-title { font-size: clamp(1.5rem, 7.2cqi, 2.5rem); line-height: 1.38; }
   .hero-foot { margin-top: 32px; }
-  .contact { background: linear-gradient(155deg, #24375f, #1a56c6 70%, #6348bd); }
 }
 
 @media (max-width: 600px) {

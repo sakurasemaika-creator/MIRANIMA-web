@@ -243,7 +243,7 @@ h1, h2, h3 { text-wrap: balance; }
 .btn .icon { width: 15px; height: 15px; transition: transform .25s var(--ease); }
 .btn-ink { background: var(--pop-blue-ink); color: #fff; box-shadow: 0 5px 0 #184aae; }
 .btn-ink .icon { color: var(--pop-yellow); }
-.btn-ink:hover { background: var(--pop-violet-ink); transform: translateY(-1px); box-shadow: 0 6px 0 #5b43b6; }
+.btn-ink:hover { background: #1d4fb0; transform: translateY(-1px); box-shadow: 0 6px 0 #123a85; }
 .btn-ink:hover .icon { transform: translateY(2px); }
 /* The raised buttons press down onto their shadow. */
 .btn-ink:active { transform: translateY(3px); box-shadow: 0 2px 0 #184aae; }
@@ -349,7 +349,7 @@ h1, h2, h3 { text-wrap: balance; }
   color: #fff;
   transition: background-color .2s var(--ease), color .2s var(--ease);
 }
-.nav .nav-cta:hover, .nav .nav-cta[aria-current="true"] { background: var(--pop-violet-ink); border-color: var(--pop-violet-ink); color: #fff; }
+.nav .nav-cta:hover, .nav .nav-cta[aria-current="true"] { background: #1d4fb0; border-color: #1d4fb0; color: #fff; }
 
 .menu-btn {
   display: none;
@@ -426,7 +426,7 @@ h1, h2, h3 { text-wrap: balance; }
 .menu {
   position: fixed; z-index: 35; inset: var(--header-h) 0 0;
   overflow-y: auto;
-  background: linear-gradient(135deg, #fffdf8, #fff2df 55%, #f5efff);
+  background: var(--paper);
   border-top: 1px solid var(--line);
 }
 .menu[hidden] { display: none; }
@@ -468,7 +468,7 @@ html.menu-open { overflow: hidden; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: linear-gradient(120deg, #26334d, #354663 70%, #423c68);
+  background: #26334d;
   color: #fffdf8;
   padding: 0 0 max(28px, env(safe-area-inset-bottom));
 }

@@ -29,8 +29,8 @@
     },
     "hero": {
       "title": "Tu forma de expresarte no tiene por qué adaptarse a tus herramientas.",
-      "lead": "Qué dibujar y cómo crearlo varía de una persona a otra. En lugar de pedir a quien crea que se adapte a las limitaciones de la herramienta, en MIRANIMA pensamos las herramientas a partir de lo que se quiere expresar.",
-      "detail": "Convertimos los «ojalá se pudiera…» que surgen al crear en software que de verdad se puede usar. Nuestro primer producto es <b class=\"latin\">NIARIM</b>, una app de animación dibujada a mano.",
+      "lead": "Qué dibujar y cómo crearlo cambia de una persona a otra. En vez de pedirte que te adaptes a la herramienta, pensamos la herramienta a partir de lo que quieres expresar.",
+      "detail": "Cuando estás creando y piensas «ojalá se pudiera…», ahí empiezan nuestras herramientas. Convertimos esos momentos en software que de verdad se puede usar. Nuestro primer producto es <b class=\"latin\">NIARIM</b>, una app de animación dibujada a mano.",
       "ctaNiarim": "Ver NIARIM",
       "ctaName": "Sobre el nombre"
     },
@@ -38,14 +38,14 @@
       "title": "Dos significados en un solo nombre.",
       "figcaption": "El nombre MIRANIMA se puede leer de dos maneras: MIRROR (espejo) + ANIMA, y MIRAI (futuro) + ANIMATION (animación).",
       "m1Title": "Un espejo de lo que lleva dentro quien crea.",
-      "m1Text": "Anima significa «alma» o «vida» en latín. Queremos crear herramientas que funcionen como un espejo y reflejen la sensibilidad de quien crea y las imágenes que tiene en la cabeza, tal como las concibe. Herramientas que no impongan una forma de expresarse, sino que acojan las ideas de quien las usa.",
+      "m1Text": "Anima significa «alma» o «vida» en latín. Queremos crear herramientas que funcionen como un espejo y reflejen la sensibilidad de quien crea y las imágenes que tiene en la cabeza, tal como las concibe. Herramientas que no te imponen cómo expresarte: toman lo que tienes en la cabeza y te lo devuelven tal como lo imaginaste.",
       "m2Title": "Construir juntos la expresión del futuro.",
       "m2Text": "Mirai significa «futuro» en japonés. Animación quiere decir dar movimiento, insuflar vida. Con las herramientas que creamos queremos apoyar a quienes se atreven a explorar nuevas formas de crear y de expresarse. Ese deseo también forma parte del nombre."
     },
     "product": {
       "tagline": "Dibuja fotograma a fotograma y ponlo en movimiento.",
       "lead": "NIARIM es una app para Android con la que creas animación dibujada a mano en tu teléfono o tableta.",
-      "body": "Dibuja en el lienzo, superpón el siguiente fotograma y ajusta el movimiento mientras lo reproduces. Dibujo, edición, audio y exportación de video: todo el proceso cabe en una sola app.",
+      "body": "Dibuja en el lienzo, superpón el siguiente fotograma y ajusta el movimiento mientras lo reproduces. Dibuja, edita, ponle sonido y exporta el video, todo en una sola app.",
       "site": "Sitio oficial de NIARIM",
       "play": "Ver en Google Play",
       "storeNote": ""
@@ -88,7 +88,7 @@
     },
     "contact": {
       "title": "Contacto",
-      "text": "Si tienes preguntas sobre nuestros productos o quieres proponernos un encargo o una colaboración, escríbenos por correo electrónico. Revisaremos tu mensaje y te responderemos.",
+      "text": "Preguntas sobre nuestros productos, encargos o colaboraciones: escríbenos por correo electrónico. Leemos todos los mensajes y respondemos.",
       "general": "Consultas y colaboraciones",
       "support": "Problemas y uso de la app",
       "languageNote": "MIRANIMA lo gestiona una sola persona desde Japón. Puedes escribirnos en español: los mensajes se traducen al japonés para leerlos y las respuestas se redactan con ayuda de herramientas de traducción, así que pueden tardar un poco más y ser bastante sencillas."

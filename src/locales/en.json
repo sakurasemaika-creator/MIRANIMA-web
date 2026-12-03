@@ -29,8 +29,8 @@
     },
     "hero": {
       "title": "You don’t have to change how you express yourself to fit your tools.",
-      "lead": "What you want to draw and how you make it are different for everyone. Rather than asking creators to work around their tools, MIRANIMA designs tools starting from what they want to express.",
-      "detail": "We take the “if only it could…” wishes that come up while creating and turn them into software you can actually use. Our first product is <b class=\"latin\">NIARIM</b>, a hand-drawn animation app.",
+      "lead": "What you want to draw, and how you make it, is different for everyone. Instead of asking you to work around the tool, we design the tool around what you want to express.",
+      "detail": "When you’re making something and think “if only it could…”, that’s where our tools start. We turn those moments into software you can actually use. Our first product is <b class=\"latin\">NIARIM</b>, a hand-drawn animation app.",
       "ctaNiarim": "See NIARIM",
       "ctaName": "About the name"
     },
@@ -38,14 +38,14 @@
       "title": "Two meanings in one name.",
       "figcaption": "The name MIRANIMA can be read two ways: MIRROR + ANIMA, and MIRAI + ANIMATION.",
       "m1Title": "A mirror for what’s inside each creator.",
-      "m1Text": "Anima is Latin for “soul” or “life.” We want to make tools that work like a mirror, reflecting a creator’s sensibility and the images in their mind exactly as they intend — tools that don’t decide how someone should express themselves, but embrace what they have in mind.",
+      "m1Text": "Anima is Latin for “soul” or “life.” We want to make tools that work like a mirror, reflecting a creator’s sensibility and the images in their mind exactly as they intend — tools that don’t tell you how to express yourself. They take what’s in your mind and show it back, as you meant it.",
       "m2Title": "Shaping the future of expression, together.",
-      "m2Text": "Mirai is the Japanese word for “future.” Animation means giving movement — breathing life into something. Through the tools we make, we want to support people who take on new ways of creating and new forms of expression. That wish is in the name, too."
+      "m2Text": "Mirai is the Japanese word for “future.” Animation means giving movement — breathing life into something. Through the tools we make, we back people trying new ways of creating and new forms of expression. That wish is in the name, too."
     },
     "product": {
       "tagline": "Draw one frame at a time, and set it in motion.",
       "lead": "NIARIM is an Android app for making hand-drawn animation on your phone or tablet.",
-      "body": "Draw on the canvas, lay the next frame over it, and refine the motion as you play it back. From drawing and editing to audio editing and video export, the whole process happens in one app.",
+      "body": "Draw on the canvas, lay the next frame over it, and refine the motion as you play it back. Draw, edit, add sound, and export the video — all in one app.",
       "site": "NIARIM official site",
       "play": "View on Google Play",
       "storeNote": ""
@@ -88,7 +88,7 @@
     },
     "contact": {
       "title": "Contact",
-      "text": "For questions about our products, business inquiries or collaboration proposals, please contact us by email. We’ll review your message and get back to you.",
+      "text": "Questions about our products, business inquiries, or collaboration ideas — write to us by email. We read every message and reply.",
       "general": "General and business inquiries",
       "support": "App issues and how-to",
       "languageNote": "MIRANIMA is run by one developer in Japan. You’re welcome to write in English: messages are translated into Japanese to be read, and replies are written with the help of translation tools, so they may take a little longer and be fairly simple."
