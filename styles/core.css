@@ -71,7 +71,7 @@
   --max: 1320px;
   --gutter: clamp(20px, 5vw, 72px);
   --header-h: 72px;
-  --section-y: clamp(88px, 11vw, 168px);
+  --section-y: clamp(80px, 9vw, 128px);
 
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -278,7 +278,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .sec-title {
   width: 100%;
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(28px, 3.4vw, 48px);
   font-family: var(--serif);
   font-size: var(--fs-h2);
   font-weight: 500;

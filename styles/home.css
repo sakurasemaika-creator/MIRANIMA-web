@@ -266,7 +266,7 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 32px clamp(32px, 5vw, 80px);
   align-items: start;
-  margin-top: clamp(64px, 8vw, 112px);
+  margin-top: clamp(56px, 7vw, 96px);
   padding-top: 18px;
   border-top: 1px solid rgba(38, 51, 77, .18);
 }
@@ -366,7 +366,7 @@
 .fb-caption { color: var(--text-soft); font-size: .9375rem; }
 
 /* Reel: the three steps laid out like key frames on a timeline */
-.reel { margin-top: clamp(64px, 8vw, 112px); }
+.reel { margin-top: clamp(48px, 6vw, 80px); }
 .reel-scroller { outline-offset: 8px; }
 .reel-track {
   position: relative;
@@ -667,6 +667,9 @@
   .product-actions { gap: 16px 14px; }
   .product-actions > .btn-niarim { min-height: 48px; padding-inline: 18px; gap: .7em; font-size: .875rem; }
   .nr-play-badge-link { --badge-h: 48px; }
+  /* The platform label measured 276px at 320px wide against a 280px content box —
+     sub-pixel rounding still wrapped it. 4px more room makes it sit on one line. */
+  .product-platform { letter-spacing: .1em; gap: 8px; }
 }
 
 /* ---------- Script-specific headline settings ---------- */
@@ -687,6 +690,14 @@
 :is(:lang(en), :lang(es), :lang(fr), :lang(ko)) .hero-lead { font-weight: 400; }
 /* Latin text: the open leading that suits Japanese reads as gaps between lines; tighten it. */
 :is(:lang(en), :lang(es), :lang(fr)) :is(.hero-lead, .product-lead) { line-height: 1.5; }
+/* Latin fact labels are far longer than the Japanese ones ("Owner, address and phone number",
+   "Notice under the Act on Specified Commercial Transactions (Japan)") and wrapped to 3–4 lines
+   against a 1-line value. A wider label column and 13px labels bring them to 2–3 lines.
+   Only where the table is two-column (above 720px the rows stack). */
+@media (min-width: 721px) {
+  :is(:lang(en), :lang(es), :lang(fr)) .fact { grid-template-columns: minmax(11em, .44fr) 1fr; }
+  :is(:lang(en), :lang(es), :lang(fr)) .fact dt { font-size: .8125rem; }
+}
 :is(:lang(en), :lang(es), :lang(fr)) :is(.hero-detail, .meaning > p:last-child, .frame-text, .fact dt, .fact dd, .fb-caption) { line-height: 1.6; }
 /* Korean: the same leading as its body text. */
 :lang(ko) :is(.hero-lead, .hero-detail, .meaning > p:last-child) { line-height: 1.85; }
