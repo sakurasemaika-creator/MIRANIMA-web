@@ -261,7 +261,11 @@ h1, h2, h3 { text-wrap: balance; }
 .text-link .icon { width: 13px; height: 13px; }
 
 /* ---------- Section head ---------- */
-.section { padding-block: var(--section-y); scroll-margin-top: 0; }
+/* Anchor landings used to leave ~150–170px of blank paper above the section rule: the
+   section's own top padding was up to 168px on top of the header offset. Keep the generous
+   bottom rhythm, but bring the top down to 64–96px. scroll-margin-top stays 0 — the header
+   offset is already handled by html's scroll-padding-top. */
+.section { padding-top: clamp(64px, 8vw, 96px); padding-bottom: var(--section-y); scroll-margin-top: 0; }
 
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 24px 40px;
@@ -410,8 +414,12 @@ h1, h2, h3 { text-wrap: balance; }
 :is(.lang-list, .menu-lang-list) a:lang(ko) { font-family: "Noto Sans KR", var(--sans); }
 :is(.lang-list, .menu-lang-list) a:lang(zh-Hans) { font-family: "Noto Sans SC", var(--sans); }
 :is(.lang-list, .menu-lang-list) a:lang(zh-Hant) { font-family: "Noto Sans TC", var(--sans); }
+/* The current language is marked with a check, not just a dot, and stays bold (see the
+   font-weight rule above) so the choice is obvious at a glance. */
 .lang-list a[aria-current="page"]::after, .menu-lang-list a[aria-current="page"]::after {
-  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pop-coral);
+  content: ""; flex: none; width: 7px; height: 12px; margin-top: -3px;
+  border-right: 2.5px solid var(--pop-coral-ink); border-bottom: 2.5px solid var(--pop-coral-ink);
+  transform: rotate(45deg);
 }
 
 /* ---------- Mobile menu ---------- */

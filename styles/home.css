@@ -413,13 +413,18 @@
 .phone img {
   width: 100%;
   aspect-ratio: 640 / 1138;
-  object-fit: cover;
+  /* Contain, not cover: the captures must fit whole inside the phone frame, so the
+     toolbar icons at the bottom edge and the screen title at the top are never cropped. */
+  object-fit: contain;
   border-radius: 26px;
   background: #eee9e6;
 }
 .frame-fig figcaption { display: grid; gap: 6px; max-width: 320px; margin-top: 28px; }
 .frame-step { color: var(--niarim-ink); }
 .frame-title {
+  /* Two lines tall even when the title fits on one, so the three cards' body text starts
+     on the same baseline ("タイムラインで仕上げる。" wraps to two lines in Japanese). */
+  min-height: 3em;
   margin-top: 4px;
   font-family: var(--serif);
   font-size: var(--fs-h3);

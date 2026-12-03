@@ -261,6 +261,10 @@ for (const l of locales) {
     badgeUrl: `${BADGE_BASE}${l.lang}.webp`,
     badgeArt: ((a) => `--art-x:${a[0]};--art-y:${a[1]};--art-w:${a[2]};--art-h:${a[3]}`)(BADGE_ART[l.lang] || BADGE_ART.default),
     legalLinkText: withTrailingIcon(l.t.studio.legalLink, l.lang),
+    /* The link's last word sits in a .nowrap span with the arrow icon, which some tools read
+       back as joined to the previous word ("CommercialTransactions"). Give the link an explicit
+       accessible name with the words spaced correctly, including the new-tab note. */
+    legalLinkLabel: esc(`${l.t.studio.legalLink} ${l.t.a11y.newTab}`),
     langItems: locales.map((target) => (
       `          <li><a href="${relLink(l, target)}" hreflang="${target.lang}" lang="${target.lang}"${target.lang === l.lang ? ' aria-current="page"' : ''}>${esc(target.name)}</a></li>`
     )).join('\n'),

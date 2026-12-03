@@ -1,6 +1,7 @@
 /* MIRANIMA — NIARIM playback demo.
    The "ball bounce" sample is played one frame at a time (8 fps), the way NIARIM plays a scene.
-   Plays only while on screen, can always be paused, and starts paused with reduced motion. */
+   Plays only while on screen, can always be paused, and starts paused so the visitor chooses
+   to play it. With reduced motion it rests on the squash frame with onion skin on. */
 (() => {
   const root = document.querySelector('[data-flipbook]');
   if (!root) return;
@@ -78,8 +79,9 @@
   }
   document.addEventListener('visibilitychange', sync);
 
-  /* Start: with motion allowed the ball plays from the first frame with onion skin off;
-     with reduced motion it rests on the squash frame with onion skin on. */
+  /* Start paused on the first frame: autoplay on load surprised visitors and left the
+     button showing "pause" before anyone had asked it to play. With reduced motion it
+     rests on the squash frame with onion skin on. */
   playBtn.hidden = false;
   onionBtn.hidden = false;
   if (reducedMotion.matches) {
@@ -89,6 +91,6 @@
   } else {
     setOnion(false);
     show(0);
-    setPlaying(true);
+    setPlaying(false);
   }
 })();

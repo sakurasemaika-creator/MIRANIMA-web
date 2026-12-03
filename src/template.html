@@ -266,7 +266,7 @@
             <div class="fact">
               <dt>{{t.studio.legal}}</dt>
               <dd>
-                <a class="fact-link" href="{{legalUrl}}" target="_blank" rel="noopener">{{{legalLinkText}}}<span class="visually-hidden">{{t.a11y.newTab}}</span></a>
+                <a class="fact-link" href="{{legalUrl}}" target="_blank" rel="noopener" aria-label="{{{legalLinkLabel}}}">{{{legalLinkText}}}<span class="visually-hidden">{{t.a11y.newTab}}</span></a>
                 <small>{{t.studio.legalNote}}</small>
               </dd>
             </div>
@@ -312,7 +312,7 @@
     </a>
     <p class="footer-motto" lang="en">Tools that follow the maker.</p>
     <a class="label footer-top" href="#top">{{t.ui.backToTop}}<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-    <p class="footer-meta"><span>© <span data-year>{{year}}</span> MIRANIMA</span><span>{{t.footer.tradeName}}</span></p>
+    <p class="footer-meta"><span>©&nbsp;<span data-year>{{year}}</span>&nbsp;MIRANIMA</span><span>{{t.footer.tradeName}}</span></p>
   </div>
 </footer>
 </body>
