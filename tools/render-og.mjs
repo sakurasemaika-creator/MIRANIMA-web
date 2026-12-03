@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 /**
  * Renders the social share image for every language: assets/og/<lang>.png (1200×630).
+ *
+ * NOTE: PNG was kept (not JPEG) because the snapshot push used from this
+ * environment cannot send binary files: converting to JPEG would leave the
+ * remote without the files the pages reference. If a binary-capable push
+ * (plain git push) becomes available, JPEG q82 cuts these from 1.6 MB to
+ * ~0.33 MB total; then also update src/template.html, tests/e2e/site.spec.mjs
+ * and README.md from .png to .jpg.
  * Development tool only. Needs Playwright with Chromium (npm install && npx playwright install chromium,
  * or point PLAYWRIGHT_CHROMIUM_EXECUTABLE at an installed Chromium).
  * Usage: node tools/render-og.mjs

@@ -11,10 +11,12 @@
  * The generated files are committed, so Cloudflare Pages serves them as plain static files.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { FONTS, buildLanguageFonts, isHeadlineFamily } from './fonts.mjs';
+import { minifyCSS, minifyJS } from './minify.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -36,6 +38,34 @@ const SITE = config.siteUrl.replace(/\/?$/, '/');
 
 const locales = ORDER.map((code) => JSON.parse(read(`src/locales/${code}.json`)));
 const stylesheets = ['styles/core.css', 'styles/home.css'].map(read).join('\n');
+
+/* ---------- Minified CSS/JS: the pages load *.min.* (with a content hash so the
+   immutable cache in _headers never serves a stale file); the sources stay readable.
+   Rebuilt on every build, so editing a source can never leave a stale minified copy. */
+const MINIFIED = [
+  ['styles/core.css', 'styles/core.min.css', minifyCSS],
+  ['styles/home.css', 'styles/home.min.css', minifyCSS],
+  ['site.config.js', 'site.config.min.js', minifyJS],
+  ['script.js', 'script.min.js', minifyJS],
+  ['flipbook.js', 'flipbook.min.js', minifyJS],
+];
+const minified = MINIFIED.map(([src, out, fn]) => {
+  const text = fn(read(src));
+  writeFileSync(join(ROOT, out), text);
+  return text;
+});
+/* Guard against the classic minifier mistake: calc()/clamp()/min()/max() need spaces
+   around + and - (tools/minify.mjs keeps them). Fail the build rather than ship CSS
+   whose declarations silently drop. A + with no space on either side inside (...) is
+   only valid as a number's sign, which never sits between two non-space characters. */
+for (const text of minified) {
+  /* :nth-child(4n+1) is valid without spaces, so take An+B microsyntax out first. */
+  const withoutAnB = text.replace(/\d+n\+\d+/g, '');
+  if (/\([^()]*[^ (+][+][^ +)][^()]*\)/.test(withoutAnB)) {
+    throw new Error('minified CSS has a + operator without spaces (calc/clamp/min/max need them)');
+  }
+}
+const assetHash = createHash('sha256').update(minified.join('\n')).digest('hex').slice(0, 8);
 const template = read('src/template.html');
 const notFoundTemplate = read('src/404.html');
 
@@ -238,6 +268,7 @@ const written = [];
 for (const l of locales) {
   const data = {
     ...l,
+    assetHash,
     root: l.path ? '../' : '',
     site: SITE,
     url: SITE + l.path,

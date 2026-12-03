@@ -9,3 +9,21 @@
 /assets/fonts/*.woff2
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+# Minified CSS/JS carry a content hash in their ?h= query (tools/build.mjs), so they
+# never change in place either. A repeat visit re-downloads nothing but the HTML.
+# (The readable sources styles/*.css and *.js are not linked from any page.)
+/styles/core.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/styles/home.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/script.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/flipbook.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/site.config.min.js
+  Cache-Control: public, max-age=31536000, immutable

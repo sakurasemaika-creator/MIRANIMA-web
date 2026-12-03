@@ -83,11 +83,14 @@ npm run render:og
 - index.html / 404.html / en/ / es/ / fr/ / ko/ / zh-hans/ / zh-hant/ — 生成済みページ（直接編集しない）
 - sitemap.xml / robots.txt — 検索エンジン向け（言語別URLの対応関係を含む）
 - _headers — Cloudflare Pages用のキャッシュ・セキュリティヘッダー
+- tools/minify.mjs — CSS/JSの軽いミニファイ（`tools/build.mjs` が `styles/*.min.css` と `*.min.js` を生成する。見た目・動作は変えない）
 - styles/core.css — デザイントークン、言語別のタイポグラフィ、ヘッダー、言語切り替え、モバイルメニュー、フッター
 - styles/home.css — Hero / Name / NIARIM / Studio / Contact の各セクションとレスポンシブ
+- styles/core.min.css / styles/home.min.css — ビルドで生成する軽量化版（直接編集しない。ページが読むのはこちら）
 - script.js — 連絡先の反映、モバイルメニュー、言語切り替え、現在地ナビ、名前の分割モーション、NIARIMリールの位置表示
 - flipbook.js — NIARIM欄の再生デモ（サンプル「ボールのバウンド」を1フレームずつ再生）
 - site.config.js — official email addresses and URLs（変更後は `node tools/build.mjs` を実行）
+- script.min.js / flipbook.min.js / site.config.min.js — ビルドで生成する軽量化版（直接編集しない）
 - assets/favicon.svg / assets/apple-touch-icon.png — 新ロゴの先頭のMを切り出したアイコン（contact-markでも同じSVGを使用）
 - assets/og/*.png — 言語ごとのSNS共有画像（1200×630）
 - DESIGN_BRIEF.md — design rationale and content accuracy rules
