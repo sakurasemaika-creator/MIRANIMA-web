@@ -91,7 +91,8 @@
       "text": "Questions sur nos produits, projets ou collaborations : écrivez-nous par courriel. Nous lisons tous les messages et nous répondons.",
       "general": "Questions, projets et collaborations",
       "support": "Problèmes et utilisation de l’application",
-      "languageNote": "MIRANIMA est gérée par une seule personne, au Japon. Vous pouvez nous écrire en français : les messages sont traduits en japonais pour être lus, et les réponses sont rédigées à l’aide d’outils de traduction ; elles peuvent donc prendre un peu plus de temps et rester assez simples."
+      "languageNote": "MIRANIMA est gérée par une seule personne, au Japon. Vous pouvez nous écrire en français : les messages sont traduits en japonais pour être lus, et les réponses sont rédigées à l’aide d’outils de traduction ; elles peuvent donc prendre un peu plus de temps et rester assez simples.",
+      "storageNote": "Les courriels envoyés à ces adresses sont aussi enregistrés sur le serveur de MIRANIMA pour que nous puissions les traiter (les pièces jointes elles-mêmes ne sont pas enregistrées). Ce qui est enregistré sur le serveur est supprimé automatiquement lorsqu’un an s’est écoulé depuis la réception ; les courriels eux-mêmes restent dans la boîte de réception de MIRANIMA."
     },
     "footer": {
       "tradeName": "Nom commercial : MIRANIMA"

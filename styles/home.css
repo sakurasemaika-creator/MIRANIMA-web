@@ -544,6 +544,7 @@
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .12));
 }
 .mails { margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--on-ink-line); }
+.mails-note { max-width: 40em; margin-top: 24px; color: var(--on-pop-muted); font-size: var(--fs-small); line-height: 1.8; }
 .mail {
   display: grid;
   grid-template-columns: minmax(12em, .3fr) 1fr;

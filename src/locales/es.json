@@ -91,7 +91,8 @@
       "text": "Preguntas sobre nuestros productos, encargos o colaboraciones: escríbenos por correo electrónico. Leemos todos los mensajes y respondemos.",
       "general": "Consultas y colaboraciones",
       "support": "Problemas y uso de la app",
-      "languageNote": "MIRANIMA lo gestiona una sola persona desde Japón. Puedes escribirnos en español: los mensajes se traducen al japonés para leerlos y las respuestas se redactan con ayuda de herramientas de traducción, así que pueden tardar un poco más y ser bastante sencillas."
+      "languageNote": "MIRANIMA lo gestiona una sola persona desde Japón. Puedes escribirnos en español: los mensajes se traducen al japonés para leerlos y las respuestas se redactan con ayuda de herramientas de traducción, así que pueden tardar un poco más y ser bastante sencillas.",
+      "storageNote": "Los correos que lleguen a estas direcciones también se guardan en el servidor de MIRANIMA para poder atenderlos (los archivos adjuntos en sí no se guardan). Lo guardado en el servidor se elimina automáticamente cuando ha pasado un año desde su recepción, y los correos permanecen en el buzón de MIRANIMA."
     },
     "footer": {
       "tradeName": "Nombre comercial: MIRANIMA"

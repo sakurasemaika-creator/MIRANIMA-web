@@ -91,7 +91,8 @@
       "text": "Questions about our products, business inquiries, or collaboration ideas — write to us by email. We read every message and reply.",
       "general": "General and business inquiries",
       "support": "App issues and how-to",
-      "languageNote": "MIRANIMA is run by one developer in Japan. You’re welcome to write in English: messages are translated into Japanese to be read, and replies are written with the help of translation tools, so they may take a little longer and be fairly simple."
+      "languageNote": "MIRANIMA is run by one developer in Japan. You’re welcome to write in English: messages are translated into Japanese to be read, and replies are written with the help of translation tools, so they may take a little longer and be fairly simple.",
+      "storageNote": "Emails sent to these addresses are also stored on MIRANIMA’s server so we can handle them (attachments themselves are not stored). The stored copy is deleted automatically once a year has passed since the email was received; the email itself stays in MIRANIMA’s mailbox."
     },
     "footer": {
       "tradeName": "Trade name: MIRANIMA"
