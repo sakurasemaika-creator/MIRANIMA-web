@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 /**
- * Renders the social share image for every language: assets/og/<lang>.png (1200×630).
+ * Renders the social share image for every language: assets/og/<lang>.jpg (1200×630).
  *
- * NOTE: PNG was kept (not JPEG) because the snapshot push used from this
- * environment cannot send binary files: converting to JPEG would leave the
- * remote without the files the pages reference. If a binary-capable push
- * (plain git push) becomes available, JPEG q82 cuts these from 1.6 MB to
- * ~0.33 MB total; then also update src/template.html, tests/e2e/site.spec.mjs
- * and README.md from .png to .jpg.
+ * JPEG q82: the same artwork as PNG is ~0.35 MB total instead of 1.6 MB.
+ * (PNG was kept before because the snapshot push used from this
+ * environment cannot send binary files; the .jpg files are pushed with a
+ * binary-capable push instead, e.g. plain git push.)
  * Development tool only. Needs Playwright with Chromium (npm install && npx playwright install chromium,
  * or point PLAYWRIGHT_CHROMIUM_EXECUTABLE at an installed Chromium).
  * Usage: node tools/render-og.mjs
@@ -74,8 +72,8 @@ for (const code of ORDER) {
   await p.setContent(page(l), { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
-  await p.screenshot({ path: join(outDir, `${l.lang}.png`) });
+  await p.screenshot({ path: join(outDir, `${l.lang}.jpg`), type: 'jpeg', quality: 82 });
   await p.close();
-  console.log(`assets/og/${l.lang}.png`);
+  console.log(`assets/og/${l.lang}.jpg`);
 }
 await browser.close();

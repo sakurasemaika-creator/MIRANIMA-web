@@ -184,7 +184,7 @@ test('social preview images are complete 1200 × 630 pictures', async ({ page })
       resolve(`${lang} ${img.naturalWidth}x${img.naturalHeight}${coloured > 10000 && missing === 0 ? '' : ' incomplete'}`);
     };
     img.onerror = () => resolve(`${lang} broken`);
-    img.src = `/assets/og/${lang}.png`;
+    img.src = `/assets/og/${lang}.jpg`;
   }))));
   expect(sizes).toEqual(['ja', 'en', 'es', 'fr', 'ko', 'zh-Hans', 'zh-Hant'].map((lang) => `${lang} 1200x630`));
 });

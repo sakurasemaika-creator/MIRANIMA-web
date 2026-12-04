@@ -38,7 +38,7 @@ node tools/build.mjs
 ```
 
 `index.html`・`404.html`・`en/` などの各言語フォルダ・`sitemap.xml` は生成物なので、直接編集しないでください。
-SNS共有画像（`assets/og/<言語>.png`）を作り直すときは `node tools/render-og.mjs`（Playwrightが必要）を実行します。
+SNS共有画像（`assets/og/<言語>.jpg`）を作り直すときは `node tools/render-og.mjs`（Playwrightが必要）を実行します。
 
 ## Development and browser tests
 
@@ -92,7 +92,7 @@ npm run render:og
 - site.config.js — official email addresses and URLs（変更後は `node tools/build.mjs` を実行）
 - script.min.js / flipbook.min.js / site.config.min.js — ビルドで生成する軽量化版（直接編集しない）
 - assets/favicon.svg / assets/apple-touch-icon.png — 新ロゴの先頭のMを切り出したアイコン（contact-markでも同じSVGを使用）
-- assets/og/*.png — 言語ごとのSNS共有画像（1200×630）
+- assets/og/*.jpg — 言語ごとのSNS共有画像（1200×630）
 - DESIGN_BRIEF.md — design rationale and content accuracy rules
 
 ## Git workflow
