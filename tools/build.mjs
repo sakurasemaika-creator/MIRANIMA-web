@@ -168,11 +168,18 @@ function fontText(pages, extraText) {
 }
 
 /* @font-face rules. `prefix` is how the page reaches the site root ('', '../' or '/'). The fonts are not
-   preloaded: on a slow connection a preload competes with the stylesheets and the hero image and pushed LCP back
-   by 150–250 ms, while the size-matched fallback faces in core.css already keep the swap from moving the layout. */
+   preloaded, with one exception: DM Sans. The hero label is set in DM Sans, and its fallback (Arial, even
+   with the 103.9% size-adjust in core.css) is wide enough that the label wraps to two lines until DM Sans
+   arrives, moving the h1 and everything below it up by one line (18px) — that swap was the es CLS 0.226
+   (the h1's own Shippori swap does not change its height). So DM Sans is preloaded and the label is set
+   in it from the first paint. The other faces stay non-preloaded: on a slow connection a preload competes
+   with the stylesheets and the hero image and pushed LCP back by 150–250 ms, and their size-matched
+   fallback faces keep their swaps from moving the layout. */
 function fontHead(faces, prefix) {
   const rules = faces.map((f) => `@font-face{font-family:"${f.family}";src:url(${prefix}${f.file}) format("woff2");font-weight:${f.weight};font-style:normal;font-display:swap}`);
-  return `  <style>${rules.join('')}</style>`;
+  const dm = faces.find((f) => f.family === 'DM Sans');
+  const preload = dm ? `  <link rel="preload" as="font" type="font/woff2" crossorigin href="${prefix}${dm.file}">\n` : '';
+  return `${preload}  <style>${rules.join('')}</style>`;
 }
 
 /* Relative link from one language page to another (works on Pages and from the file system). */
