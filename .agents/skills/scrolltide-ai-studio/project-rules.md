@@ -8,7 +8,7 @@
 
 ## Project constraints
 - Preserve the premium editorial studio identity: warm paper, dark ink, purposeful typography,
-  restrained lime, and the mirror motif.
+  the Big Pop wordmark colours used only in small, precise details, and the mirror motif.
 - Use Material Design 3 semantics and accessibility selectively; do not turn the site into a generic
   SaaS/card layout.
 - Keep the static HTML/CSS/JS architecture.
