@@ -8,7 +8,8 @@
   "fonts": ["DM Sans", "Shippori Mincho"],
   "t": {
     "meta": {
-      "title": "MIRANIMA — You don’t have to change how you express yourself to fit your tools.",
+      "title": "MIRANIMA — Developer of NIARIM, a hand-drawn animation app",
+      "ogTitle": "MIRANIMA — You don’t have to change how you express yourself to fit your tools.",
       "description": "MIRANIMA is a software brand from Japan that designs tools around what creators want to express. We develop NIARIM, a hand-drawn animation app for Android.",
       "ogDescription": "Tools designed around what creators want to express. The software brand behind NIARIM, a hand-drawn animation app."
     },

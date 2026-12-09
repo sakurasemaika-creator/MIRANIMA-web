@@ -8,7 +8,8 @@
   "fonts": ["DM Sans", "Noto Sans SC", "Noto Serif SC"],
   "t": {
     "meta": {
-      "title": "MIRANIMA — 不必为了工具，改变你的表达。",
+      "title": "MIRANIMA｜手绘动画制作应用 NIARIM 的开发方",
+      "ogTitle": "MIRANIMA — 不必为了工具，改变你的表达。",
       "description": "MIRANIMA 是来自日本的软件品牌，从创作者想要表达的东西出发构思工具。我们开发并提供 Android 手绘动画制作应用 NIARIM。",
       "ogDescription": "从创作者想要表达的东西出发构思工具。手绘动画制作应用 NIARIM 背后的软件品牌。"
     },

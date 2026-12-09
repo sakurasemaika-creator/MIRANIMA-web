@@ -239,7 +239,10 @@ function flipbook(t) {
   ].join('\n');
 }
 
-/* Structured data: the studio, and this language version of its website. */
+/* Structured data: the studio (Organization), this language version of its website,
+   the page itself, and NIARIM as the studio's product. The explicit @id links and
+   sameAs profile help search engines treat MIRANIMA as one entity across the brand
+   site, the NIARIM site and the official YouTube channel. */
 const jsonld = (l) => JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -251,6 +254,8 @@ const jsonld = (l) => JSON.stringify({
       url: SITE,
       logo: `${SITE}assets/apple-touch-icon.png`,
       email: config.contactEmail,
+      description: l.t.meta.description,
+      sameAs: ['https://www.youtube.com/@MIRANIMA_App'],
       brand: { '@type': 'Brand', name: 'NIARIM', url: config.niarimUrl },
     },
     {
@@ -258,8 +263,33 @@ const jsonld = (l) => JSON.stringify({
       '@id': `${SITE + l.path}#website`,
       url: SITE + l.path,
       name: 'MIRANIMA',
+      alternateName: 'ミラニマ',
       description: l.t.meta.description,
       inLanguage: l.lang,
+      publisher: { '@id': `${SITE}#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE + l.path}#webpage`,
+      url: SITE + l.path,
+      name: l.t.meta.title,
+      description: l.t.meta.description,
+      inLanguage: l.lang,
+      isPartOf: { '@id': `${SITE + l.path}#website` },
+      about: { '@id': `${SITE}#organization` },
+      primaryImageOfPage: `${SITE}assets/og/${l.lang}.jpg`,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${config.niarimUrl}#app`,
+      name: 'NIARIM',
+      operatingSystem: 'Android',
+      applicationCategory: 'MultimediaApplication',
+      description: l.t.product.lead,
+      url: withQuery(config.niarimUrl, 'lang', l.niarimLang),
+      installUrl: config.googlePlayUrl,
+      inLanguage: l.lang,
+      author: { '@id': `${SITE}#organization` },
       publisher: { '@id': `${SITE}#organization` },
     },
   ],

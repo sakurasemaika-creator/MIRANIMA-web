@@ -8,7 +8,8 @@
   "fonts": ["DM Sans", "Shippori Mincho"],
   "t": {
     "meta": {
-      "title": "MIRANIMA — Tu forma de expresarte no tiene por qué adaptarse a tus herramientas.",
+      "title": "MIRANIMA — Desarrolladora de NIARIM, app de animación dibujada a mano",
+      "ogTitle": "MIRANIMA — Tu forma de expresarte no tiene por qué adaptarse a tus herramientas.",
       "description": "MIRANIMA es una marca de software de Japón que diseña herramientas a partir de lo que cada creador quiere expresar. Desarrollamos NIARIM, una app de animación dibujada a mano para Android.",
       "ogDescription": "Herramientas pensadas a partir de lo que quieres expresar. La marca de software creadora de NIARIM, una app de animación dibujada a mano."
     },

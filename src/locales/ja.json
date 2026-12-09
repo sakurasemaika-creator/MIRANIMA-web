@@ -8,7 +8,8 @@
   "fonts": ["DM Sans", "Noto Sans JP", "Shippori Mincho"],
   "t": {
     "meta": {
-      "title": "MIRANIMA — 道具に合わせて、表現を変えなくていい。",
+      "title": "MIRANIMA（ミラニマ）｜手描きアニメーション制作アプリ NIARIM の開発元",
+      "ogTitle": "MIRANIMA — 道具に合わせて、表現を変えなくていい。",
       "description": "MIRANIMA（ミラニマ）は、つくる人の表現から道具を考えるソフトウェアブランドです。Android向け手描きアニメーション制作アプリ NIARIM を開発・提供しています。",
       "ogDescription": "つくる人の表現から、道具を考える。手描きアニメーション制作アプリ NIARIM を開発するソフトウェアブランド。"
     },

@@ -8,7 +8,8 @@
   "fonts": ["DM Sans", "Noto Sans KR", "Noto Serif KR"],
   "t": {
     "meta": {
-      "title": "MIRANIMA — 도구에 맞춰 표현을 바꾸지 않아도 됩니다.",
+      "title": "MIRANIMA(미라니마)｜손그림 애니메이션 제작 앱 NIARIM 개발사",
+      "ogTitle": "MIRANIMA — 도구에 맞춰 표현을 바꾸지 않아도 됩니다.",
       "description": "MIRANIMA(미라니마)는 만드는 사람이 표현하고 싶은 것에서 출발해 도구를 구상하는 일본의 소프트웨어 브랜드입니다. Android용 손그림 애니메이션 제작 앱 NIARIM을 개발·제공하고 있습니다.",
       "ogDescription": "만드는 사람의 표현에서 출발하는 도구. 손그림 애니메이션 제작 앱 NIARIM을 만드는 소프트웨어 브랜드."
     },
