@@ -365,12 +365,15 @@ writeFileSync(join(ROOT, MANIFEST), `${JSON.stringify(manifest, null, 2)}\n`);
 /* ---------- sitemap with language alternates ---------- */
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...locales.map((l) => [
     '  <url>',
     `    <loc>${SITE}${l.path}</loc>`,
     ...locales.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${SITE}${a.path}"/>`),
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>`,
+    // Image sitemap extension: the localized OGP artwork is the page's
+    // representative image (also its primaryImageOfPage).
+    `    <image:image><image:loc>${SITE}assets/og/${l.lang}.jpg</image:loc></image:image>`,
     '  </url>',
   ].join('\n')),
   '</urlset>',
