@@ -208,3 +208,67 @@ test('the playback demo rests on the squash frame with reduced motion, and its b
   expect((await play.boundingBox()).width, 'the button keeps its width').toBeCloseTo(width, 1);
   await context.close();
 });
+
+/* Design-audit regressions (2026-12-13): tap targets, the hero label wrap, the reel tab
+   stop, menu focus containment, broken remote images and the 404 language links. */
+test('mail addresses keep a 44px tap target on a phone', async ({ page }) => {
+  await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  for (const mail of await page.locator('.mail-address').all()) {
+    const box = await mail.boundingBox();
+    expect(box.height, 'mail tap target height').toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('the hero label wraps as one sentence on a phone, not split to both edges', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const label = page.locator('.hero-label');
+  const box = await label.boundingBox();
+  const text = label.locator('> span:last-child');
+  const textBox = await text.boundingBox();
+  /* The text block starts right after the rule and wraps inside itself. */
+  expect(textBox.x - box.x).toBeLessThan(60);
+  expect(textBox.width).toBeLessThan(box.width);
+});
+
+test('the reel is a tab stop only while it overflows', async ({ page }) => {
+  await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-reel-scroller]')).toHaveAttribute('tabindex', '-1');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('[data-reel-scroller]')).toHaveAttribute('tabindex', '0');
+});
+
+test('the open mobile menu keeps focus out of the skip link and brand', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr/', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-menu-btn]').click();
+  const inert = await page.evaluate(() => ({
+    skip: document.querySelector('.skip-link').inert,
+    brand: document.querySelector('.site-header .brand').inert,
+    main: document.querySelector('#main').inert,
+  }));
+  expect(inert).toEqual({ skip: true, brand: true, main: true });
+});
+
+test('a Play badge that cannot load becomes a readable pill', async ({ page }) => {
+  await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
+  await page.goto('/', { waitUntil: 'load' });
+  const badge = page.locator('.nr-play-badge-link');
+  await expect(badge).toHaveClass(/is-broken/);
+  const box = await badge.boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.width).toBeGreaterThan(80);
+  await expect(page.locator('.phone.is-broken')).toHaveCount(3);
+});
+
+test('404 pages link to every language home', async ({ page }) => {
+  await page.goto('/en/404.html', { waitUntil: 'domcontentloaded' });
+  const links = page.locator('.nf-langs a');
+  await expect(links).toHaveCount(7);
+  await expect(page.locator('.nf-langs a[aria-current="page"]')).toHaveAttribute('href', '/en/');
+  await expect(page.locator('.nf-langs a[hreflang="ja"]')).toHaveAttribute('href', '/');
+});

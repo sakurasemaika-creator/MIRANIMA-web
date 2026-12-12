@@ -76,7 +76,7 @@
       <a class="nav-cta" href="#contact" data-nav lang="en">Contact</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn data-label-open="{{t.ui.menu}}" data-label-close="{{t.ui.close}}">
-      <span class="menu-btn-label" data-menu-label>{{t.ui.menu}}</span>
+      <span class="menu-btn-label" data-menu-label lang="{{uiLang}}">{{t.ui.menu}}</span>
       <span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
   </div>
@@ -92,7 +92,7 @@
     </ol>
     <div class="menu-foot">
       <div class="menu-langs">
-        <p class="label">{{t.ui.language}}</p>
+        <p class="label" lang="{{uiLang}}">{{t.ui.language}}</p>
         <ul class="menu-lang-list">
 {{{langItems}}}
         </ul>
@@ -102,14 +102,14 @@
   </nav>
 </div>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="{{root}}assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560" fetchpriority="high"></div>
-        <p class="label hero-label" lang="en"><span class="label-rule" aria-hidden="true"></span>Independent software <span class="nowrap">brand — Japan</span></p>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="{{root}}assets/logo-big-pop.svg?v=3" alt="" width="2400" height="560" fetchpriority="high"></div>
+        <p class="label hero-label" lang="en"><span class="label-rule" aria-hidden="true"></span><span>Independent software <span class="nowrap">brand — Japan</span></span></p>
         <h1 class="hero-title" id="hero-title">{{{t.hero.title}}}</h1>
         <p class="hero-lead">{{t.hero.lead}}</p>
         <p class="hero-detail">{{{t.hero.detail}}}</p>
@@ -188,7 +188,7 @@
           <p>{{t.product.body}}</p>
           <div class="product-actions">
             <a class="btn btn-niarim" href="{{niarimUrl}}" target="_blank" rel="noopener">{{t.product.site}}<svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
-            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" loading="lazy" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}" style="{{badgeArt}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
+            <a class="nr-play-badge-link" href="{{playUrl}}" target="_blank" rel="noopener noreferrer" aria-label="{{t.product.play}} {{t.a11y.newTab}}" data-fallback="{{t.product.play}}"{{{storeDescribedBy}}}><img class="nr-play-badge" width="646" height="250" loading="lazy" decoding="async" alt="{{t.product.play}}" src="{{badgeUrl}}" style="{{badgeArt}}"><span class="visually-hidden">{{t.a11y.newTab}}</span></a>
           </div>{{{storeNote}}}
         </div>
       </div>
@@ -209,7 +209,7 @@
                 <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}canvas{{captureSuffix}}.avif?v=20261213"><img src="{{captureBase}}canvas{{captureSuffix}}.webp?v=20261213" alt="{{t.reel.s1Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">01 — Draw</span>
-                  <strong class="frame-title">{{t.reel.s1Title}}</strong>
+                  <h3 class="frame-title">{{t.reel.s1Title}}</h3>
                   <span class="frame-text">{{t.reel.s1Text}}</span>
                 </figcaption>
               </figure>
@@ -220,7 +220,7 @@
                 <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}onion-skin{{captureSuffix}}.avif?v=20261213"><img src="{{captureBase}}onion-skin{{captureSuffix}}.webp?v=20261213" alt="{{t.reel.s2Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">02 — Check motion</span>
-                  <strong class="frame-title">{{t.reel.s2Title}}</strong>
+                  <h3 class="frame-title">{{t.reel.s2Title}}</h3>
                   <span class="frame-text">{{t.reel.s2Text}}</span>
                 </figcaption>
               </figure>
@@ -231,7 +231,7 @@
                 <div class="phone"><picture><source type="image/avif" srcset="{{captureBase}}timeline{{captureSuffix}}.avif?v=20261213"><img src="{{captureBase}}timeline{{captureSuffix}}.webp?v=20261213" alt="{{t.reel.s3Alt}}" width="640" height="1138" loading="lazy" decoding="async"></picture></div>
                 <figcaption>
                   <span class="label frame-step" lang="en">03 — Arrange</span>
-                  <strong class="frame-title">{{t.reel.s3Title}}</strong>
+                  <h3 class="frame-title">{{t.reel.s3Title}}</h3>
                   <span class="frame-text">{{t.reel.s3Text}}</span>
                 </figcaption>
               </figure>
@@ -295,11 +295,11 @@
 
       <ul class="mails">
         <li class="mail mail-primary">
-          <p class="label mail-label"><span lang="en">General inquiries</span><span class="mail-sub">{{t.contact.general}}</span></p>
+          <h3 class="label mail-label"><span lang="en">General inquiries</span><span class="mail-sub">{{t.contact.general}}</span></h3>
           <div class="mail-target"><a class="mail-address" href="mailto:{{contactEmail}}" data-email="contactEmail"><span data-email-text>{{contactEmail}}</span><svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></a></div>
         </li>
         <li class="mail">
-          <p class="label mail-label"><span lang="en">NIARIM support</span><span class="mail-sub">{{t.contact.support}}</span></p>
+          <h3 class="label mail-label"><span lang="en">NIARIM support</span><span class="mail-sub">{{t.contact.support}}</span></h3>
           <div class="mail-target"><a class="mail-address" href="mailto:{{supportEmail}}" data-email="supportEmail"><span data-email-text>{{supportEmail}}</span><svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></a></div>
         </li>
       </ul>
@@ -314,7 +314,7 @@
       <img class="footer-logo" src="{{root}}assets/logo-big-pop.svg?v=3" alt="MIRANIMA" width="2400" height="560">
     </a>
     <p class="footer-motto" lang="en">Tools that follow the maker.</p>
-    <a class="label footer-top" href="#top">{{t.ui.backToTop}}<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+    <a class="label footer-top" href="#top" lang="{{uiLang}}">{{t.ui.backToTop}}<svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
     <p class="footer-meta"><span>©&nbsp;<span data-year>{{year}}</span>&nbsp;MIRANIMA</span><span>{{t.footer.tradeName}}</span></p>
   </div>
 </footer>

@@ -12,13 +12,18 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/ja/dm-sans.5dfd9c6f91.woff2">
   <style>@font-face{font-family:"DM Sans";src:url(/assets/fonts/ja/dm-sans.5dfd9c6f91.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Noto Sans JP";src:url(/assets/fonts/ja/noto-sans-jp.9d50d1ee93.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Shippori Mincho";src:url(/assets/fonts/ja/shippori-mincho-500.2d9e831ffe.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:"Shippori Mincho";src:url(/assets/fonts/ja/shippori-mincho-600.dcacf1d6e5.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(/assets/fonts/ja/noto-sans-kr.eee2cf253d.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Noto Sans SC";src:url(/assets/fonts/ja/noto-sans-sc.e89779fb66.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Noto Sans TC";src:url(/assets/fonts/ja/noto-sans-tc.0575cd940a.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}</style>
-  <link rel="stylesheet" href="/styles/core.min.css?h=f8eadf80">
+  <link rel="stylesheet" href="/styles/core.min.css?h=a15718e8">
   <style>
     .nf { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center; padding-block: 64px; }
     .nf-code { font-family: var(--latin); font-size: clamp(5rem, 22vw, 15rem); font-weight: 600; line-height: .85; letter-spacing: -.06em; margin-left: -.05em; font-variation-settings: "opsz" 40; }
     .nf-title { margin-top: clamp(24px, 4vw, 48px); font-family: var(--serif); font-size: var(--fs-h2); font-weight: 500; line-height: var(--lh-heading); letter-spacing: var(--ls-heading); font-feature-settings: var(--ff-heading); }
     .nf-text { max-width: 32em; margin-top: 16px; color: var(--muted); }
     .nf-actions { margin-top: 40px; }
+    .nf-langs { margin-top: clamp(56px, 10vh, 96px); padding-top: 20px; border-top: 1px solid var(--line); }
+    .nf-langs ul { display: flex; flex-wrap: wrap; gap: 0 8px; margin-left: -8px; }
+    .nf-langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--text-soft); font-size: .9375rem; }
+    .nf-langs a:hover { color: var(--pop-blue-ink); }
+    .nf-langs a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: .32em; }
   </style>
 </head>
 <body>
@@ -33,6 +38,17 @@
   <h1 class="nf-title"><span class="ph">お探しのページは</span><span class="ph">見つかりませんでした。</span></h1>
   <p class="nf-text">URLが変更されたか、ページが削除された可能性があります。</p>
   <div class="nf-actions"><a class="btn btn-ink" href="/">トップページへ戻る</a></div>
+  <nav class="nf-langs" aria-label="言語">
+    <ul>
+      <li><a href="/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+      <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+      <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+    </ul>
+  </nav>
 </main>
 </body>
 </html>

@@ -204,9 +204,14 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .container {
-  width: min(100% - 2 * var(--gutter), var(--max));
+  /* viewport-fit=cover: in landscape the notch/home-indicator insets can exceed the
+     gutter, so the content column keeps clear of them on both sides. */
+  width: min(100% - 2 * max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right)), var(--max));
   margin-inline: auto;
 }
+
+/* The skip link lands focus on <main>; it is a landing pad, not a control, so no ring. */
+#main:focus { outline: none; }
 
 /* Japanese phrase units: never break inside a phrase. */
 .ph { display: inline-block; }
@@ -338,8 +343,8 @@ h1, h2, h3 { text-wrap: balance; }
   transform: scaleX(0); transform-origin: right;
   transition: transform .3s var(--ease);
 }
-.nav-list a:hover, .nav-list a[aria-current="true"] { color: var(--pop-blue-ink); }
-.nav-list a:hover::after, .nav-list a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.nav-list a:hover, .nav-list a[aria-current="location"] { color: var(--pop-blue-ink); }
+.nav-list a:hover::after, .nav-list a[aria-current="location"]::after { transform: scaleX(1); transform-origin: left; }
 
 .nav .nav-cta {
   padding: 0 22px;
@@ -349,7 +354,7 @@ h1, h2, h3 { text-wrap: balance; }
   color: #fff;
   transition: background-color .2s var(--ease), color .2s var(--ease);
 }
-.nav .nav-cta:hover, .nav .nav-cta[aria-current="true"] { background: #1d4fb0; border-color: #1d4fb0; color: #fff; }
+.nav .nav-cta:hover, .nav .nav-cta[aria-current="location"] { background: #1d4fb0; border-color: #1d4fb0; color: #fff; }
 
 .menu-btn {
   display: none;
@@ -410,10 +415,10 @@ h1, h2, h3 { text-wrap: balance; }
 .lang-list a:hover { background: var(--paper-sunk); color: var(--ink); }
 .lang-list a[aria-current="page"], .menu-lang-list a[aria-current="page"] { color: var(--text); font-weight: 600; }
 /* Each language's name is set in that language's own font (the page carries just those characters). */
-:is(.lang-list, .menu-lang-list) a:lang(ja) { font-family: "Noto Sans JP", var(--sans); }
-:is(.lang-list, .menu-lang-list) a:lang(ko) { font-family: "Noto Sans KR", var(--sans); }
-:is(.lang-list, .menu-lang-list) a:lang(zh-Hans) { font-family: "Noto Sans SC", var(--sans); }
-:is(.lang-list, .menu-lang-list) a:lang(zh-Hant) { font-family: "Noto Sans TC", var(--sans); }
+:is(.lang-list, .menu-lang-list, .nf-langs) a:lang(ja) { font-family: "Noto Sans JP", var(--sans); }
+:is(.lang-list, .menu-lang-list, .nf-langs) a:lang(ko) { font-family: "Noto Sans KR", var(--sans); }
+:is(.lang-list, .menu-lang-list, .nf-langs) a:lang(zh-Hans) { font-family: "Noto Sans SC", var(--sans); }
+:is(.lang-list, .menu-lang-list, .nf-langs) a:lang(zh-Hant) { font-family: "Noto Sans TC", var(--sans); }
 /* The current language is marked with a check, not just a dot, and stays bold (see the
    font-weight rule above) so the choice is obvious at a glance. */
 .lang-list a[aria-current="page"]::after, .menu-lang-list a[aria-current="page"]::after {
@@ -530,6 +535,33 @@ html.menu-open { overflow: hidden; }
     animation-iteration-count: 1 !important;
   }
   .btn-ink:hover, .btn-niarim:hover { transform: none !important; } /* no lift; pressing still gives feedback */
+}
+
+/* A translucent blurred header is decoration; honour reduced-transparency with solid paper. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Asked-for contrast: deepen the supporting text and hairlines, thicken the focus ring. */
+@media (prefers-contrast: more) {
+  :root { --muted: #3f4c63; --line: #c9b797; --line-strong: #a98f68; }
+  :focus-visible { outline-width: 3px; }
+}
+
+/* Forced colours (Windows High Contrast): gradients and tinted shadows are dropped by the
+   UA, so the small brand marks that carry meaning get system colours instead of vanishing. */
+@media (forced-colors: active) {
+  .label-rule, .nd-seam, .product-dot, .reel-dots i, .frame-no::before { background: CanvasText; }
+  .nd-seam::before { background: CanvasText; }
+  .reel-dots i.is-active { background: Highlight; }
+  .btn, .nav .nav-cta, .fb-btn, .fb-cell { border: 1px solid ButtonText; }
+  .fb-play-icon { background: ButtonText; }
+  .flipbook.is-playing .fb-play-icon { background: linear-gradient(90deg, ButtonText 0 35%, transparent 35% 65%, ButtonText 65% 100%); }
+  .fb-onion-icon i { border: 1px solid ButtonText; background: Canvas; }
+  .lang-list a[aria-current="page"]::after, .menu-lang-list a[aria-current="page"]::after { border-color: CanvasText; }
+  .nav-list a::after { background: Highlight; }
+  .mail-address { background: none; text-decoration: underline; text-underline-offset: .18em; }
+  .phone { border: 1px solid CanvasText; }
 }
 
 .nowrap { white-space: nowrap; }

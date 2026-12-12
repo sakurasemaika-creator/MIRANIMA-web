@@ -30,6 +30,7 @@
 }
 
 .hero-label { display: flex; align-items: center; gap: 14px; color: var(--pop-blue-ink); }
+.hero-label > span:last-child { min-width: 0; } /* one text item, so a narrow phone wraps the label as a sentence instead of splitting it to both edges */
 .label-rule {
   width: 38px; height: 3px; flex: none;
   border-radius: 99px;
@@ -111,7 +112,7 @@
 .nd-l .nd-word { margin-left: -.04em; }
 .nd-r .nd-word { margin-left: -.045em; }
 .nd-cap {
-  font-size: clamp(.875rem, .65rem + 1vw, 1.5rem);
+  font-size: clamp(.9375rem, .65rem + 1vw, 1.5rem);
   letter-spacing: .16em;
   line-height: 1.2;
   color: var(--muted); /* the dropped letters */
@@ -254,6 +255,15 @@
     calc(var(--badge-h) * var(--art-x) / var(--art-h) * -1);
 }
 .nr-play-badge-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* If the badge file cannot load (it is hosted on the NIARIM site), the trimmed artwork box
+   would clip its alt text; show a plain pill with the same words instead (script.js). */
+.nr-play-badge-link.is-broken {
+  align-items: center; min-height: 48px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 999px;
+  font-size: .875rem; font-weight: 600; letter-spacing: .04em; line-height: 1.2;
+}
+.nr-play-badge-link.is-broken img { display: none; }
+.nr-play-badge-link.is-broken::after { content: attr(data-fallback); }
 
 /* Flipbook: the "ball bounce" sample played one frame at a time */
 .flipbook {
@@ -414,6 +424,12 @@
   border-radius: 26px;
   background: #eee9e6;
 }
+/* A capture that cannot load leaves its alt text readable inside the frame, not an empty phone. */
+.phone.is-broken img {
+  padding: 28px 22px;
+  background: #fff; color: var(--muted);
+  font-size: .8125rem; line-height: 1.8; text-align: center;
+}
 .frame-fig figcaption { display: grid; gap: 6px; max-width: 320px; margin-top: 28px; }
 .frame-step { color: var(--niarim-ink); }
 .frame-title {
@@ -481,6 +497,8 @@
 .fact dd { font-size: 1rem; line-height: 1.9; }
 .fact dd small { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-small); }
 .fact-link {
+  /* A 44px-tall hit area that does not move the table's rhythm. */
+  display: inline-block; padding-block: 10px; margin-block: -10px;
   font-weight: 500;
   text-decoration: underline 1px var(--line-strong);
   text-underline-offset: .32em;
@@ -494,7 +512,7 @@
 }
 .fact-link:hover { color: var(--pop-blue-ink); text-decoration-color: currentColor; }
 .facts-note { max-width: 40em; margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
-.facts-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.facts-note a { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .facts-note a:hover { color: var(--pop-blue-ink); }
 .fact-link:hover .icon { transform: translate(2px, -2px); }
 
@@ -562,6 +580,7 @@
 .mail-target { container-type: inline-size; min-width: 0; }
 .mail-address {
   display: inline-flex; align-items: center; gap: .35em;
+  min-height: 44px; /* the address type shrinks to fit a phone; the tap target must not */
   font-family: var(--latin);
   font-size: min(3.5rem, 6.2cqi);
   font-weight: 500;
@@ -701,3 +720,30 @@
   /* Korean: three larger lines read better than two small ones on a phone. */
   :lang(ko) .hero-title { font-size: clamp(1.5rem, 9.4cqi, 2.5rem); }
 }
+
+/* Print: the editorial page on paper — no sticky header, menu or controls, dark sections
+   print as ink on white, and the reel lays out in three columns like the desktop page. */
+@media print {
+  .site-header, .menu, .skip-link, .menu-btn, .reel-controls, .fb-controls, .footer-top { display: none !important; }
+  .hero { min-height: 0; padding-top: 24px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+  .contact, .site-footer { background: #fff; color: var(--ink); }
+  .contact .sec-index, .contact .contact-intro p, .mails-note, .mail-label .mail-sub,
+  .footer-motto { color: var(--text-soft); }
+  .mail-label, .mail-address, .mail-primary .mail-address, .footer-top { color: var(--ink); }
+  .mail-address .icon { color: var(--ink); }
+  .contact .sec-head { border-top-color: var(--line-strong); }
+  .sec-head-dark .sec-index span { color: var(--pop-coral-ink); }
+  .mails, .mail { border-color: var(--line); }
+  .nd-word { font-size: 11vw; }
+  .reel { margin-inline: 0; }
+  .reel-scroller { overflow: visible; }
+  .reel-track { grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; padding-inline: 0; }
+  .reel-track::before { left: 0; right: 0; }
+  .frame, .meaning, .fact, .mail, .flipbook { break-inside: avoid; }
+  a { text-decoration: none; }
+  /* The name diagram may still be in its joined pre-animation state when printed. */
+  .name-diagram .nd-word, .name-diagram .nd-cap { transform: none !important; opacity: 1 !important; }
+  .name-diagram .nd-seam { transform: none !important; }
+}
+

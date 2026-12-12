@@ -12,6 +12,23 @@
     if (text) text.textContent = address;
   });
 
+  /* Captures and the Play badge are hosted on the NIARIM site. If one cannot load, mark
+     it so the stylesheet can show readable fallback text instead of a clipped alt or an
+     empty phone frame. Error events do not bubble, so listen in the capture phase; also
+     catch anything that already failed before this deferred script ran. */
+  const markBroken = (img) => {
+    const badge = img.closest('.nr-play-badge-link');
+    if (badge) badge.classList.add('is-broken');
+    const phone = img.closest('.phone');
+    if (phone) phone.classList.add('is-broken');
+  };
+  document.addEventListener('error', (event) => {
+    if (event.target instanceof HTMLImageElement) markBroken(event.target);
+  }, true);
+  document.querySelectorAll('.nr-play-badge, .phone img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) markBroken(img);
+  });
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -29,6 +46,9 @@
   const menuLabel = document.querySelector('[data-menu-label]');
   const main = document.querySelector('#main');
   const footer = document.querySelector('.site-footer');
+  /* While the menu is open the header stays visible for its close button, but the skip
+     link and the brand behind it must not take focus (the page they point at is inert). */
+  const behindMenu = [main, footer, document.querySelector('.skip-link'), document.querySelector('.site-header .brand')];
 
   const setMenu = (open, { restoreFocus = true } = {}) => {
     if (!menuBtn || !menu) return;
@@ -36,7 +56,7 @@
     menuBtn.setAttribute('aria-expanded', String(open));
     if (menuLabel) menuLabel.textContent = open ? (menuBtn.dataset.labelClose || 'Close') : (menuBtn.dataset.labelOpen || 'Menu');
     root.classList.toggle('menu-open', open);
-    [main, footer].forEach((el) => { if (el) el.inert = open; });
+    behindMenu.forEach((el) => { if (el) el.inert = open; });
     if (open) {
       const first = menu.querySelector('a');
       if (first) first.focus();
@@ -104,7 +124,7 @@
       sections.forEach((section) => { if (visible.get(section)) current = section; });
       navLinks.forEach((link) => {
         const active = current && link.getAttribute('href') === `#${current.id}`;
-        if (active) link.setAttribute('aria-current', 'true');
+        if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
     };
@@ -128,6 +148,9 @@
       ticking = false;
       const overflow = scroller.scrollWidth > scroller.clientWidth + 4;
       controls.hidden = !overflow;
+      /* Keyboard-scrolling the strip only makes sense while it actually overflows;
+         on a wide screen it is a plain grid and must not be a dead tab stop. */
+      scroller.tabIndex = overflow ? 0 : -1;
       if (!overflow) return;
       const start = scroller.getBoundingClientRect().left;
       let index = 0;

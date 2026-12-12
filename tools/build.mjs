@@ -333,6 +333,14 @@ for (const l of locales) {
        back as joined to the previous word ("CommercialTransactions"). Give the link an explicit
        accessible name with the words spaced correctly, including the new-tab note. */
     legalLinkLabel: esc(`${l.t.studio.legalLink} ${l.t.a11y.newTab}`),
+    /* The ja UI labels (Menu / Close / Language / Back to top) are set in English by design;
+       tell assistive tech so they are not read with Japanese pronunciation. */
+    uiLang: l.lang === 'ja' ? 'en' : l.lang,
+    /* The 404 page is also served at unknown addresses, so its language links are absolute:
+       a visitor who landed on the wrong language's 404 can still reach their own home page. */
+    langItems404: locales.map((target) => (
+      `      <li><a href="/${target.path}" hreflang="${target.lang}" lang="${target.lang}"${target.lang === l.lang ? ' aria-current="page"' : ''}>${esc(target.name)}</a></li>`
+    )).join('\n'),
     langItems: locales.map((target) => (
       `          <li><a href="${relLink(l, target)}" hreflang="${target.lang}" lang="${target.lang}"${target.lang === l.lang ? ' aria-current="page"' : ''}>${esc(target.name)}</a></li>`
     )).join('\n'),
