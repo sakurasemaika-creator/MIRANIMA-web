@@ -5,7 +5,11 @@
   "ogLocale": "zh_CN",
   "niarimLang": "zh-Hans",
   "captureSuffix": "-zh-Hans",
-  "fonts": ["DM Sans", "Noto Sans SC", "Noto Serif SC"],
+  "fonts": [
+    "DM Sans",
+    "Noto Sans SC",
+    "Noto Serif SC"
+  ],
   "t": {
     "meta": {
       "title": "MIRANIMA｜手绘动画制作应用 NIARIM 的开发方",
@@ -108,7 +112,8 @@
       "menu": "菜单",
       "close": "关闭",
       "language": "语言",
-      "backToTop": "返回顶部"
+      "backToTop": "返回顶部",
+      "enlarge": "放大画面"
     }
   }
 }

@@ -5,7 +5,11 @@
   "ogLocale": "ko_KR",
   "niarimLang": "ko",
   "captureSuffix": "-ko",
-  "fonts": ["DM Sans", "Noto Sans KR", "Noto Serif KR"],
+  "fonts": [
+    "DM Sans",
+    "Noto Sans KR",
+    "Noto Serif KR"
+  ],
   "t": {
     "meta": {
       "title": "MIRANIMA(미라니마)｜손그림 애니메이션 제작 앱 NIARIM 개발사",
@@ -108,7 +112,8 @@
       "menu": "메뉴",
       "close": "닫기",
       "language": "언어",
-      "backToTop": "맨 위로"
+      "backToTop": "맨 위로",
+      "enlarge": "화면 확대"
     }
   }
 }

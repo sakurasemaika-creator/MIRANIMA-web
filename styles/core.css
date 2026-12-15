@@ -565,3 +565,12 @@ html.menu-open { overflow: hidden; }
 }
 
 .nowrap { white-space: nowrap; }
+
+/* ---- 2026-12-15 menu polish: every drawer button is a clear, grouped target ---- */
+.menu-list a { min-height: 64px; border-radius: 14px; padding-inline: 14px; }
+.menu-list li:nth-child(odd) a { background: rgba(67,129,245,.05); }
+.menu-lang-list a { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-raised); }
+.menu-mail {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px;
+  border-radius: 999px; background: var(--pop-blue-ink); color: #fff; font-weight: 600;
+}

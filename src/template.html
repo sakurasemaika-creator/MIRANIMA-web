@@ -200,7 +200,7 @@
 {{{flipbook}}}
       </div>
 
-      <div class="reel" data-reel>
+      <div class="reel" data-reel data-enlarge-label="{{t.ui.enlarge}}">
         <div class="reel-scroller" tabindex="0" role="region" aria-label="{{t.reel.aria}}" data-reel-scroller>
           <ol class="reel-track">
             <li class="frame">
@@ -318,5 +318,14 @@
     <p class="footer-meta"><span>©&nbsp;<span data-year>{{year}}</span>&nbsp;MIRANIMA</span><span>{{t.footer.tradeName}}</span></p>
   </div>
 </footer>
+
+<dialog class="capture-dialog" data-capture-dialog aria-label="{{t.ui.enlarge}}">
+  <figure>
+    <img data-capture-img alt="" width="640" height="1138">
+    <figcaption data-capture-caption></figcaption>
+    <p class="capture-count" data-capture-count aria-hidden="true"></p>
+  </figure>
+  <button class="capture-close" type="button" data-capture-close aria-label="{{t.ui.close}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</dialog>
 </body>
 </html>

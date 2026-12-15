@@ -5,7 +5,10 @@
   "ogLocale": "fr_FR",
   "niarimLang": "fr",
   "captureSuffix": "-fr",
-  "fonts": ["DM Sans", "Shippori Mincho"],
+  "fonts": [
+    "DM Sans",
+    "Shippori Mincho"
+  ],
   "t": {
     "meta": {
       "title": "MIRANIMA, créateur de NIARIM, app d’animation dessinée à la main",
@@ -108,7 +111,8 @@
       "menu": "Menu",
       "close": "Fermer",
       "language": "Langue",
-      "backToTop": "Haut de page"
+      "backToTop": "Haut de page",
+      "enlarge": "Agrandir l'écran"
     }
   }
 }

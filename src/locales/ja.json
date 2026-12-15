@@ -5,7 +5,11 @@
   "ogLocale": "ja_JP",
   "niarimLang": "ja",
   "captureSuffix": "",
-  "fonts": ["DM Sans", "Noto Sans JP", "Shippori Mincho"],
+  "fonts": [
+    "DM Sans",
+    "Noto Sans JP",
+    "Shippori Mincho"
+  ],
   "t": {
     "meta": {
       "title": "MIRANIMA（ミラニマ）｜手描きアニメーション制作アプリ NIARIM の開発元",
@@ -108,7 +112,8 @@
       "menu": "Menu",
       "close": "Close",
       "language": "Language",
-      "backToTop": "Back to top"
+      "backToTop": "Back to top",
+      "enlarge": "画面を拡大"
     }
   }
 }

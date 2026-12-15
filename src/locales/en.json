@@ -5,7 +5,10 @@
   "ogLocale": "en_US",
   "niarimLang": "en",
   "captureSuffix": "-en",
-  "fonts": ["DM Sans", "Shippori Mincho"],
+  "fonts": [
+    "DM Sans",
+    "Shippori Mincho"
+  ],
   "t": {
     "meta": {
       "title": "MIRANIMA — Developer of NIARIM, a hand-drawn animation app",
@@ -108,7 +111,8 @@
       "menu": "Menu",
       "close": "Close",
       "language": "Language",
-      "backToTop": "Back to top"
+      "backToTop": "Back to top",
+      "enlarge": "Enlarge screen"
     }
   }
 }
