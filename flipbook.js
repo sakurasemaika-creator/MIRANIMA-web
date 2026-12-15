@@ -63,6 +63,9 @@
   };
 
   playBtn.addEventListener('click', () => setPlaying(!playing));
+  /* The stage itself is the big centre PLAY target on phones. */
+  const stage = root.querySelector('.fb-stage');
+  if (stage) stage.addEventListener('click', () => setPlaying(!playing));
   onionBtn.addEventListener('click', () => setOnion(onionBtn.getAttribute('aria-pressed') !== 'true'));
   cells.forEach((cell, k) => cell.addEventListener('click', () => {
     setPlaying(false);

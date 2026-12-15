@@ -574,3 +574,31 @@ html.menu-open { overflow: hidden; }
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px;
   border-radius: 999px; background: var(--pop-blue-ink); color: #fff; font-weight: 600;
 }
+
+/* ---- 2026-12-15 SP finish: logo + round menu button, full-screen menu ---- */
+@media (max-width: 860px) {
+  .menu-btn {
+    width: 48px; height: 48px; min-height: 48px; margin-right: 0; padding: 0;
+    justify-content: center; border-radius: 50%;
+    background: var(--pop-blue-ink); color: #fff;
+    box-shadow: 0 6px 16px rgba(38, 98, 211, .35);
+  }
+  .menu-btn-label { display: none; }
+  .menu-btn-icon { width: 20px; }
+  .menu-btn-icon i { height: 2px; border-radius: 2px; }
+  .menu {
+    background:
+      radial-gradient(circle, rgba(67, 129, 245, .14) 0 2px, transparent 2.5px) 0 0 / 118px 118px,
+      radial-gradient(circle, rgba(239, 112, 184, .12) 0 1.5px, transparent 2px) 59px 71px / 164px 164px,
+      var(--paper);
+  }
+  .menu-list a {
+    min-height: 72px; align-items: center;
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+  .menu-foot { margin-top: auto; }
+  .menu-mail {
+    width: 100%; justify-content: center; min-height: 58px;
+    font-size: 1.0625rem; border-radius: 16px;
+  }
+}
