@@ -233,13 +233,19 @@ test('the hero label wraps as one sentence on a phone, not split to both edges',
   expect(textBox.width).toBeLessThan(box.width);
 });
 
-test('the reel is a tab stop only while it overflows', async ({ page }) => {
+test('the capture reel is not a dead tab stop in its grid layouts', async ({ page }) => {
   await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-reel-scroller]')).toHaveAttribute('tabindex', '-1');
+  /* On a phone the captures are a 2-column grid, not a sideways reel (2026-12-15),
+     so nothing overflows there either and it stays out of the tab order. */
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('[data-reel-scroller]')).toHaveAttribute('tabindex', '0');
+  await expect(page.locator('[data-reel-scroller]')).toHaveAttribute('tabindex', '-1');
+  const columns = await page.locator('.reel-track').evaluate(
+    (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length,
+  );
+  expect(columns, 'phone captures form a 2-column grid').toBe(2);
 });
 
 test('the open mobile menu keeps focus out of the skip link and brand', async ({ page }) => {

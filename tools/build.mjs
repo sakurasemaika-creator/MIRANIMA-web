@@ -59,9 +59,13 @@ const minified = MINIFIED.map(([src, out, fn]) => {
    whose declarations silently drop. A + with no space on either side inside (...) is
    only valid as a number's sign, which never sits between two non-space characters. */
 for (const text of minified) {
-  /* :nth-child(4n+1) is valid without spaces, so take An+B microsyntax out first. */
-  const withoutAnB = text.replace(/\d+n\+\d+/g, '');
-  if (/\([^()]*[^ (+][+][^ +)][^()]*\)/.test(withoutAnB)) {
+  /* A + inside a string literal is not an operator (e.g. the svg+xml in a data URI),
+     and An+B microsyntax is valid without spaces in :nth-child(n+2) / :nth-child(4n+1)
+     alike, so take both out first. Strings become "" so a + next to one still counts. */
+  const scannable = text
+    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`/g, '""')
+    .replace(/:nth-[a-z-]+\((?:[^()]|\([^()]*\))*\)/gi, '');
+  if (/\([^()]*[^ (+][+][^ +)][^()]*\)/.test(scannable)) {
     throw new Error('minified CSS has a + operator without spaces (calc/clamp/min/max need them)');
   }
 }
