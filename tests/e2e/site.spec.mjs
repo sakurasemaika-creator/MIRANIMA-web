@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -277,4 +278,120 @@ test('404 pages link to every language home', async ({ page }) => {
   await expect(links).toHaveCount(7);
   await expect(page.locator('.nf-langs a[aria-current="page"]')).toHaveAttribute('href', '/en/');
   await expect(page.locator('.nf-langs a[hreflang="ja"]')).toHaveAttribute('href', '/');
+});
+
+/* Security headers (2026-12-17): _headers is what Cloudflare Pages serves, and the
+   local test server does not apply it, so guard the file itself and replay its CSP
+   on the document response to catch violations before they reach production. */
+function globalHeaders() {
+  const text = readFileSync(join(ROOT, '_headers'), 'utf8');
+  const block = text.split(/\n(?=\/)/).find((part) => part.startsWith('/*\n'));
+  expect(block, '_headers has a /* block').toBeTruthy();
+  const headers = new Map();
+  const detached = [];
+  for (const line of block.split('\n').slice(1)) {
+    const detach = line.match(/^\s+!\s*([\w-]+)\s*$/);
+    if (detach) detached.push(detach[1].toLowerCase());
+    const header = line.match(/^\s+([\w-]+):\s*(.+)$/);
+    if (header) headers.set(header[1].toLowerCase(), header[2].trim());
+  }
+  return { headers, detached };
+}
+
+test('_headers carries the security headers for every path', () => {
+  const { headers, detached } = globalHeaders();
+  expect(headers.get('x-content-type-options')).toBe('nosniff');
+  expect(headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+  expect(headers.get('strict-transport-security')).toBe('max-age=31536000; includeSubDomains');
+  expect(headers.get('x-frame-options')).toBe('DENY');
+  expect(headers.get('cross-origin-opener-policy')).toBe('same-origin');
+  const permissions = headers.get('permissions-policy') || '';
+  for (const feature of ['accelerometer', 'camera', 'geolocation', 'gyroscope',
+    'magnetometer', 'microphone', 'payment', 'usb']) {
+    expect(permissions, `Permissions-Policy disables ${feature}`).toContain(`${feature}=()`);
+  }
+  /* Pages adds Access-Control-Allow-Origin: * by default; detach it, never set it. */
+  expect(detached).toContain('access-control-allow-origin');
+  expect(headers.has('access-control-allow-origin')).toBe(false);
+
+  const csp = headers.get('content-security-policy') || '';
+  const directives = new Map(csp.split(';').map((part) => {
+    const [name, ...values] = part.trim().split(/\s+/);
+    return [name, values];
+  }));
+  expect(directives.get('default-src')).toEqual(["'self'"]);
+  expect(directives.get('base-uri')).toEqual(["'self'"]);
+  expect(directives.get('form-action')).toEqual(["'self'"]);
+  expect(directives.get('frame-ancestors')).toEqual(["'none'"]);
+  expect(directives.get('object-src')).toEqual(["'none'"]);
+  expect(directives.get('font-src')).toEqual(["'self'"]);
+  expect(directives.get('connect-src')).toEqual(["'self'"]);
+  expect(directives.get('media-src')).toEqual(["'self'"]);
+  expect(directives.get('manifest-src')).toEqual(["'self'"]);
+  expect(directives.get('worker-src')).toEqual(["'self'"]);
+  expect(directives.get('img-src')).toEqual(
+    ["'self'", 'data:', 'https://niarim.miranima-studio.com']);
+  expect(directives.has('upgrade-insecure-requests')).toBe(true);
+  /* Inline styles (@font-face, style attributes) need unsafe-inline; scripts do not. */
+  expect(directives.get('style-src')).toEqual(["'self'", "'unsafe-inline'"]);
+  const scriptSrc = directives.get('script-src') || [];
+  expect(scriptSrc).not.toContain("'unsafe-inline'");
+  expect(scriptSrc[0]).toBe("'self'");
+  /* The one inline script in the template is allowed by its exact hash, so editing
+     that script without updating _headers fails here instead of in production. */
+  const template = readFileSync(join(ROOT, 'src/template.html'), 'utf8');
+  const inline = [...template.matchAll(/<script>([^<]*)<\/script>/g)].map((m) => m[1]);
+  expect(inline, 'template inline scripts').toHaveLength(1);
+  const hash = createHash('sha256').update(inline[0]).digest('base64');
+  expect(scriptSrc).toEqual(["'self'", `'sha256-${hash}'`]);
+});
+
+test('pages load without CSP violations under the _headers policy', async ({ page }) => {
+  const csp = globalHeaders().headers.get('content-security-policy');
+  const violations = [];
+  page.on('console', (message) => {
+    if (/content security policy|refused to/i.test(message.text())) {
+      violations.push(message.text());
+    }
+  });
+  page.on('pageerror', (error) => violations.push(String(error)));
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') {
+      await route.continue();
+      return;
+    }
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), 'content-security-policy': csp },
+    });
+  });
+  for (const path of ['/', '/en/', '/en/404.html']) {
+    await page.goto(path, { waitUntil: 'load' });
+    if (path !== '/en/404.html') {
+      /* The hashed inline script ran, so the hash in _headers is the right one. */
+      await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+    }
+  }
+  expect(violations).toEqual([]);
+});
+
+test('security.txt is served with a live contact and a future expiry', async ({ page }) => {
+  const response = await page.request.get('/.well-known/security.txt');
+  expect(response.status()).toBe(200);
+  const text = await response.text();
+  expect(text).toBe(readFileSync(join(ROOT, '.well-known/security.txt'), 'utf8'));
+  const fields = new Map(text.trim().split('\n').map((line) => {
+    const at = line.indexOf(':');
+    return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
+  }));
+  expect(fields.get('Contact'))
+    .toBe('mailto:support@miranima-studio.com?subject=%5Bsecurity%5D');
+  expect(fields.get('Preferred-Languages')).toBe('ja, en');
+  expect(fields.get('Canonical'))
+    .toBe('https://miranima-studio.com/.well-known/security.txt');
+  expect(fields.get('Policy')).toContain('/SECURITY.md');
+  const expires = Date.parse(fields.get('Expires') || '');
+  expect(Number.isNaN(expires), 'Expires parses as a date').toBe(false);
+  expect(expires, 'Expires is still in the future; renew security.txt').toBeGreaterThan(Date.now());
 });

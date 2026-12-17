@@ -1,0 +1,5 @@
+Contact: mailto:support@miranima-studio.com?subject=%5Bsecurity%5D
+Expires: 2027-12-15T00:00:00Z
+Preferred-Languages: ja, en
+Canonical: https://miranima-studio.com/.well-known/security.txt
+Policy: https://github.com/sakurasemaika-creator/MIRANIMA-web/blob/dev_branch/SECURITY.md
