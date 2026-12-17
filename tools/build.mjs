@@ -297,7 +297,13 @@ const jsonld = (l) => JSON.stringify({
       publisher: { '@id': `${SITE}#organization` },
     },
   ],
-}, null, 2).replace(/^/gm, '  ');
+}, null, 2).replace(/^/gm, '  ')
+  /* The JSON sits inside <script type="application/ld+json">, where a
+     literal "</script>" in a locale or config string would end the element
+     and put the rest of the string on the page as markup. JSON.stringify
+     does not escape "<", so write it as a JSON unicode escape, which
+     JSON reads back as the same character. */
+  .replace(/</g, '\\u003c');
 
 const alternates = [
   ...locales.map((l) => `  <link rel="alternate" hreflang="${l.lang}" href="${SITE}${l.path}">`),

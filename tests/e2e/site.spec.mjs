@@ -376,6 +376,26 @@ test('pages load without CSP violations under the _headers policy', async ({ pag
   expect(violations).toEqual([]);
 });
 
+test('the JSON-LD cannot break out of its script element', () => {
+  /* tools/build.mjs writes locale/config strings into
+     <script type="application/ld+json">; a literal "</script>" in one of
+     them would end the element and put the rest on the page as markup, so
+     the generator escapes "<" as a JSON unicode escape. Guard both the
+     generator and every generated page. */
+  const build = readFileSync(join(ROOT, 'tools/build.mjs'), 'utf8');
+  expect(build).toContain(".replace(/</g, '\\\\u003c')");
+  for (const locale of locales) {
+    const html = readFileSync(
+      join(ROOT, locale.path.replace(/^\//, ''), 'index.html'), 'utf8');
+    const block = html.match(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(block, `${locale.lang} JSON-LD block`).toBeTruthy();
+    expect(block[1], `${locale.lang} JSON-LD has no raw <`).not.toContain('<');
+    expect(() => JSON.parse(block[1]), `${locale.lang} JSON-LD parses`)
+      .not.toThrow();
+  }
+});
+
 test('security.txt is served with a live contact and a future expiry', async ({ page }) => {
   const response = await page.request.get('/.well-known/security.txt');
   expect(response.status()).toBe(200);
