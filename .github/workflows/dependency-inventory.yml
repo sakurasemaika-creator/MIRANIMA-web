@@ -1,0 +1,35 @@
+name: Web dependency inventory
+on:
+  push:
+    branches: [dev_branch]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-inventory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Inventory locked dependencies (CycloneDX SBOM)
+        run: |
+          set -euo pipefail
+          mkdir -p reports/dependencies
+          npm sbom --sbom-format=cyclonedx --package-lock-only > reports/dependencies/web.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: miranima-web-dependencies-${{ github.sha }}
+          path: reports/dependencies/
+          if-no-files-found: error
+          retention-days: 90
