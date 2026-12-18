@@ -65,3 +65,15 @@ Avoid duplicate manifesto / about / philosophy sections that repeat the same mes
 - Web fonts are served from this site (assets/fonts/, SIL Open Font License; notices in assets/fonts/NOTICE.txt). Each language gets its own WOFF2 files cut down to the characters its pages show (tools/build.mjs, tools/fonts.mjs; a browser test checks every character on the page against the files). They load without blocking first paint, and size-matched local fallback faces keep the swap from moving the layout.
 - NIARIM screenshots load from its official site, so no duplicate copies are stored in this repository.
 - dev_branch is the implementation branch. Keep main as the lightweight repository landing branch.
+
+## 2026-12-18 reference-level renewal
+
+At the owner's direction both sites were raised toward the hare-onna.jp
+level by translating principles, never assets or copy: the Big Pop
+wordmark dominates a saturated sky-paper hero, headings are a two-layer
+pair (huge English ghost word + Japanese title, section number as a frame
+cell with the pink current-frame dot shared with NIARIM), each section is
+its own background world, the studio half carries a large band of real
+NIARIM frames with onion-skin overlap over a timeline ruler, and the nav
+is a white pill. Navy/ivory keeps the parent grade; NIARIM pink appears
+as the kinship mark. The NIARIM button is pink #ff5c7a with white text.

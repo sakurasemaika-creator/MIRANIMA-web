@@ -871,3 +871,163 @@
     transform: translate(-50%, -50%);
   }
 }
+
+/* ---- 2026-12-18: reference-level renewal (hare-onna.jp, translated) ----
+   The drawn wordmark dominates a saturated sky-paper hero; headings are a
+   two-layer pair (huge English ghost word + Japanese title); each section
+   is its own background world; the studio half gains a large visual band
+   of real NIARIM frames with onion-skin overlap; pink #ff5c7a and frame
+   motifs tie MIRANIMA to NIARIM while navy/ivory keeps the parent grade. */
+.hero {
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(255, 92, 122, .16) 0 2px, transparent 2.5px) 0 0 / 92px 92px,
+    radial-gradient(56% 44% at 90% 4%, rgba(255, 216, 63, .55), transparent 70%),
+    radial-gradient(50% 50% at 98% 66%, rgba(239, 112, 184, .34), transparent 72%),
+    radial-gradient(44% 42% at 2% 92%, rgba(49, 199, 193, .3), transparent 72%),
+    linear-gradient(168deg, #dff2ff 0%, #fff7ec 48%, #ffe3ea 100%);
+}
+.hero-line {
+  position: absolute;
+  left: 0; right: 0; bottom: 96px;
+  width: 100%;
+  height: clamp(70px, 10vw, 140px);
+  pointer-events: none;
+}
+.hero-line path {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: hero-pencil-draw 1.6s ease-out .25s forwards;
+}
+@keyframes hero-pencil-draw { to { stroke-dashoffset: 0; } }
+.hero-copy { max-width: 1040px; }
+.hero-logo-wrap { width: min(100%, 880px); }
+.hero-title { font-size: clamp(1.7rem, 6.4cqi, 4.1rem); }
+.hero-label {
+  width: fit-content;
+  padding: 7px 14px 7px 8px;
+  gap: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+}
+.hero-foot {
+  position: relative;
+  border-top: 0;
+}
+.hero-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background:
+    linear-gradient(90deg, transparent 0 calc(50% - 2px), #ff5c7a calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
+    repeating-linear-gradient(90deg, rgba(38, 51, 77, .45) 0 2px, transparent 2px 28px);
+  background-size: 100% 14px, 100% 8px;
+  background-repeat: no-repeat;
+}
+
+.sec-kicker {
+  margin: 14px 0 -.14em;
+  color: rgba(38, 98, 211, .18);
+  font-family: var(--latin);
+  font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.contact .sec-kicker { color: rgba(255, 253, 248, .2); }
+.sec-title, .studio-name, .contact-title {
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem);
+  line-height: 1.35;
+}
+
+/* Background worlds. */
+.name {
+  background:
+    radial-gradient(circle, rgba(67, 129, 245, .16) 0 2px, transparent 2.5px) 0 0 / 84px 84px,
+    radial-gradient(42% 30% at 6% 0%, rgba(255, 255, 255, .95), transparent 70%),
+    linear-gradient(180deg, #e3f2ff, #fffdf8);
+}
+.product {
+  background:
+    radial-gradient(circle, rgba(255, 92, 122, .18) 0 2px, transparent 2.5px) 0 0 / 84px 84px,
+    radial-gradient(48% 36% at 96% 2%, rgba(255, 216, 63, .45), transparent 70%),
+    linear-gradient(180deg, #ffeef3, #fff8f1);
+}
+.product-brand-wordmark { width: clamp(220px, 38vw, 470px); }
+.flipbook {
+  padding: clamp(18px, 2.6vw, 32px);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 10px 12px 0 rgba(255, 92, 122, .32);
+}
+.frame:nth-child(1) .phone { transform: rotate(-2deg); }
+.frame:nth-child(2) .phone { transform: rotate(1.4deg) translateY(10px); }
+.frame:nth-child(3) .phone { transform: rotate(-1.2deg); }
+.phone { box-shadow: 0 26px 48px -22px rgba(38, 51, 77, .55); }
+.btn-niarim { color: #fff; }
+
+.studio {
+  background:
+    radial-gradient(circle, rgba(255, 152, 72, .18) 0 2px, transparent 2.5px) 0 0 / 84px 84px,
+    linear-gradient(180deg, #fff8dc, #fffdf8);
+  overflow: hidden;
+}
+/* The studio's large visual band: three real frames, onion-skin overlap,
+   tilted like a collage, over a timeline ruler. Decorative duplicates of
+   the reel captures above, so aria-hidden with empty alt. */
+.studio-frames {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: clamp(56px, 8vw, 104px);
+  padding-bottom: 34px;
+}
+.studio-frame {
+  display: block;
+  width: min(30vw, 300px);
+  border: 7px solid #282838;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 54px -24px rgba(38, 51, 77, .55);
+}
+.studio-frame img { width: 100%; height: auto; aspect-ratio: 640 / 1138; object-fit: cover; }
+.studio-frame--prev { transform: rotate(-5deg) translateX(18%); opacity: .92; }
+.studio-frame--key { position: relative; z-index: 1; width: min(34vw, 340px); }
+.studio-frame--next { transform: rotate(5deg) translateX(-18%); opacity: .92; }
+.studio-ruler {
+  position: absolute;
+  left: -4%; right: -4%; bottom: 0;
+  height: 16px;
+  background:
+    linear-gradient(90deg, transparent 0 calc(50% - 2px), #ff5c7a calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
+    repeating-linear-gradient(90deg, rgba(38, 51, 77, .5) 0 2px, transparent 2px 28px);
+  background-size: 100% 16px, 100% 9px;
+  background-repeat: no-repeat;
+}
+.facts { border-top: 2px solid var(--ink); }
+.fact { border-bottom: 1px solid var(--line-strong); }
+
+.contact {
+  background:
+    radial-gradient(circle, rgba(255, 253, 248, .5) 0 1.5px, transparent 2px) 0 0 / 110px 110px,
+    radial-gradient(50% 56% at 88% 0%, rgba(255, 92, 122, .4), transparent 72%),
+    linear-gradient(180deg, #26334d, #1a2440);
+}
+.contact-mark { width: clamp(96px, 14vw, 168px); height: auto; transform: rotate(-4deg); }
+.mail-address { text-decoration-thickness: 2px; }
+
+@media (max-width: 680px) {
+  .sec-kicker { font-size: clamp(2.1rem, 12vw, 3.2rem); }
+  .studio-frame { width: 36vw; border-width: 5px; border-radius: 22px; }
+  .studio-frame--key { width: 42vw; }
+  .hero-title { font-size: clamp(1.65rem, 8.6cqi, 2.6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line path { animation: none; stroke-dashoffset: 0; }
+}
