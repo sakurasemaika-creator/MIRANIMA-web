@@ -625,7 +625,6 @@ html.menu-open { overflow: hidden; }
     padding-inline: 16px;
     border-radius: 999px;
   }
-  .nav-list a[aria-current="location"] { box-shadow: inset 0 0 0 2px var(--ink); }
 }
 .sec-index {
   align-items: center;
