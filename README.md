@@ -10,9 +10,10 @@ MIRANIMAのブランドサイトです。静的HTML / CSS / JavaScriptで構成�
 
 ## Current product
 
-- **NIARIM** — Android向けの手描きアニメーション制作アプリ。
+- **NIARIM** — Android・Windows向けの手描きアニメーション制作アプリ。
 - Official site: <https://niarim.miranima-studio.com/>
 - Google Play: <https://play.google.com/store/apps/details?id=com.niarim.niarim>
+- Microsoft Store: <https://apps.microsoft.com/detail/9N1M29B6ZLPQ>
 
 ## Business and contact information
 

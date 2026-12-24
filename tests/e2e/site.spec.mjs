@@ -151,6 +151,8 @@ for (const locale of locales) {
       return {
         brokenLocalImages: local.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute('src')),
         badge: document.querySelector('.nr-play-badge').getAttribute('src'),
+        msBadge: document.querySelector('.nr-ms-badge').getAttribute('src'),
+        msHref: document.querySelector('.nr-ms-badge-link').href,
         missingIds: [...document.querySelectorAll('[aria-describedby], [aria-labelledby], [aria-controls]')]
           .flatMap((el) => ['aria-describedby', 'aria-labelledby', 'aria-controls'].flatMap((a) => (el.getAttribute(a) || '').split(/\s+/).filter(Boolean)))
           .filter((id) => !document.getElementById(id)),
@@ -161,6 +163,8 @@ for (const locale of locales) {
 
     expect(report.brokenLocalImages, 'images from this site load').toEqual([]);
     expect(report.badge, 'the Google Play badge is in the page language').toMatch(new RegExp(`/google-play/${locale.lang}\\.webp$`));
+    expect(report.msBadge, 'the Microsoft Store badge is in the page language').toMatch(new RegExp(`/microsoft-store/${locale.lang}\\.svg$`));
+    expect(report.msHref, 'the Microsoft Store link goes to the NIARIM listing').toBe('https://apps.microsoft.com/detail/9N1M29B6ZLPQ');
     expect(report.missingIds, 'ARIA references point at elements that exist').toEqual([]);
     expect(report.overflow, 'no sideways scrolling at 320px').toBe(0);
   });
@@ -261,14 +265,16 @@ test('the open mobile menu keeps focus out of the skip link and brand', async ({
   expect(inert).toEqual({ skip: true, brand: true, main: true });
 });
 
-test('a Play badge that cannot load becomes a readable pill', async ({ page }) => {
+test('store badges that cannot load become readable pills', async ({ page }) => {
   await page.route(/niarim\.miranima-studio\.com/, (route) => route.fulfill({ status: 404, body: '' }));
   await page.goto('/', { waitUntil: 'load' });
-  const badge = page.locator('.nr-play-badge-link');
-  await expect(badge).toHaveClass(/is-broken/);
-  const box = await badge.boundingBox();
-  expect(box.height).toBeGreaterThanOrEqual(44);
-  expect(box.width).toBeGreaterThan(80);
+  for (const selector of ['.nr-play-badge-link', '.nr-ms-badge-link']) {
+    const badge = page.locator(selector);
+    await expect(badge).toHaveClass(/is-broken/);
+    const box = await badge.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThan(80);
+  }
   await expect(page.locator('.phone.is-broken')).toHaveCount(3);
 });
 

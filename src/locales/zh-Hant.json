@@ -49,10 +49,11 @@
     },
     "product": {
       "tagline": "一格一格地畫，讓它動起來。",
-      "lead": "NIARIM 是一款在手機、平板或 PC 式螢幕（DeX）上製作手繪動畫的 Android 應用程式。",
+      "lead": "NIARIM 是一款在手機、平板、PC 式螢幕（DeX）或 Windows 電腦上製作手繪動畫的 Android 與 Windows 應用程式。",
       "body": "在畫布上繪圖，疊上下一個影格，一邊播放一邊調整動作。畫畫、編輯、音訊編輯、匯出影片，整個創作流程都在一個應用程式裡完成。匯出的作品還可以發布到作品廣場，與其他創作者分享。",
       "site": "NIARIM 官方網站",
       "play": "在 Google Play 查看",
+      "msStore": "在 Microsoft Store 查看",
       "storeNote": ""
     },
     "flip": {

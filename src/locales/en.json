@@ -48,10 +48,11 @@
     },
     "product": {
       "tagline": "Draw one frame at a time, and set it in motion.",
-      "lead": "NIARIM is an Android app for making hand-drawn animation on your phone, tablet, or a PC-style display (DeX).",
+      "lead": "NIARIM is an Android and Windows app for making hand-drawn animation on your phone, tablet, a PC-style display (DeX), or a Windows PC.",
       "body": "Draw on the canvas, lay the next frame over it, and refine the motion as you play it back. Draw, edit, add sound, and export the video — all in one app. Exported works can be posted to the Work Plaza to share with other creators.",
       "site": "NIARIM official site",
       "play": "View on Google Play",
+      "msStore": "View on Microsoft Store",
       "storeNote": ""
     },
     "flip": {

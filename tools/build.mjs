@@ -29,6 +29,8 @@ const CAPTURE_BASE = 'https://niarim.miranima-studio.com/assets/images/app-captu
    BADGE_ART: where the artwork sits inside each 646 × 250 file (x, y, width, height), measured from the
    files on the NIARIM site; the page trims the transparent space around it. Re-measure if the files change. */
 const BADGE_BASE = 'https://niarim.miranima-studio.com/assets/badges/google-play/';
+/* Official Microsoft Store badges in each page language, also hosted by the NIARIM site. */
+const MS_BADGE_BASE = 'https://niarim.miranima-studio.com/assets/badges/microsoft-store/';
 const BADGE_ART = { en: [41, 41, 564, 168], default: [0, 29, 646, 192] };
 
 const sandbox = { window: {} };
@@ -287,11 +289,12 @@ const jsonld = (l) => JSON.stringify({
       '@type': 'SoftwareApplication',
       '@id': `${config.niarimUrl}#app`,
       name: 'NIARIM',
-      operatingSystem: 'Android',
+      operatingSystem: 'Android, Windows',
       applicationCategory: 'MultimediaApplication',
       description: l.t.product.lead,
       url: withQuery(config.niarimUrl, 'lang', l.niarimLang),
       installUrl: config.googlePlayUrl,
+      downloadUrl: [config.googlePlayUrl, config.microsoftStoreUrl],
       inLanguage: l.lang,
       author: { '@id': `${SITE}#organization` },
       publisher: { '@id': `${SITE}#organization` },
@@ -324,6 +327,7 @@ for (const l of locales) {
     niarimUrl: withQuery(config.niarimUrl, 'lang', l.niarimLang),
     legalUrl: withQuery(config.niarimLegalUrl, 'lang', l.niarimLang),
     playUrl: withQuery(config.googlePlayUrl, 'hl', PLAY_HL[l.lang]),
+    msUrl: config.microsoftStoreUrl,
     captureBase: CAPTURE_BASE,
     contactEmail: config.contactEmail,
     supportEmail: config.supportEmail,
@@ -337,6 +341,7 @@ for (const l of locales) {
     storeNote: l.t.product.storeNote ? `\n          <p class="product-store-note" id="store-note">${esc(l.t.product.storeNote)}</p>` : '',
     storeDescribedBy: l.t.product.storeNote ? ' aria-describedby="store-note"' : '',
     badgeUrl: `${BADGE_BASE}${l.lang}.webp`,
+    msBadgeUrl: `${MS_BADGE_BASE}${l.lang}.svg`,
     badgeArt: ((a) => `--art-x:${a[0]};--art-y:${a[1]};--art-w:${a[2]};--art-h:${a[3]}`)(BADGE_ART[l.lang] || BADGE_ART.default),
     legalLinkText: withTrailingIcon(l.t.studio.legalLink, l.lang),
     /* The link's last word sits in a .nowrap span with the arrow icon, which some tools read

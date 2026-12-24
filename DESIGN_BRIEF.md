@@ -32,7 +32,7 @@ MIRANIMA and NIARIM must not share one undifferentiated color system:
 - Explain a real creation sequence: drawing on the canvas, checking motion with onion skin, and arranging work in the timeline.
 - The playback demo plays the "ball bounce" sample one frame at a time (8 frames, 8 fps) with an onion-skin toggle. Its frames are the ones the NIARIM official site uses for its own demo; the same sample appears in the real timeline capture. If an animation exported from the app becomes available, it can replace this demo.
 - Do not invent interface screens, feature claims, platform availability or status.
-- NIARIM is an Android hand-drawn animation app. The official site and Google Play links are provided.
+- NIARIM is an Android and Windows hand-drawn animation app. The official site, Google Play and Microsoft Store links are provided.
 - These reference principles were informed by studying how the supplied Bite and Peek & Claw pages make different products feel distinct. Do not reproduce their copy, illustrations, layouts, logos, or exact effects. Borrow only the general principle that the content and visual language should grow from the product itself.
 
 ## Information architecture

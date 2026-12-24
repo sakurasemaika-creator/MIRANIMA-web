@@ -232,6 +232,8 @@
 .product-body .product-lead { color: var(--text); font-size: var(--fs-lead); font-weight: 500; line-height: 1.9; }
 /* One row while both fit at a readable size; on a narrow phone the badge moves under the button. */
 .product-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; margin-top: 32px; }
+/* The two store badges side by side on their own row under the site button. */
+.store-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; flex-basis: 100%; }
 .product-actions > .btn-niarim { flex: none; white-space: nowrap; }
 .btn-niarim { background: var(--niarim); color: #20251f; box-shadow: 0 5px 0 var(--niarim-ink); }
 .product-store-note { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
@@ -264,6 +266,19 @@
 }
 .nr-play-badge-link.is-broken img { display: none; }
 .nr-play-badge-link.is-broken::after { content: attr(data-fallback); }
+
+/* Official Microsoft Store badge, the same visible height as the Play badge beside it.
+   The SVG is all artwork (161 × 44), so it needs no trimming margins. */
+.nr-ms-badge-link { --badge-h: 52px; display: inline-flex; flex: none; line-height: 0; border-radius: 8px; }
+.nr-ms-badge { display: block; width: auto; height: var(--badge-h); }
+.nr-ms-badge-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.nr-ms-badge-link.is-broken {
+  align-items: center; min-height: 48px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 999px;
+  font-size: .875rem; font-weight: 600; letter-spacing: .04em; line-height: 1.2;
+}
+.nr-ms-badge-link.is-broken img { display: none; }
+.nr-ms-badge-link.is-broken::after { content: attr(data-fallback); }
 
 /* Flipbook: the "ball bounce" sample played one frame at a time */
 .flipbook {
@@ -680,7 +695,7 @@
   .contact-mark { grid-row: 1; width: 56px; }
   .product-actions { gap: 16px 14px; }
   .product-actions > .btn-niarim { min-height: 48px; padding-inline: 18px; gap: .7em; font-size: .875rem; }
-  .nr-play-badge-link { --badge-h: 48px; }
+  .nr-play-badge-link, .nr-ms-badge-link { --badge-h: 44px; }
   /* The platform label measured 276px at 320px wide against a 280px content box —
      sub-pixel rounding still wrapped it. 4px more room makes it sit on one line. */
   .product-platform { letter-spacing: .1em; gap: 8px; }

@@ -12,12 +12,12 @@
     if (text) text.textContent = address;
   });
 
-  /* Captures and the Play badge are hosted on the NIARIM site. If one cannot load, mark
+  /* Captures and the store badges are hosted on the NIARIM site. If one cannot load, mark
      it so the stylesheet can show readable fallback text instead of a clipped alt or an
      empty phone frame. Error events do not bubble, so listen in the capture phase; also
      catch anything that already failed before this deferred script ran. */
   const markBroken = (img) => {
-    const badge = img.closest('.nr-play-badge-link');
+    const badge = img.closest('.nr-play-badge-link, .nr-ms-badge-link');
     if (badge) badge.classList.add('is-broken');
     const phone = img.closest('.phone');
     if (phone) phone.classList.add('is-broken');
@@ -25,7 +25,7 @@
   document.addEventListener('error', (event) => {
     if (event.target instanceof HTMLImageElement) markBroken(event.target);
   }, true);
-  document.querySelectorAll('.nr-play-badge, .phone img').forEach((img) => {
+  document.querySelectorAll('.nr-play-badge, .nr-ms-badge, .phone img').forEach((img) => {
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) markBroken(img);
   });
 

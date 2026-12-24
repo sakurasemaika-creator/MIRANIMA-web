@@ -48,10 +48,11 @@
     },
     "product": {
       "tagline": "Dessinez image par image, et mettez vos dessins en mouvement.",
-      "lead": "NIARIM est une application Android pour créer de l’animation dessinée à la main sur téléphone, tablette ou écran type PC (DeX).",
+      "lead": "NIARIM est une application Android et Windows pour créer de l’animation dessinée à la main sur téléphone, tablette, écran type PC (DeX) ou PC Windows.",
       "body": "Dessinez sur la toile, superposez l’image suivante et ajustez le mouvement pendant la lecture. Dessin, montage, son, exportation vidéo : tout se fait dans une seule application. Les œuvres exportées peuvent être publiées sur la Place des œuvres pour les partager avec d’autres créateurs.",
       "site": "Site officiel de NIARIM",
       "play": "Voir sur Google Play",
+      "msStore": "Voir sur Microsoft Store",
       "storeNote": ""
     },
     "flip": {
